@@ -1,0 +1,437 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  AlertTriangle,
+  Archive,
+  CheckCircle2,
+  CloudRain,
+  Flame,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { SegmentedTabs } from "@/components/ui/tabs";
+import { runWithRetry, useToast } from "@/components/ui/toast";
+import { BulkBuyCalculator } from "@/features/autopilot-playbook/components/BulkBuyCalculator";
+import type { IngredientBaselineRow } from "@/features/autopilot-playbook/schema";
+import type { TemplateSlotRow } from "@/features/calendar-panchang/engine";
+import type { DishWithDisplay } from "@/features/dishes/schema";
+import { formatPaiseToRupees } from "@/features/money-vendors/schema";
+import {
+  promoteTrialDishAction,
+  retireTrialDishAction,
+} from "@/features/signals-analytics/actions";
+import type {
+  FoodPatternsReport,
+  TrialDishEvaluation,
+} from "@/features/signals-analytics/engine";
+import { cn } from "@/lib/utils";
+
+type SignalsTab = "bulk" | "patterns" | "trials";
+
+interface SignalsHubClientProps {
+  patterns: FoodPatternsReport;
+  initialTrials: TrialDishEvaluation[];
+  templateSlots: TemplateSlotRow[];
+  dishes: DishWithDisplay[];
+  initialBaselines: IngredientBaselineRow[];
+}
+
+export function SignalsHubClient({
+  patterns,
+  initialTrials,
+  templateSlots,
+  dishes,
+  initialBaselines,
+}: SignalsHubClientProps) {
+  const router = useRouter();
+  const toast = useToast();
+  const [activeTab, setActiveTab] = React.useState<SignalsTab>("patterns");
+  const [trials, setTrials] =
+    React.useState<TrialDishEvaluation[]>(initialTrials);
+  const [busyId, setBusyId] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setTrials(initialTrials);
+  }, [initialTrials]);
+
+  async function handlePromote(dishId: string, dishName: string) {
+    const prev = trials;
+    setBusyId(dishId);
+    setTrials((curr) => curr.filter((t) => t.dish.id !== dishId));
+    try {
+      const res = await runWithRetry(() => promoteTrialDishAction(dishId), {
+        toast,
+        label: "Promote dish",
+        successMessage: `${dishName} promoted to Core menu!`,
+      });
+      if (res?.ok) {
+        router.refresh();
+      } else {
+        setTrials(prev);
+      }
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleRetire(dishId: string, dishName: string) {
+    const prev = trials;
+    setBusyId(dishId);
+    setTrials((curr) => curr.filter((t) => t.dish.id !== dishId));
+    try {
+      const res = await runWithRetry(() => retireTrialDishAction(dishId), {
+        toast,
+        label: "Retire dish",
+        successMessage: `${dishName} retired from active rotation.`,
+      });
+      if (res?.ok) {
+        router.refresh();
+      } else {
+        setTrials(prev);
+      }
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  const readyCount = trials.filter((t) => t.readyForDecision).length;
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+          2-Second Signals &amp; Bulk Savings
+        </p>
+        <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917]">
+          Patterns, Trials &amp; Bulk Buy
+        </h1>
+      </div>
+
+      <SegmentedTabs
+        value={activeTab}
+        onChange={setActiveTab}
+        options={[
+          { value: "bulk", label: "Bulk Buy" },
+          { value: "patterns", label: "Patterns" },
+          {
+            value: "trials",
+            label:
+              readyCount > 0
+                ? `Trials (${trials.length} · ${readyCount}!)`
+                : `Trials (${trials.length})`,
+          },
+        ]}
+      />
+
+      {activeTab === "patterns" ? (
+        <div className="space-y-4">
+          {/* Totals Strip — Flat 3-column KPI card */}
+          <Card>
+            <div className="grid grid-cols-3 divide-x divide-[#F0ECE3]">
+              <div className="p-3.5 text-center">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1F4D3A]">
+                  <Flame className="h-3 w-3" strokeWidth={1.6} />
+                  <span>Sold Out</span>
+                </div>
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#1F4D3A] tabular-nums">
+                  {patterns.totals.soldOut}
+                </p>
+              </div>
+              <div className="p-3.5 text-center">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6B655D]">
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.6} />
+                  <span>Normal</span>
+                </div>
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#1C1917] tabular-nums">
+                  {patterns.totals.normal}
+                </p>
+              </div>
+              <div className="p-3.5 text-center">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9A5B13]">
+                  <AlertCircle className="h-3 w-3" strokeWidth={1.6} />
+                  <span>Leftover</span>
+                </div>
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#9A5B13] tabular-nums">
+                  {patterns.totals.leftover}
+                </p>
+              </div>
+            </div>
+          </Card>
+
+          {/* Repeat Leftover Culprits */}
+          <section className="space-y-2.5">
+            <div className="flex items-center gap-1.5">
+              <AlertTriangle
+                className="h-4 w-4 text-[#9A5B13]"
+                strokeWidth={1.6}
+              />
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                Repeat Leftover Alerts (Non-Rain)
+              </h2>
+            </div>
+
+            {patterns.repeatLeftovers.length === 0 ? (
+              <Card>
+                <CardContent className="p-4 text-xs text-[#6B655D]">
+                  No repeat non-rain leftover culprits in the last 60 days.
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="border-[#F2DFB8] bg-[#FDF5E6]/60">
+                <CardContent className="p-4 divide-y divide-[#F2DFB8]/70">
+                  {patterns.repeatLeftovers.map((item) => (
+                    <div
+                      key={item.dishId}
+                      className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#1C1917] truncate">
+                          {item.name}
+                        </p>
+                        <p className="text-[11px] text-[#9A5B13] truncate tabular-nums">
+                          Dates: {item.dates.join(", ")}
+                        </p>
+                      </div>
+                      <Badge variant="warning" className="shrink-0 tabular-nums">
+                        {item.count}× Leftover
+                      </Badge>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+          </section>
+
+          {/* Top Winners */}
+          <section className="space-y-2.5">
+            <div className="flex items-center gap-1.5">
+              <TrendingUp
+                className="h-4 w-4 text-[#1F4D3A]"
+                strokeWidth={1.6}
+              />
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                Top Performing Dishes (60-Day View)
+              </h2>
+            </div>
+
+            {patterns.topWinners.length === 0 ? (
+              <Card>
+                <CardContent className="p-4 text-xs text-[#6B655D]">
+                  Tap Sold Out / Normal on Today&apos;s Card to build 60-day
+                  dish rankings (needs ≥ 2 rated runs per dish).
+                </CardContent>
+              </Card>
+            ) : (
+              <Card>
+                <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                  {patterns.topWinners.map((w) => (
+                    <div
+                      key={w.dishId}
+                      className="py-3 first:pt-0 last:pb-0 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-[#1C1917] truncate">
+                            {w.name}
+                          </p>
+                          <p className="text-[11px] text-[#6B655D] tabular-nums">
+                            {w.soldOutCount}/{w.ratedRuns} runs sold out
+                            {w.avgWeeklyRevenuePaise !== null
+                              ? ` · Avg week ${formatPaiseToRupees(w.avgWeeklyRevenuePaise)}`
+                              : ""}
+                          </p>
+                        </div>
+                        <Badge variant="veg" className="shrink-0 tabular-nums">
+                          {w.soldOutRatePct}%
+                        </Badge>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                        <div
+                          className="h-full rounded-full bg-[#1F4D3A]"
+                          style={{
+                            width: `${Math.min(100, Math.max(4, w.soldOutRatePct))}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+          </section>
+
+          {/* Context Impact Summary */}
+          <section className="space-y-2.5">
+            <div className="flex items-center gap-1.5">
+              <CloudRain
+                className="h-4 w-4 text-[#C86D3B]"
+                strokeWidth={1.6}
+              />
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                Rain &amp; Context Impact
+              </h2>
+            </div>
+
+            <Card>
+              <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                {patterns.contextImpact.map((ctx) => {
+                  const total = ctx.days || 1;
+                  const soldPct = Math.round((ctx.soldOut / total) * 100);
+                  const leftPct = Math.round((ctx.leftover / total) * 100);
+                  return (
+                    <div
+                      key={ctx.chip}
+                      className="py-2.5 first:pt-0 last:pb-0 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-[#1C1917]">
+                          {ctx.chip}
+                        </span>
+                        <span className="text-[11px] text-[#6B655D] tabular-nums">
+                          {ctx.days}d · {ctx.soldOut} Sold Out · {ctx.normal}{" "}
+                          Normal · {ctx.leftover} Leftover
+                        </span>
+                      </div>
+                      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                        {ctx.days > 0 ? (
+                          <>
+                            <div
+                              className="h-full bg-[#1F4D3A]"
+                              style={{ width: `${soldPct}%` }}
+                            />
+                            <div
+                              className="h-full bg-[#C86D3B]"
+                              style={{ width: `${leftPct}%` }}
+                            />
+                          </>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          </section>
+        </div>
+      ) : activeTab === "trials" ? (
+        <div className="space-y-3">
+          <div className="flex items-center gap-1.5 text-xs text-[#6B655D]">
+            <Sparkles
+              className="h-4 w-4 text-[#C86D3B]"
+              strokeWidth={1.6}
+            />
+            <span>
+              Trial dishes prompt for Promote to Core or Retire after 3 actual
+              runs.
+            </span>
+          </div>
+
+          {trials.length === 0 ? (
+            <Card>
+              <CardContent className="p-6 text-center text-xs text-[#6B655D]">
+                No active trial dishes in the queue. Tag any new recipe as
+                &ldquo;Trial&rdquo; in Menu to track it here.
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {trials.map((item) => (
+                <Card key={item.dish.id}>
+                  <CardContent className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h3 className="font-serif text-[17px] font-semibold text-[#1C1917]">
+                            {item.dish.name_en}
+                          </h3>
+                          {item.readyForDecision ? (
+                            <Badge variant="veg">Ready for Decision</Badge>
+                          ) : (
+                            <Badge variant="info">In Trial</Badge>
+                          )}
+                        </div>
+                        {item.dish.name_local ? (
+                          <p className="mt-0.5 text-xs text-[#6B655D]">
+                            {item.dish.name_local}
+                          </p>
+                        ) : null}
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0 pt-1">
+                        {[1, 2, 3].map((step) => (
+                          <span
+                            key={step}
+                            className={cn(
+                              "h-2 w-2 rounded-full",
+                              item.runCount >= step
+                                ? "bg-[#1F4D3A]"
+                                : "bg-[#E6E0D4]",
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-xl border border-[#F0ECE3] bg-[#F7F5F0] px-3 py-2 text-xs text-[#1C1917] tabular-nums">
+                      <span className="font-semibold">
+                        {item.runCount >= 3
+                          ? `${item.runCount}`
+                          : `${item.runCount}/3`}{" "}
+                        runs
+                      </span>
+                      <span className="text-[11px] text-[#6B655D]">
+                        {item.soldOutCount} Sold Out · {item.normalCount} Normal
+                        · {item.leftoverCount} Leftover
+                        {item.unratedCount > 0
+                          ? ` (${item.unratedCount} unrated)`
+                          : ""}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={busyId === item.dish.id}
+                        onClick={() =>
+                          handlePromote(item.dish.id, item.dish.name_en)
+                        }
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <span>Promote to Core</span>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={busyId === item.dish.id}
+                        onClick={() =>
+                          handleRetire(item.dish.id, item.dish.name_en)
+                        }
+                      >
+                        <Archive className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <span>Retire</span>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <BulkBuyCalculator
+          templateSlots={templateSlots}
+          dishes={dishes}
+          initialBaselines={initialBaselines}
+        />
+      )}
+    </div>
+  );
+}
