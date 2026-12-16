@@ -112,68 +112,69 @@ export function CalendarView({
 
   return (
     <div className="space-y-4">
-      {/* Branch Switcher */}
-      <div
-        className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFECE4] p-1"
-        role="group"
-        aria-label="Branch selector"
-      >
-        <button
-          type="button"
-          aria-pressed={branch === "SHOP_69"}
-          onClick={() => onBranchChange("SHOP_69")}
-          className={cn(
-            "flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
-            branch === "SHOP_69"
-              ? "bg-[#1F4D3A] text-white shadow-xs"
-              : "text-[#6B655D] hover:text-[#1C1917]",
-          )}
+      {/* Controls Row: Branch Switcher + Live/Template Toggle */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div
+          className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFECE4] p-1"
+          role="group"
+          aria-label="Branch selector"
         >
-          <Leaf className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-          <span>Shop 69 · Pure Veg</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={branch === "SHOP_118"}
-          onClick={() => onBranchChange("SHOP_118")}
-          className={cn(
-            "flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
-            branch === "SHOP_118"
-              ? "bg-[#8C3B2B] text-white shadow-xs"
-              : "text-[#6B655D] hover:text-[#1C1917]",
-          )}
-        >
-          <Flame className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-          <span>Shop 118 · Veg+NV</span>
-        </button>
-      </div>
+          <button
+            type="button"
+            aria-pressed={branch === "SHOP_69"}
+            onClick={() => onBranchChange("SHOP_69")}
+            className={cn(
+              "flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
+              branch === "SHOP_69"
+                ? "bg-[#1F4D3A] text-white shadow-xs"
+                : "text-[#6B655D] hover:text-[#1C1917]",
+            )}
+          >
+            <Leaf className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+            <span>Shop 69 · Pure Veg</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={branch === "SHOP_118"}
+            onClick={() => onBranchChange("SHOP_118")}
+            className={cn(
+              "flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
+              branch === "SHOP_118"
+                ? "bg-[#8C3B2B] text-white shadow-xs"
+                : "text-[#6B655D] hover:text-[#1C1917]",
+            )}
+          >
+            <Flame className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+            <span>Shop 118 · Veg+NV</span>
+          </button>
+        </div>
 
-      {/* Live Calendar vs Master 30-Day Template Toggle */}
-      <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#E6E0D4] bg-white p-1">
-        <button
-          type="button"
-          onClick={() => setCalendarMode("live")}
-          className={cn(
-            "min-h-9 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer",
-            calendarMode === "live"
-              ? "bg-[#1C1917] text-white"
-              : "text-[#6B655D] hover:text-[#1C1917]",
-          )}
-        >
-          Live Calendar
-        </button>
-        <button
-          type="button"
-          onClick={() => setCalendarMode("template")}
-          className={cn(
-            "min-h-9 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer",
-            calendarMode === "template"
-              ? "bg-[#1C1917] text-white"
-              : "text-[#6B655D] hover:text-[#1C1917]",
-          )}
-        >
-          Master 30-Day Template
-        </button>
+        <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#E6E0D4] bg-white p-1">
+          <button
+            type="button"
+            onClick={() => setCalendarMode("live")}
+            className={cn(
+              "min-h-10 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer",
+              calendarMode === "live"
+                ? "bg-[#1C1917] text-white"
+                : "text-[#6B655D] hover:text-[#1C1917]",
+            )}
+          >
+            Live Calendar
+          </button>
+          <button
+            type="button"
+            onClick={() => setCalendarMode("template")}
+            className={cn(
+              "min-h-10 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer",
+              calendarMode === "template"
+                ? "bg-[#1C1917] text-white"
+                : "text-[#6B655D] hover:text-[#1C1917]",
+            )}
+          >
+            Master 30-Day Template
+          </button>
+        </div>
       </div>
 
       {calendarMode === "live" ? (
@@ -212,9 +213,9 @@ export function CalendarView({
                   ))}
                 </div>
 
-                <div className="grid grid-cols-7 gap-y-1.5 gap-x-1">
+                <div className="grid grid-cols-7 gap-y-1.5 gap-x-1 md:gap-2">
                   {Array.from({ length: firstWeekday }).map((_, i) => (
-                    <div key={`pad-${i}`} className="h-12" />
+                    <div key={`pad-${i}`} className="h-12 md:h-16" />
                   ))}
 
                   {Array.from({ length: daysInMonth }, (_, idx) => idx + 1).map(
@@ -245,11 +246,11 @@ export function CalendarView({
                             setDrawerOpen(true);
                           }}
                           aria-label={`Open menu for ${dateStr}${panchang ? ` (${panchang.name_en})` : ""}`}
-                          className="group flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl transition-all duration-150 hover:bg-[#F7F5F0] active:scale-95 cursor-pointer"
+                          className="group flex h-12 md:h-16 flex-col items-center justify-center gap-0.5 md:gap-1 rounded-xl md:border md:border-[#F0ECE3] transition-all duration-150 hover:bg-[#F7F5F0] active:scale-95 cursor-pointer"
                         >
                           <span
                             className={cn(
-                              "flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors",
+                              "flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full text-xs md:text-sm font-semibold tabular-nums transition-colors",
                               isSelected
                                 ? "bg-[#1F4D3A] text-white"
                                 : "text-[#1C1917] group-hover:bg-[#EFECE4]",
@@ -257,18 +258,18 @@ export function CalendarView({
                           >
                             {day}
                           </span>
-                          <div className="flex h-2.5 items-center gap-1">
+                          <div className="flex h-2.5 md:h-4 items-center gap-1">
                             {panchang ? (
                               <span
                                 title={`${panchang.name_en} (${panchang.name_mr})`}
                                 className={cn(
-                                  "h-1.5 w-1.5 rounded-full",
+                                  "h-1.5 w-1.5 md:h-2 md:w-2 rounded-full",
                                   panchangDotClass(panchang.lock_level),
                                 )}
                               />
                             ) : null}
                             {dishCount > 0 ? (
-                              <span className="text-[9px] font-medium text-[#9C958B] tabular-nums">
+                              <span className="text-[9px] md:text-[10px] md:rounded-md md:bg-[#F7F5F0] md:px-1.5 font-medium text-[#9C958B] tabular-nums">
                                 {dishCount}
                               </span>
                             ) : null}
@@ -306,7 +307,7 @@ export function CalendarView({
               Master 30-Day loop. Live date overrides never mutate this
               template.
             </p>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-10 gap-2">
               {Array.from({ length: 30 }, (_, idx) => idx + 1).map((dayNum) => {
                 const allowedScopes = getAllowedScopesForBranch(branch);
                 const count = templateSlots.filter(

@@ -41,7 +41,7 @@ export function MobileDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C1917]/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C1917]/40 backdrop-blur-[2px] md:items-center md:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -51,12 +51,12 @@ export function MobileDrawer({
     >
       <div
         className={cn(
-          "flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-3xl bg-[#F7F5F0] shadow-[0_-12px_36px_rgba(28,25,23,0.14)] animate-in slide-in-from-bottom duration-200",
+          "flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-3xl bg-[#F7F5F0] shadow-[0_-12px_36px_rgba(28,25,23,0.14)] animate-in slide-in-from-bottom duration-200 md:max-h-[86dvh] md:max-w-xl md:rounded-3xl md:border md:border-[#E6E0D4] md:shadow-[0_24px_64px_rgba(28,25,23,0.16)] md:overflow-hidden",
           className,
         )}
       >
-        <div className="border-b border-[#E6E0D4] px-5 pb-3.5 pt-2.5">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#D6CFC2]" />
+        <div className="border-b border-[#E6E0D4] px-5 pb-3.5 pt-2.5 md:pt-4">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#D6CFC2] md:hidden" />
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-serif text-[20px] font-semibold leading-snug tracking-tight text-[#1C1917] truncate">
@@ -80,7 +80,7 @@ export function MobileDrawer({
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
 
         {footer ? (
-          <div className="border-t border-[#E6E0D4] bg-white px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <div className="border-t border-[#E6E0D4] bg-white px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] md:pb-4">
             {footer}
           </div>
         ) : null}

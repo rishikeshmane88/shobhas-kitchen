@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#EFECE4] text-[#1C1917] antialiased">
+      <body className="min-h-full bg-[#F7F5F0] text-[#1C1917] antialiased">
         {children}
       </body>
     </html>

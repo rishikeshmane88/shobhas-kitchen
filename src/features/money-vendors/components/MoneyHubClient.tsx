@@ -24,7 +24,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { runWithRetry, useToast } from "@/components/ui/toast";
 import { QuickVendorDrawer } from "@/features/autopilot-playbook/components/QuickVendorDrawer";
 import { formatHumanDate } from "@/features/autopilot-playbook/engine";
-import type { VendorRow } from "@/features/autopilot-playbook/schema";
 import {
   restoreCashTransferAction,
   restoreMoneyTransactionAction,
@@ -159,47 +158,25 @@ export function MoneyHubClient({
 
   return (
     <div className="space-y-5">
-      {/* Header + Add Vendor + Sunday Audit Card */}
-      <div className="space-y-3">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-              Money Rail &amp; Custody
-            </p>
-            <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917]">
-              Cash &amp; Vendor Udhari
-            </h1>
-          </div>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => setQuickVendorOpen(true)}
-          >
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.6} />
-            <span>Add Vendor</span>
-          </Button>
+      {/* Header + Add Vendor */}
+      <div className="flex items-end justify-between gap-2">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            Money Rail &amp; Custody
+          </p>
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] lg:text-[28px]">
+            Cash &amp; Vendor Udhari
+          </h1>
         </div>
-
-        <Link
-          href="/money/audit"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-[#D3E4DC] bg-[#EBF3EF]/80 px-4 py-3.5 text-[#1F4D3A] shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all duration-150 hover:bg-[#EBF3EF] active:scale-[0.98]"
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => setQuickVendorOpen(true)}
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F4D3A] text-white">
-              <CalendarCheck2 className="h-5 w-5" strokeWidth={1.6} />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-[#1C1917]">
-                Sunday 10-Min Weekly Audit
-              </p>
-              <p className="text-[11px] text-[#1F4D3A]">
-                Shop 69 vs Shop 118 Net Profit &amp; Google Sheets sync
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#1F4D3A]" strokeWidth={1.6} />
-        </Link>
+          <Plus className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>Add Vendor</span>
+        </Button>
       </div>
 
       {/* Family Cash Custody Strip */}
@@ -220,14 +197,14 @@ export function MoneyHubClient({
           </button>
         </div>
 
-        <div className="flex gap-2.5 overflow-x-auto pb-1 snap-x no-scrollbar">
+        <div className="flex gap-2.5 overflow-x-auto pb-1 snap-x no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-3 md:overflow-visible md:pb-0">
           {custodyBalances.map((holder) => {
             const type = holder.holder_type ?? "owner";
             const net = holder.net_cash_paise ?? 0;
             return (
               <Card
                 key={holder.holder_key ?? holder.holder_label}
-                className="min-w-[154px] shrink-0 snap-start"
+                className="min-w-[154px] shrink-0 snap-start md:min-w-0"
               >
                 <CardContent className="p-3.5 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#6B655D]">
@@ -269,52 +246,76 @@ export function MoneyHubClient({
             );
           })}
         </div>
-
-        {recentTransfers.length > 0 ? (
-          <Card>
-            <CardContent className="p-4 space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-                Recent Cash Handoffs
-              </p>
-              <div className="divide-y divide-[#F0ECE3]">
-                {recentTransfers.map((tr) => (
-                  <div
-                    key={tr.id}
-                    className="flex items-center justify-between gap-2 py-2.5 first:pt-0.5 last:pb-0"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[#1C1917]">
-                        {holderLabels.get(tr.from_holder) ?? tr.from_holder} →{" "}
-                        {holderLabels.get(tr.to_holder) ?? tr.to_holder}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-[#9C958B] truncate tabular-nums">
-                        {formatHumanDate(tr.transfer_date)}
-                        {tr.note ? ` · ${tr.note}` : ""}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-xs font-semibold text-[#1F4D3A] tabular-nums">
-                        {formatPaiseToRupees(tr.amount_paise)}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="Soft delete handoff"
-                        onClick={() => handleSoftDeleteTransfer(tr.id)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9C958B] transition-colors hover:bg-[#FDECEC] hover:text-[#A62C2B] cursor-pointer"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        ) : null}
       </section>
 
-      {/* Vendor Directory & Udhari Ledger */}
-      <section className="space-y-3">
+      {/* Responsive 2-Column Split: Ledger (left) + Audit & Handoffs (right) */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <aside className="order-1 lg:order-2 lg:col-span-5 space-y-4 lg:sticky lg:top-8">
+          <Link
+            href="/money/audit"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-[#D3E4DC] bg-[#EBF3EF]/80 px-4 py-3.5 text-[#1F4D3A] shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all duration-150 hover:bg-[#EBF3EF] active:scale-[0.98]"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F4D3A] text-white">
+                <CalendarCheck2 className="h-5 w-5" strokeWidth={1.6} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-[#1C1917]">
+                  Sunday 10-Min Weekly Audit
+                </p>
+                <p className="text-[11px] text-[#1F4D3A]">
+                  Shop 69 vs Shop 118 Net Profit &amp; Google Sheets sync
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#1F4D3A]" strokeWidth={1.6} />
+          </Link>
+
+          {recentTransfers.length > 0 ? (
+            <Card>
+              <CardContent className="p-4 space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  Recent Cash Handoffs
+                </p>
+                <div className="divide-y divide-[#F0ECE3]">
+                  {recentTransfers.map((tr) => (
+                    <div
+                      key={tr.id}
+                      className="flex items-center justify-between gap-2 py-2.5 first:pt-0.5 last:pb-0"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-[#1C1917]">
+                          {holderLabels.get(tr.from_holder) ?? tr.from_holder} →{" "}
+                          {holderLabels.get(tr.to_holder) ?? tr.to_holder}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#9C958B] truncate tabular-nums">
+                          {formatHumanDate(tr.transfer_date)}
+                          {tr.note ? ` · ${tr.note}` : ""}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-xs font-semibold text-[#1F4D3A] tabular-nums">
+                          {formatPaiseToRupees(tr.amount_paise)}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Soft delete handoff"
+                          onClick={() => handleSoftDeleteTransfer(tr.id)}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9C958B] transition-colors hover:bg-[#FDECEC] hover:text-[#A62C2B] cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+        </aside>
+
+        {/* Vendor Directory & Udhari Ledger */}
+        <section className="order-2 lg:order-1 lg:col-span-7 space-y-3">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
@@ -537,11 +538,12 @@ export function MoneyHubClient({
           })}
         </div>
       </section>
+      </div>
 
       <QuickVendorDrawer
         open={quickVendorOpen}
         onClose={() => setQuickVendorOpen(false)}
-        onSaved={(_saved: VendorRow) => {
+        onSaved={() => {
           router.refresh();
         }}
       />

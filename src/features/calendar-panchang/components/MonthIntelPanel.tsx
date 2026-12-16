@@ -70,7 +70,7 @@ export function MonthIntelPanel({
       </Card>
 
       {isLoading ? (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
@@ -79,7 +79,7 @@ export function MonthIntelPanel({
           ))}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {insights.map((card) => (
             <Card
               key={card.id}

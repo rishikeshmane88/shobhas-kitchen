@@ -45,7 +45,16 @@ const RATING_OPTIONS: Array<{
   },
 ];
 
-export function DaySignalBar({ branch, date, initial }: DaySignalBarProps) {
+export function DaySignalBar(props: DaySignalBarProps) {
+  return (
+    <DaySignalBarContent
+      key={`${props.branch}-${props.date}-${props.initial?.updated_at ?? "empty"}`}
+      {...props}
+    />
+  );
+}
+
+function DaySignalBarContent({ branch, date, initial }: DaySignalBarProps) {
   const toast = useToast();
   const [rating, setRating] = React.useState<DayRating | null>(
     initial?.rating ?? null,
@@ -54,11 +63,6 @@ export function DaySignalBar({ branch, date, initial }: DaySignalBarProps) {
     (initial?.context_chips as ContextChip[]) ?? [],
   );
   const [savedFlag, setSavedFlag] = React.useState(false);
-
-  React.useEffect(() => {
-    setRating(initial?.rating ?? null);
-    setChips((initial?.context_chips as ContextChip[]) ?? []);
-  }, [initial]);
 
   async function persist(nextRating: DayRating, nextChips: ContextChip[]) {
     const prevRating = rating;

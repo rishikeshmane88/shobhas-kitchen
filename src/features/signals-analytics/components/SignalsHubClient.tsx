@@ -52,18 +52,17 @@ export function SignalsHubClient({
   const router = useRouter();
   const toast = useToast();
   const [activeTab, setActiveTab] = React.useState<SignalsTab>("patterns");
-  const [trials, setTrials] =
-    React.useState<TrialDishEvaluation[]>(initialTrials);
+  const [dismissedIds, setDismissedIds] = React.useState<string[]>([]);
   const [busyId, setBusyId] = React.useState<string | null>(null);
 
-  React.useEffect(() => {
-    setTrials(initialTrials);
-  }, [initialTrials]);
+  const trials = React.useMemo(
+    () => initialTrials.filter((t) => !dismissedIds.includes(t.dish.id)),
+    [initialTrials, dismissedIds],
+  );
 
   async function handlePromote(dishId: string, dishName: string) {
-    const prev = trials;
     setBusyId(dishId);
-    setTrials((curr) => curr.filter((t) => t.dish.id !== dishId));
+    setDismissedIds((curr) => [...curr, dishId]);
     try {
       const res = await runWithRetry(() => promoteTrialDishAction(dishId), {
         toast,
@@ -73,7 +72,7 @@ export function SignalsHubClient({
       if (res?.ok) {
         router.refresh();
       } else {
-        setTrials(prev);
+        setDismissedIds((curr) => curr.filter((id) => id !== dishId));
       }
     } finally {
       setBusyId(null);
@@ -81,9 +80,8 @@ export function SignalsHubClient({
   }
 
   async function handleRetire(dishId: string, dishName: string) {
-    const prev = trials;
     setBusyId(dishId);
-    setTrials((curr) => curr.filter((t) => t.dish.id !== dishId));
+    setDismissedIds((curr) => [...curr, dishId]);
     try {
       const res = await runWithRetry(() => retireTrialDishAction(dishId), {
         toast,
@@ -93,7 +91,7 @@ export function SignalsHubClient({
       if (res?.ok) {
         router.refresh();
       } else {
-        setTrials(prev);
+        setDismissedIds((curr) => curr.filter((id) => id !== dishId));
       }
     } finally {
       setBusyId(null);
@@ -104,30 +102,33 @@ export function SignalsHubClient({
 
   return (
     <div className="space-y-5">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-          2-Second Signals &amp; Bulk Savings
-        </p>
-        <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917]">
-          Patterns, Trials &amp; Bulk Buy
-        </h1>
-      </div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            2-Second Signals &amp; Bulk Savings
+          </p>
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] lg:text-[28px]">
+            Patterns, Trials &amp; Bulk Buy
+          </h1>
+        </div>
 
-      <SegmentedTabs
-        value={activeTab}
-        onChange={setActiveTab}
-        options={[
-          { value: "bulk", label: "Bulk Buy" },
-          { value: "patterns", label: "Patterns" },
-          {
-            value: "trials",
-            label:
-              readyCount > 0
-                ? `Trials (${trials.length} · ${readyCount}!)`
-                : `Trials (${trials.length})`,
-          },
-        ]}
-      />
+        <SegmentedTabs
+          value={activeTab}
+          onChange={setActiveTab}
+          className="md:w-96"
+          options={[
+            { value: "bulk", label: "Bulk Buy" },
+            { value: "patterns", label: "Patterns" },
+            {
+              value: "trials",
+              label:
+                readyCount > 0
+                  ? `Trials (${trials.length} · ${readyCount}!)`
+                  : `Trials (${trials.length})`,
+            },
+          ]}
+        />
+      </div>
 
       {activeTab === "patterns" ? (
         <div className="space-y-4">
@@ -164,160 +165,163 @@ export function SignalsHubClient({
             </div>
           </Card>
 
-          {/* Repeat Leftover Culprits */}
-          <section className="space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <AlertTriangle
-                className="h-4 w-4 text-[#9A5B13]"
-                strokeWidth={1.6}
-              />
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-                Repeat Leftover Alerts (Non-Rain)
-              </h2>
-            </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+            {/* Top Winners (left 7 cols) */}
+            <section className="space-y-2.5 lg:col-span-7">
+              <div className="flex items-center gap-1.5">
+                <TrendingUp
+                  className="h-4 w-4 text-[#1F4D3A]"
+                  strokeWidth={1.6}
+                />
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  Top Performing Dishes (60-Day View)
+                </h2>
+              </div>
 
-            {patterns.repeatLeftovers.length === 0 ? (
-              <Card>
-                <CardContent className="p-4 text-xs text-[#6B655D]">
-                  No repeat non-rain leftover culprits in the last 60 days.
-                </CardContent>
-              </Card>
-            ) : (
-              <Card className="border-[#F2DFB8] bg-[#FDF5E6]/60">
-                <CardContent className="p-4 divide-y divide-[#F2DFB8]/70">
-                  {patterns.repeatLeftovers.map((item) => (
-                    <div
-                      key={item.dishId}
-                      className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#1C1917] truncate">
-                          {item.name}
-                        </p>
-                        <p className="text-[11px] text-[#9A5B13] truncate tabular-nums">
-                          Dates: {item.dates.join(", ")}
-                        </p>
-                      </div>
-                      <Badge variant="warning" className="shrink-0 tabular-nums">
-                        {item.count}× Leftover
-                      </Badge>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            )}
-          </section>
-
-          {/* Top Winners */}
-          <section className="space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <TrendingUp
-                className="h-4 w-4 text-[#1F4D3A]"
-                strokeWidth={1.6}
-              />
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-                Top Performing Dishes (60-Day View)
-              </h2>
-            </div>
-
-            {patterns.topWinners.length === 0 ? (
-              <Card>
-                <CardContent className="p-4 text-xs text-[#6B655D]">
-                  Tap Sold Out / Normal on Today&apos;s Card to build 60-day
-                  dish rankings (needs ≥ 2 rated runs per dish).
-                </CardContent>
-              </Card>
-            ) : (
-              <Card>
-                <CardContent className="p-4 divide-y divide-[#F0ECE3]">
-                  {patterns.topWinners.map((w) => (
-                    <div
-                      key={w.dishId}
-                      className="py-3 first:pt-0 last:pb-0 space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#1C1917] truncate">
-                            {w.name}
-                          </p>
-                          <p className="text-[11px] text-[#6B655D] tabular-nums">
-                            {w.soldOutCount}/{w.ratedRuns} runs sold out
-                            {w.avgWeeklyRevenuePaise !== null
-                              ? ` · Avg week ${formatPaiseToRupees(w.avgWeeklyRevenuePaise)}`
-                              : ""}
-                          </p>
+              {patterns.topWinners.length === 0 ? (
+                <Card>
+                  <CardContent className="p-4 text-xs text-[#6B655D]">
+                    Tap Sold Out / Normal on Today&apos;s Card to build 60-day
+                    dish rankings (needs ≥ 2 rated runs per dish).
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card>
+                  <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                    {patterns.topWinners.map((w) => (
+                      <div
+                        key={w.dishId}
+                        className="py-3 first:pt-0 last:pb-0 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#1C1917] truncate">
+                              {w.name}
+                            </p>
+                            <p className="text-[11px] text-[#6B655D] tabular-nums">
+                              {w.soldOutCount}/{w.ratedRuns} runs sold out
+                              {w.avgWeeklyRevenuePaise !== null
+                                ? ` · Avg week ${formatPaiseToRupees(w.avgWeeklyRevenuePaise)}`
+                                : ""}
+                            </p>
+                          </div>
+                          <Badge variant="veg" className="shrink-0 tabular-nums">
+                            {w.soldOutRatePct}%
+                          </Badge>
                         </div>
-                        <Badge variant="veg" className="shrink-0 tabular-nums">
-                          {w.soldOutRatePct}%
-                        </Badge>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                          <div
+                            className="h-full rounded-full bg-[#1F4D3A]"
+                            style={{
+                              width: `${Math.min(100, Math.max(4, w.soldOutRatePct))}%`,
+                            }}
+                          />
+                        </div>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
+            </section>
+
+            {/* Repeat Leftover Culprits + Context Impact (right 5 cols) */}
+            <div className="space-y-4 lg:col-span-5">
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <AlertTriangle
+                    className="h-4 w-4 text-[#9A5B13]"
+                    strokeWidth={1.6}
+                  />
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                    Repeat Leftover Alerts (Non-Rain)
+                  </h2>
+                </div>
+
+                {patterns.repeatLeftovers.length === 0 ? (
+                  <Card>
+                    <CardContent className="p-4 text-xs text-[#6B655D]">
+                      No repeat non-rain leftover culprits in the last 60 days.
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <Card className="border-[#F2DFB8] bg-[#FDF5E6]/60">
+                    <CardContent className="p-4 divide-y divide-[#F2DFB8]/70">
+                      {patterns.repeatLeftovers.map((item) => (
                         <div
-                          className="h-full rounded-full bg-[#1F4D3A]"
-                          style={{
-                            width: `${Math.min(100, Math.max(4, w.soldOutRatePct))}%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            )}
-          </section>
+                          key={item.dishId}
+                          className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#1C1917] truncate">
+                              {item.name}
+                            </p>
+                            <p className="text-[11px] text-[#9A5B13] truncate tabular-nums">
+                              Dates: {item.dates.join(", ")}
+                            </p>
+                          </div>
+                          <Badge variant="warning" className="shrink-0 tabular-nums">
+                            {item.count}× Leftover
+                          </Badge>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
+              </section>
 
-          {/* Context Impact Summary */}
-          <section className="space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <CloudRain
-                className="h-4 w-4 text-[#C86D3B]"
-                strokeWidth={1.6}
-              />
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-                Rain &amp; Context Impact
-              </h2>
+              <section className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <CloudRain
+                    className="h-4 w-4 text-[#C86D3B]"
+                    strokeWidth={1.6}
+                  />
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                    Rain &amp; Context Impact
+                  </h2>
+                </div>
+
+                <Card>
+                  <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                    {patterns.contextImpact.map((ctx) => {
+                      const total = ctx.days || 1;
+                      const soldPct = Math.round((ctx.soldOut / total) * 100);
+                      const leftPct = Math.round((ctx.leftover / total) * 100);
+                      return (
+                        <div
+                          key={ctx.chip}
+                          className="py-2.5 first:pt-0 last:pb-0 space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-semibold text-[#1C1917]">
+                              {ctx.chip}
+                            </span>
+                            <span className="text-[11px] text-[#6B655D] tabular-nums">
+                              {ctx.days}d · {ctx.soldOut} Sold Out ·{" "}
+                              {ctx.normal} Normal · {ctx.leftover} Leftover
+                            </span>
+                          </div>
+                          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                            {ctx.days > 0 ? (
+                              <>
+                                <div
+                                  className="h-full bg-[#1F4D3A]"
+                                  style={{ width: `${soldPct}%` }}
+                                />
+                                <div
+                                  className="h-full bg-[#C86D3B]"
+                                  style={{ width: `${leftPct}%` }}
+                                />
+                              </>
+                            ) : null}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </CardContent>
+                </Card>
+              </section>
             </div>
-
-            <Card>
-              <CardContent className="p-4 divide-y divide-[#F0ECE3]">
-                {patterns.contextImpact.map((ctx) => {
-                  const total = ctx.days || 1;
-                  const soldPct = Math.round((ctx.soldOut / total) * 100);
-                  const leftPct = Math.round((ctx.leftover / total) * 100);
-                  return (
-                    <div
-                      key={ctx.chip}
-                      className="py-2.5 first:pt-0 last:pb-0 space-y-1.5"
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#1C1917]">
-                          {ctx.chip}
-                        </span>
-                        <span className="text-[11px] text-[#6B655D] tabular-nums">
-                          {ctx.days}d · {ctx.soldOut} Sold Out · {ctx.normal}{" "}
-                          Normal · {ctx.leftover} Leftover
-                        </span>
-                      </div>
-                      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
-                        {ctx.days > 0 ? (
-                          <>
-                            <div
-                              className="h-full bg-[#1F4D3A]"
-                              style={{ width: `${soldPct}%` }}
-                            />
-                            <div
-                              className="h-full bg-[#C86D3B]"
-                              style={{ width: `${leftPct}%` }}
-                            />
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                  );
-                })}
-              </CardContent>
-            </Card>
-          </section>
+          </div>
         </div>
       ) : activeTab === "trials" ? (
         <div className="space-y-3">
@@ -340,7 +344,7 @@ export function SignalsHubClient({
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {trials.map((item) => (
                 <Card key={item.dish.id}>
                   <CardContent className="p-4 space-y-3">

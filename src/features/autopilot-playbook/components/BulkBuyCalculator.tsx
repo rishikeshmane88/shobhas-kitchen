@@ -118,39 +118,42 @@ export function BulkBuyCalculator({
         </span>
       </div>
 
-      <SegmentedTabs
-        value={groupFilter}
-        onChange={setGroupFilter}
-        options={[
-          { value: "all", label: `All (${items.length})` },
-          { value: "dry_staple", label: "Dry Staples" },
-          { value: "perishable", label: "Perishables" },
-        ]}
-      />
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <SegmentedTabs
+          value={groupFilter}
+          onChange={setGroupFilter}
+          className="md:w-80"
+          options={[
+            { value: "all", label: `All (${items.length})` },
+            { value: "dry_staple", label: "Dry Staples" },
+            { value: "perishable", label: "Perishables" },
+          ]}
+        />
 
-      <div className="grid grid-cols-2 gap-2">
-        <Button type="button" variant="outline" onClick={handleCopyExport}>
-          {copied ? (
-            <>
-              <Check className="h-4 w-4 text-[#1F4D3A]" strokeWidth={1.6} />
-              <span>Copied</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-4 w-4" strokeWidth={1.6} />
-              <span>Copy List</span>
-            </>
-          )}
-        </Button>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 text-sm font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
-        >
-          <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
-          <span>WhatsApp Order</span>
-        </a>
+        <div className="grid grid-cols-2 gap-2 md:flex md:items-center">
+          <Button type="button" variant="outline" onClick={handleCopyExport}>
+            {copied ? (
+              <>
+                <Check className="h-4 w-4 text-[#1F4D3A]" strokeWidth={1.6} />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" strokeWidth={1.6} />
+                <span>Copy List</span>
+              </>
+            )}
+          </Button>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3.5 text-sm font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+            <span>WhatsApp Order</span>
+          </a>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -160,25 +163,22 @@ export function BulkBuyCalculator({
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardContent className="p-4 divide-y divide-[#F0ECE3]">
-            {filtered.map((item) => {
-              const currentInput =
-                draftQty[item.ingredientKey] ??
-                (item.baselineQtyPerRun !== null
-                  ? String(item.baselineQtyPerRun)
-                  : "");
-              const isSaving = savingKey === item.ingredientKey;
-              const freqPct = Math.min(
-                100,
-                Math.max(4, Math.round((item.daysUsed / 30) * 100)),
-              );
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {filtered.map((item) => {
+            const currentInput =
+              draftQty[item.ingredientKey] ??
+              (item.baselineQtyPerRun !== null
+                ? String(item.baselineQtyPerRun)
+                : "");
+            const isSaving = savingKey === item.ingredientKey;
+            const freqPct = Math.min(
+              100,
+              Math.max(4, Math.round((item.daysUsed / 30) * 100)),
+            );
 
-              return (
-                <div
-                  key={item.ingredientKey}
-                  className="py-3.5 first:pt-0 last:pb-0 space-y-2.5"
-                >
+            return (
+              <Card key={item.ingredientKey}>
+                <CardContent className="p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-[#1C1917] truncate">
@@ -279,11 +279,11 @@ export function BulkBuyCalculator({
                       ) : null}
                     </div>
                   ) : null}
-                </div>
-              );
-            })}
-          </CardContent>
-        </Card>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
       )}
     </div>
   );

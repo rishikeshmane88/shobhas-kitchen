@@ -69,12 +69,12 @@ export function detectPurchaseLeaks(
   const alerts: LeakAlert[] = [];
 
   // 1. Staple burn-interval drop (> 15%) for LPG, Oil, Atta per branch
-  const stapleTags = ["lpg_cylinder", "oil_tin", "atta_sack"] as const;
+  type StapleTagKey = "lpg_cylinder" | "oil_tin" | "atta_sack";
   const stapleGroups = new Map<
     string,
     {
       branch: Database["public"]["Enums"]["branch_code"];
-      tag: (typeof stapleTags)[number];
+      tag: StapleTagKey;
       dates: string[];
     }
   >();

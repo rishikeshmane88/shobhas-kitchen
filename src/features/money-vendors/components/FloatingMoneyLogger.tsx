@@ -50,27 +50,63 @@ interface FloatingMoneyLoggerProps {
   todayIst: string;
 }
 
-export function FloatingMoneyLogger({
+export function FloatingMoneyLogger(props: FloatingMoneyLoggerProps) {
+  const { open, tab, prefill, closeLogger, setTab } = useMoneyLogger();
+  if (!open) return null;
+
+  return (
+    <FloatingMoneyLoggerContent
+      key={`${props.todayIst}-${tab}-${prefill?.vendorId ?? ""}-${prefill?.branchUi ?? ""}-${prefill?.paymentMode ?? ""}`}
+      {...props}
+      tab={tab}
+      prefill={prefill}
+      closeLogger={closeLogger}
+      setTab={setTab}
+    />
+  );
+}
+
+function FloatingMoneyLoggerContent({
   initialVendors,
   owners,
   todayIst,
-}: FloatingMoneyLoggerProps) {
+  tab,
+  prefill,
+  closeLogger,
+  setTab,
+}: FloatingMoneyLoggerProps & {
+  tab: "bill" | "handoff";
+  prefill: ReturnType<typeof useMoneyLogger>["prefill"];
+  closeLogger: () => void;
+  setTab: (t: "bill" | "handoff") => void;
+}) {
   const router = useRouter();
   const toast = useToast();
-  const { open, tab, prefill, closeLogger, setTab } = useMoneyLogger();
 
-  const [vendors, setVendors] = React.useState<VendorRow[]>(initialVendors);
+  const [addedVendors, setAddedVendors] = React.useState<VendorRow[]>([]);
+  const vendors = React.useMemo(() => {
+    const map = new Map<string, VendorRow>();
+    for (const v of addedVendors) map.set(v.id, v);
+    for (const v of initialVendors) {
+      if (!map.has(v.id)) map.set(v.id, v);
+    }
+    return Array.from(map.values());
+  }, [initialVendors, addedVendors]);
   const [quickVendorOpen, setQuickVendorOpen] = React.useState(false);
 
-  React.useEffect(() => {
-    setVendors(initialVendors);
-  }, [initialVendors]);
-
   // Tab A: Bill / Payout state
-  const [branchUi, setBranchUi] = React.useState<BranchUi>("SHOP_69");
-  const [vendorId, setVendorId] = React.useState<string>("");
-  const [amountRaw, setAmountRaw] = React.useState("");
-  const [paymentMode, setPaymentMode] = React.useState<PaymentMode>("CASH");
+  const [branchUi, setBranchUi] = React.useState<BranchUi>(
+    prefill?.branchUi ?? "SHOP_69",
+  );
+  const [vendorId, setVendorId] = React.useState<string>(
+    prefill?.vendorId ?? "",
+  );
+  const [amountRaw, setAmountRaw] = React.useState(
+    prefill?.amountRupees ?? "",
+  );
+  const [paymentMode, setPaymentMode] = React.useState<PaymentMode>(
+    prefill?.paymentMode ?? "CASH",
+  );
   const [settlementVia, setSettlementVia] = React.useState<"CASH" | "UPI">(
     "CASH",
   );
@@ -98,21 +134,6 @@ export function FloatingMoneyLogger({
   const [savingHandoff, setSavingHandoff] = React.useState(false);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-
-  React.useEffect(() => {
-    if (!open) return;
-    setReceiptWaUrl(null);
-    setTxnDate(todayIst);
-    setHandoffDate(todayIst);
-    if (prefill) {
-      if (prefill.branchUi) setBranchUi(prefill.branchUi);
-      if (prefill.vendorId) setVendorId(prefill.vendorId);
-      if (prefill.paymentMode) setPaymentMode(prefill.paymentMode);
-      if (prefill.amountRupees !== undefined) {
-        setAmountRaw(prefill.amountRupees);
-      }
-    }
-  }, [open, prefill, todayIst]);
 
   const filteredVendors = React.useMemo(
     () => vendors.filter((v) => isVendorAllowedForBranch(v, branchUi)),
@@ -313,7 +334,7 @@ export function FloatingMoneyLogger({
   return (
     <>
       <MobileDrawer
-        open={open}
+        open={true}
         onClose={closeLogger}
         title="2-Tap Money Logger"
         subtitle="Under 8 sec bill, payout, or family cash handoff"
@@ -846,7 +867,7 @@ export function FloatingMoneyLogger({
         open={quickVendorOpen}
         onClose={() => setQuickVendorOpen(false)}
         onSaved={(saved) => {
-          setVendors((prev) => {
+          setAddedVendors((prev) => {
             const exists = prev.some((v) => v.id === saved.id);
             return exists
               ? prev.map((v) => (v.id === saved.id ? saved : v))

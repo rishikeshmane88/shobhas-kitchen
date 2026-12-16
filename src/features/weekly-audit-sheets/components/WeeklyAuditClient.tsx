@@ -76,17 +76,35 @@ export function WeeklyAuditClient({
     return map;
   }, [savedAudits]);
 
-  const [shop69Cash, setShop69Cash] = React.useState("");
-  const [shop69Upi, setShop69Upi] = React.useState("");
-  const [shop118Cash, setShop118Cash] = React.useState("");
-  const [shop118Upi, setShop118Upi] = React.useState("");
+  const initialWeekPair = savedByWeek.get(weekOptions[0]);
+  const [shop69Cash, setShop69Cash] = React.useState(() =>
+    initialWeekPair?.SHOP_69
+      ? formatPaisePlainDecimal(initialWeekPair.SHOP_69.cash_total_paise)
+      : "",
+  );
+  const [shop69Upi, setShop69Upi] = React.useState(() =>
+    initialWeekPair?.SHOP_69
+      ? formatPaisePlainDecimal(initialWeekPair.SHOP_69.upi_total_paise)
+      : "",
+  );
+  const [shop118Cash, setShop118Cash] = React.useState(() =>
+    initialWeekPair?.SHOP_118
+      ? formatPaisePlainDecimal(initialWeekPair.SHOP_118.cash_total_paise)
+      : "",
+  );
+  const [shop118Upi, setShop118Upi] = React.useState(() =>
+    initialWeekPair?.SHOP_118
+      ? formatPaisePlainDecimal(initialWeekPair.SHOP_118.upi_total_paise)
+      : "",
+  );
 
   const [saving, setSaving] = React.useState(false);
   const [resyncingWeek, setResyncingWeek] = React.useState<string | null>(null);
   const [lastSync, setLastSync] = React.useState<SheetsSyncResult | null>(null);
 
-  React.useEffect(() => {
-    const existing = savedByWeek.get(selectedWeek);
+  function handleWeekChange(nextWeek: string) {
+    setSelectedWeek(nextWeek);
+    const existing = savedByWeek.get(nextWeek);
     setShop69Cash(
       existing?.SHOP_69
         ? formatPaisePlainDecimal(existing.SHOP_69.cash_total_paise)
@@ -107,7 +125,7 @@ export function WeeklyAuditClient({
         ? formatPaisePlainDecimal(existing.SHOP_118.upi_total_paise)
         : "",
     );
-  }, [selectedWeek, savedByWeek]);
+  }
 
   const parsed69Cash =
     parseRupeesToPaise(shop69Cash || "0", { allowZero: true }) ?? 0;
@@ -272,8 +290,12 @@ export function WeeklyAuditClient({
         </p>
       </div>
 
-      <form onSubmit={handleSaveAudit} className="space-y-4">
-        <Card>
+      <form
+        onSubmit={handleSaveAudit}
+        className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start"
+      >
+        <div className="space-y-4 lg:col-span-7">
+          <Card>
           <CardContent className="p-4 space-y-4">
             <div className="space-y-1.5">
               <label
@@ -286,7 +308,7 @@ export function WeeklyAuditClient({
               <select
                 id="audit-week-select"
                 value={selectedWeek}
-                onChange={(e) => setSelectedWeek(e.target.value)}
+                onChange={(e) => handleWeekChange(e.target.value)}
                 className="w-full min-h-11 rounded-xl border border-[#E6E0D4] bg-[#F7F5F0] px-3 text-xs font-semibold text-[#1C1917] tabular-nums"
               >
                 {weekOptions.map((wk) => (
@@ -382,8 +404,39 @@ export function WeeklyAuditClient({
           </CardContent>
         </Card>
 
-        {/* Two-Column Comparison Card */}
-        <Card>
+          <Button type="submit" size="lg" className="w-full" disabled={saving}>
+            {saving ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.6} />
+                <span>Saving &amp; Syncing...</span>
+              </>
+            ) : (
+              <>
+                <FileSpreadsheet className="h-4 w-4" strokeWidth={1.6} />
+                <span>Save Audit &amp; Sync Sheets</span>
+              </>
+            )}
+          </Button>
+
+          {lastSync && !lastSync.configured ? (
+            <div className="rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#9A5B13]">
+              Audit saved to Supabase! To enable Google Sheets backup, configure{" "}
+              <code>GOOGLE_SHEETS_CLIENT_EMAIL</code>,{" "}
+              <code>GOOGLE_SHEETS_PRIVATE_KEY</code>, and{" "}
+              <code>GOOGLE_SHEETS_SPREADSHEET_ID</code> in{" "}
+              <code>.env.local</code>.
+            </div>
+          ) : lastSync?.error ? (
+            <div className="rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3.5 py-2.5 text-[11px] text-[#A62C2B]">
+              Audit saved to Supabase, but Google Sheets sync returned:{" "}
+              {lastSync.error}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Two-Column Comparison Card + Combined Net Profit */}
+        <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-8">
+          <Card>
           <div className="grid grid-cols-2 divide-x divide-[#F0ECE3]">
             {(
               [
@@ -456,35 +509,7 @@ export function WeeklyAuditClient({
             </p>
           </CardContent>
         </Card>
-
-        <Button type="submit" size="lg" className="w-full" disabled={saving}>
-          {saving ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.6} />
-              <span>Saving &amp; Syncing...</span>
-            </>
-          ) : (
-            <>
-              <FileSpreadsheet className="h-4 w-4" strokeWidth={1.6} />
-              <span>Save Audit &amp; Sync Sheets</span>
-            </>
-          )}
-        </Button>
-
-        {lastSync && !lastSync.configured ? (
-          <div className="rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#9A5B13]">
-            Audit saved to Supabase! To enable Google Sheets backup, configure{" "}
-            <code>GOOGLE_SHEETS_CLIENT_EMAIL</code>,{" "}
-            <code>GOOGLE_SHEETS_PRIVATE_KEY</code>, and{" "}
-            <code>GOOGLE_SHEETS_SPREADSHEET_ID</code> in <code>.env.local</code>
-            .
-          </div>
-        ) : lastSync?.error ? (
-          <div className="rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3.5 py-2.5 text-[11px] text-[#A62C2B]">
-            Audit saved to Supabase, but Google Sheets sync returned:{" "}
-            {lastSync.error}
-          </div>
-        ) : null}
+        </div>
       </form>
 
       {/* Past Saved Audits */}

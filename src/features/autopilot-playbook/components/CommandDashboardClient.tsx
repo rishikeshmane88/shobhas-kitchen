@@ -281,38 +281,39 @@ export function CommandDashboardClient({
   return (
     <div className="space-y-5">
       {/* Editorial Today Header + Branch Filter */}
-      <div className="space-y-3">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-              Today&apos;s Service
-            </p>
-            <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] tabular-nums">
-              {formatHumanDate(todayDate)}
-            </h1>
-          </div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            Today&apos;s Service
+          </p>
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] tabular-nums lg:text-[28px]">
+            {formatHumanDate(todayDate)}
+          </h1>
+        </div>
+
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <SegmentedTabs
+            value={branchFilter}
+            onChange={setBranchFilter}
+            className="sm:w-56"
+            options={[
+              { value: "ALL", label: "All" },
+              { value: "SHOP_69", label: "69" },
+              { value: "SHOP_118", label: "118" },
+            ]}
+          />
 
           <Button
             type="button"
             size="sm"
             variant="outline"
             onClick={() => setShareDrawerOpen(true)}
-            className="shrink-0"
+            className="shrink-0 min-h-10"
           >
             <Share2 className="h-3.5 w-3.5" strokeWidth={1.6} />
             <span>Share Today&apos;s Menu</span>
           </Button>
         </div>
-
-        <SegmentedTabs
-          value={branchFilter}
-          onChange={setBranchFilter}
-          options={[
-            { value: "ALL", label: "All" },
-            { value: "SHOP_69", label: "69" },
-            { value: "SHOP_118", label: "118" },
-          ]}
-        />
       </div>
 
       {/* Serene Collapsible Red Flags Strip — shown only when active */}
@@ -375,7 +376,12 @@ export function CommandDashboardClient({
       ) : null}
 
       {/* Today's Menu Cards */}
-      <section className="space-y-3">
+      <section
+        className={cn(
+          "grid grid-cols-1 gap-4",
+          branchFilter === "ALL" ? "lg:grid-cols-2 lg:items-start" : "max-w-3xl",
+        )}
+      >
         {branchFilter === "ALL" || branchFilter === "SHOP_69"
           ? renderBranchCard("SHOP_69", todayDual.shop69)
           : null}
@@ -400,13 +406,15 @@ export function CommandDashboardClient({
           ) : null}
         </div>
 
-        <TellTheCookCard brief={cookPrepBrief} />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+          <TellTheCookCard brief={cookPrepBrief} />
 
-        <BuyTomorrowCard
-          date={tomorrowDate}
-          groups={buyTomorrowGroups}
-          onVendorSaved={handleVendorSaved}
-        />
+          <BuyTomorrowCard
+            date={tomorrowDate}
+            groups={buyTomorrowGroups}
+            onVendorSaved={handleVendorSaved}
+          />
+        </div>
       </section>
 
       {/* Subtle Link to Bulk Buy Calculator */}

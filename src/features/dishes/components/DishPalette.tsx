@@ -98,8 +98,8 @@ export function DishPalette({
       </div>
 
       {/* Filter Pills */}
-      <div className="space-y-2">
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+      <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar md:flex-wrap md:overflow-visible">
           <button
             type="button"
             onClick={() => setSlotFilter("ALL")}
@@ -129,7 +129,7 @@ export function DishPalette({
           ))}
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar md:flex-wrap md:overflow-visible">
           <button
             type="button"
             onClick={() => setDietFilter("ALL")}
@@ -194,7 +194,7 @@ export function DishPalette({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((dish) => {
             const dietBadgeVariant =
               dish.diet_type === "pure_veg"

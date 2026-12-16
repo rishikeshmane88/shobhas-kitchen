@@ -64,7 +64,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-[#E6E0D4] bg-[#F7F5F0]/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-[#E6E0D4] bg-[#F7F5F0]/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:max-w-2xl lg:hidden"
     >
       <div className="grid grid-cols-5 items-center px-1">
         {LEFT_TABS.map(renderTab)}

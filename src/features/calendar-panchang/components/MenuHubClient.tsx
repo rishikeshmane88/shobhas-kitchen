@@ -119,24 +119,27 @@ export function MenuHubClient({
 
   return (
     <div className="space-y-5">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-          Menu Planning &amp; Registry
-        </p>
-        <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917]">
-          Menu &amp; Calendar
-        </h1>
-      </div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            Menu Planning &amp; Registry
+          </p>
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] lg:text-[28px]">
+            Menu &amp; Calendar
+          </h1>
+        </div>
 
-      <SegmentedTabs
-        value={subView}
-        onChange={setSubView}
-        options={[
-          { value: "calendar", label: "Calendar" },
-          { value: "palette", label: "Dish Palette" },
-          { value: "intel", label: "Month Intel" },
-        ]}
-      />
+        <SegmentedTabs
+          value={subView}
+          onChange={setSubView}
+          className="md:w-96"
+          options={[
+            { value: "calendar", label: "Calendar" },
+            { value: "palette", label: "Dish Palette" },
+            { value: "intel", label: "Month Intel" },
+          ]}
+        />
+      </div>
 
       {subView === "calendar" ? (
         <CalendarView
