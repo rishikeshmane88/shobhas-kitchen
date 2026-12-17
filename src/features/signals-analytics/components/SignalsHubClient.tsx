@@ -18,6 +18,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { SegmentedTabs } from "@/components/ui/tabs";
 import { runWithRetry, useToast } from "@/components/ui/toast";
 import { BulkBuyCalculator } from "@/features/autopilot-playbook/components/BulkBuyCalculator";
+import { formatHumanDate } from "@/features/autopilot-playbook/engine";
 import type { IngredientBaselineRow } from "@/features/autopilot-playbook/schema";
 import type { TemplateSlotRow } from "@/features/calendar-panchang/engine";
 import type { DishWithDisplay } from "@/features/dishes/schema";
@@ -30,6 +31,10 @@ import type {
   FoodPatternsReport,
   TrialDishEvaluation,
 } from "@/features/signals-analytics/engine";
+import {
+  DAY_RATING_LABELS,
+  type DaySignalRow,
+} from "@/features/signals-analytics/schema";
 import { cn } from "@/lib/utils";
 
 type SignalsTab = "bulk" | "patterns" | "trials";
@@ -40,6 +45,7 @@ interface SignalsHubClientProps {
   templateSlots: TemplateSlotRow[];
   dishes: DishWithDisplay[];
   initialBaselines: IngredientBaselineRow[];
+  recentSignals?: DaySignalRow[];
 }
 
 export function SignalsHubClient({
@@ -48,6 +54,7 @@ export function SignalsHubClient({
   templateSlots,
   dishes,
   initialBaselines,
+  recentSignals = [],
 }: SignalsHubClientProps) {
   const router = useRouter();
   const toast = useToast();
@@ -222,6 +229,70 @@ export function SignalsHubClient({
                   </CardContent>
                 </Card>
               )}
+
+              {/* Recent 14-Day Signal Log */}
+              <div className="pt-2 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
+                    Recent 14-Day Signal Log
+                  </p>
+                  <span className="text-[11px] text-[#9E8271] tabular-nums">
+                    {recentSignals.length} logged
+                  </span>
+                </div>
+
+                {recentSignals.length === 0 ? (
+                  <Card>
+                    <CardContent className="p-4 text-xs text-[#6E5141]">
+                      No closing signals logged yet. Tap Sold Out, Normal, or
+                      Leftover on the Command tab.
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <Card>
+                    <CardContent className="p-4 divide-y divide-[#F2E7D6]">
+                      {recentSignals.map((sig) => (
+                        <div
+                          key={sig.id}
+                          className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-xs font-semibold text-[#24150E] tabular-nums">
+                                {formatHumanDate(sig.signal_date)}
+                              </span>
+                              <Badge
+                                variant={
+                                  sig.branch === "SHOP_69" ? "veg" : "nonveg"
+                                }
+                              >
+                                {sig.branch === "SHOP_69"
+                                  ? "Shop 69"
+                                  : "Shop 118"}
+                              </Badge>
+                              {sig.context_chips.map((chip) => (
+                                <Badge key={chip}>{chip}</Badge>
+                              ))}
+                            </div>
+                          </div>
+                          <Badge
+                            variant={
+                              sig.rating === "sold_out"
+                                ? "veg"
+                                : sig.rating === "heavy_leftover"
+                                  ? "warning"
+                                  : "info"
+                            }
+                            className="shrink-0"
+                          >
+                            {DAY_RATING_LABELS[sig.rating]}
+                          </Badge>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
             </section>
 
             {/* Repeat Leftover Culprits + Context Impact (right 5 cols) */}

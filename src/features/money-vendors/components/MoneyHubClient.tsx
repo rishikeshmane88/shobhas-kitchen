@@ -9,18 +9,25 @@ import {
   CalendarCheck2,
   ChevronDown,
   ChevronUp,
+  Flame,
+  Home,
   Image as ImageIcon,
   Landmark,
   MessageCircle,
+  PartyPopper,
   Plus,
+  Search,
   Trash2,
   UserCheck,
+  Users,
+  UserSquare2,
   Wallet,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { runWithRetry, useToast } from "@/components/ui/toast";
 import { QuickVendorDrawer } from "@/features/autopilot-playbook/components/QuickVendorDrawer";
 import { formatHumanDate } from "@/features/autopilot-playbook/engine";
@@ -43,13 +50,30 @@ import {
   type StapleTag,
   type VendorUdhariBalanceViewRow,
 } from "@/features/money-vendors/schema";
+import type {
+  MonthlyRentCoverage,
+  StapleStatusItem,
+} from "@/features/weekly-audit-sheets/engine";
 import { cn } from "@/lib/utils";
+
+type VendorFilter = "ALL" | "DUE" | "SHOP_69" | "SHOP_118";
+
+interface MoneyOpsSummary {
+  activePartyOrders: number;
+  partyPendingPaise: number;
+  activeWorkersCount: number;
+  customerUdharDuePaise: number;
+  customerUdharDueCount: number;
+}
 
 interface MoneyHubClientProps {
   custodyBalances: FamilyCashCustodyViewRow[];
   vendorBalances: VendorUdhariBalanceViewRow[];
   recentTransfers: CashTransferRow[];
   recentTransactions: MoneyTxnWithDisplay[];
+  rentCoverage: MonthlyRentCoverage;
+  stapleStatuses: StapleStatusItem[];
+  opsSummary: MoneyOpsSummary;
 }
 
 export function MoneyHubClient({
@@ -57,6 +81,9 @@ export function MoneyHubClient({
   vendorBalances,
   recentTransfers,
   recentTransactions,
+  rentCoverage,
+  stapleStatuses,
+  opsSummary,
 }: MoneyHubClientProps) {
   const router = useRouter();
   const toast = useToast();
@@ -67,6 +94,8 @@ export function MoneyHubClient({
   );
   const [quickVendorOpen, setQuickVendorOpen] = React.useState(false);
   const [lightboxUrl, setLightboxUrl] = React.useState<string | null>(null);
+  const [vendorFilter, setVendorFilter] = React.useState<VendorFilter>("ALL");
+  const [vendorSearch, setVendorSearch] = React.useState("");
 
   const holderLabels = React.useMemo(() => {
     const map = new Map<string, string>();
@@ -90,13 +119,39 @@ export function MoneyHubClient({
   }, [recentTransactions]);
 
   const sortedVendors = React.useMemo(() => {
-    return [...vendorBalances].sort((a, b) => {
-      const outA = a.outstanding_paise ?? 0;
-      const outB = b.outstanding_paise ?? 0;
-      if (outB !== outA) return outB - outA;
-      return (a.name ?? "").localeCompare(b.name ?? "");
-    });
-  }, [vendorBalances]);
+    const q = vendorSearch.trim().toLowerCase();
+    return [...vendorBalances]
+      .filter((v) => {
+        if (vendorFilter === "DUE" && (v.outstanding_paise ?? 0) <= 0) {
+          return false;
+        }
+        if (
+          vendorFilter === "SHOP_69" &&
+          v.branch_scope !== "SHOP_69" &&
+          v.branch_scope !== "BOTH"
+        ) {
+          return false;
+        }
+        if (
+          vendorFilter === "SHOP_118" &&
+          v.branch_scope !== "SHOP_118" &&
+          v.branch_scope !== "BOTH"
+        ) {
+          return false;
+        }
+        if (!q) return true;
+        return (
+          (v.name ?? "").toLowerCase().includes(q) ||
+          (v.category ?? "").toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => {
+        const outA = a.outstanding_paise ?? 0;
+        const outB = b.outstanding_paise ?? 0;
+        if (outB !== outA) return outB - outA;
+        return (a.name ?? "").localeCompare(b.name ?? "");
+      });
+  }, [vendorBalances, vendorFilter, vendorSearch]);
 
   const totalOutstandingPaise = React.useMemo(
     () =>
@@ -248,7 +303,72 @@ export function MoneyHubClient({
         </div>
       </section>
 
-      {/* Responsive 2-Column Split: Ledger (left) + Audit & Handoffs (right) */}
+      {/* Operations & Ledgers Quick Strip */}
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <Link
+          href="/money/orders"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D9C3] bg-white px-4 py-3 shadow-[0_1px_3px_rgba(36,21,14,0.05)] transition-all duration-150 hover:border-[#DF6A18]/50 active:scale-[0.98]"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]">
+              <PartyPopper className="h-4 w-4" strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#24150E] truncate">
+                Party &amp; Bulk Orders
+              </p>
+              <p className="text-[11px] text-[#6E5141] tabular-nums truncate">
+                {opsSummary.activePartyOrders} active · Bal{" "}
+                {formatPaiseToRupees(opsSummary.partyPendingPaise)}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#9E8271]" strokeWidth={1.6} />
+        </Link>
+
+        <Link
+          href="/money/staff"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D9C3] bg-white px-4 py-3 shadow-[0_1px_3px_rgba(36,21,14,0.05)] transition-all duration-150 hover:border-[#DF6A18]/50 active:scale-[0.98]"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F3C8C8] bg-[#FCECEC] text-[#A61C1C]">
+              <Users className="h-4 w-4" strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#24150E] truncate">
+                Staff Payroll &amp; Leaves
+              </p>
+              <p className="text-[11px] text-[#6E5141] tabular-nums truncate">
+                {opsSummary.activeWorkersCount} workers · 2 paid leaves/mo
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#9E8271]" strokeWidth={1.6} />
+        </Link>
+
+        <Link
+          href="/money/udhar"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D9C3] bg-white px-4 py-3 shadow-[0_1px_3px_rgba(36,21,14,0.05)] transition-all duration-150 hover:border-[#DF6A18]/50 active:scale-[0.98]"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] text-[#1F5E3B]">
+              <UserSquare2 className="h-4 w-4" strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#24150E] truncate">
+                Customer Udhar (FIFO)
+              </p>
+              <p className="text-[11px] text-[#6E5141] tabular-nums truncate">
+                {opsSummary.customerUdharDueCount} due ·{" "}
+                {formatPaiseToRupees(opsSummary.customerUdharDuePaise)}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#9E8271]" strokeWidth={1.6} />
+        </Link>
+      </section>
+
+      {/* Responsive 2-Column Split: Ledger (left) + Audit, Rent Meter, Staple Radar & Handoffs (right) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <aside className="order-1 lg:order-2 lg:col-span-5 space-y-4 lg:sticky lg:top-8">
           <Link
@@ -270,6 +390,104 @@ export function MoneyHubClient({
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-[#F6C343]" strokeWidth={1.6} />
           </Link>
+
+          {/* Monthly Rent vs Operating Margin Meter */}
+          <Card>
+            <CardContent className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <Home className="h-4 w-4 text-[#DF6A18]" strokeWidth={1.6} />
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
+                    Monthly Fixed Rent Meter
+                  </p>
+                </div>
+                <Badge variant={rentCoverage.rentCoveragePct >= 100 ? "veg" : "warning"}>
+                  {rentCoverage.rentCoveragePct}% covered
+                </Badge>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-serif text-[20px] font-semibold text-[#24150E] tabular-nums">
+                  {formatPaiseToRupees(rentCoverage.loggedOperatingMarginPaise)}
+                </p>
+                <p className="text-xs text-[#6E5141] tabular-nums">
+                  of {formatPaiseToRupees(rentCoverage.fixedMonthlyRentPaise)} rent
+                </p>
+              </div>
+
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#F4EAD9]">
+                <div
+                  className={cn(
+                    "h-full rounded-full transition-all",
+                    rentCoverage.rentCoveragePct >= 100
+                      ? "bg-[#1F5E3B]"
+                      : "bg-[#DF6A18]",
+                  )}
+                  style={{ width: `${rentCoverage.rentCoveragePct}%` }}
+                />
+              </div>
+
+              <p className="text-[11px] text-[#9E8271] tabular-nums">
+                Shop 69 ₹42k · Shop 118 ₹75k · Staff ₹15k ({rentCoverage.weeksLoggedCount} wk
+                {rentCoverage.weeksLoggedCount === 1 ? "" : "s"} audited in{" "}
+                {rentCoverage.yearMonth})
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Staple Burn / Leak Radar Card */}
+          <Card>
+            <CardContent className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <Flame className="h-4 w-4 text-[#A61C1C]" strokeWidth={1.6} />
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
+                    Staple Burn Radar
+                  </p>
+                </div>
+                <span className="text-[10px] font-medium text-[#9E8271]">
+                  Last 90d logs
+                </span>
+              </div>
+
+              <div className="divide-y divide-[#F2E7D6]">
+                {stapleStatuses.map((s) => (
+                  <div
+                    key={s.tag}
+                    className="flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#24150E]">{s.label}</p>
+                      <p className="text-[11px] text-[#9E8271] tabular-nums">
+                        {s.lastDate
+                          ? `Last ${formatHumanDate(s.lastDate)}${s.branch ? ` · ${s.branch === "SHOP_69" ? "Shop 69" : s.branch === "SHOP_118" ? "Shop 118" : "Both"}` : ""}`
+                          : "No refill logged yet"}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0 tabular-nums">
+                      {s.daysAgo !== null ? (
+                        <Badge
+                          variant={
+                            s.lastIntervalDays !== null &&
+                            s.lastIntervalDays * 100 < s.baselineDays * 85
+                              ? "danger"
+                              : "info"
+                          }
+                        >
+                          {s.daysAgo}d ago
+                          {s.lastIntervalDays !== null
+                            ? ` · ${s.lastIntervalDays}d gap`
+                            : ""}
+                        </Badge>
+                      ) : (
+                        <Badge>~{s.baselineDays}d norm</Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
           {recentTransfers.length > 0 ? (
             <Card>
@@ -331,13 +549,60 @@ export function MoneyHubClient({
           <button
             type="button"
             onClick={() => openLogger({ tab: "bill" })}
-            className="text-xs font-semibold text-[#1F5E3B] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#A61C1C] hover:underline cursor-pointer"
           >
             + Log Bill
           </button>
         </div>
 
+        {/* Vendor Search & Filter Pills */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E8271]"
+              strokeWidth={1.6}
+            />
+            <Input
+              value={vendorSearch}
+              onChange={(e) => setVendorSearch(e.target.value)}
+              placeholder="Search vendor or category..."
+              className="min-h-9 h-9 pl-9 text-xs"
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { id: "ALL", label: "All" },
+                { id: "DUE", label: "Due > ₹0" },
+                { id: "SHOP_69", label: "Shop 69" },
+                { id: "SHOP_118", label: "Shop 118" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setVendorFilter(opt.id)}
+                className={cn(
+                  "min-h-8 rounded-full border px-3 text-xs font-semibold transition-colors cursor-pointer",
+                  vendorFilter === opt.id
+                    ? "border-[#A61C1C] bg-[#A61C1C] text-white"
+                    : "border-[#E8D9C3] bg-white text-[#6E5141] hover:text-[#24150E]",
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="space-y-2.5">
+          {sortedVendors.length === 0 ? (
+            <Card>
+              <CardContent className="p-4 text-center text-xs text-[#6E5141]">
+                No vendors match this filter.
+              </CardContent>
+            </Card>
+          ) : null}
           {sortedVendors.map((v) => {
             const vId = v.vendor_id ?? "";
             const outstanding = v.outstanding_paise ?? 0;
@@ -379,7 +644,8 @@ export function MoneyHubClient({
                         )}
                       </div>
                       <p className="mt-0.5 text-[11px] text-[#9E8271] tabular-nums">
-                        {v.txn_count ?? 0} bills logged
+                        {v.txn_count ?? 0}{" "}
+                        {(v.txn_count ?? 0) === 1 ? "bill" : "bills"} logged
                         {v.last_txn_date
                           ? ` · Last ${formatHumanDate(v.last_txn_date)}`
                           : ""}

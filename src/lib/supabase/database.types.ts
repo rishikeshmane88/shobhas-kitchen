@@ -73,6 +73,64 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_udhar_entries: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          customer_id: string
+          deleted_at: string | null
+          entry_date: string
+          entry_type: string
+          id: string
+          is_deleted: boolean
+          note: string | null
+          payment_mode: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          customer_id: string
+          deleted_at?: string | null
+          entry_date: string
+          entry_type: string
+          id?: string
+          is_deleted?: boolean
+          note?: string | null
+          payment_mode?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          customer_id?: string
+          deleted_at?: string | null
+          entry_date?: string
+          entry_type?: string
+          id?: string
+          is_deleted?: boolean
+          note?: string | null
+          payment_mode?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_udhar_entries_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "udhar_customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_udhar_entries_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "v_customer_udhar_balances"
+            referencedColumns: ["customer_id"]
+          },
+        ]
+      }
       day_signals: {
         Row: {
           branch: Database["public"]["Enums"]["branch_code"]
@@ -416,6 +474,104 @@ export type Database = {
         }
         Relationships: []
       }
+      party_orders: {
+        Row: {
+          advance_paid_paise: number
+          branch: Database["public"]["Enums"]["branch_code"]
+          created_at: string
+          customer_name: string
+          customer_phone: string | null
+          deleted_at: string | null
+          event_date: string
+          event_time: string | null
+          guest_count: number | null
+          id: string
+          is_deleted: boolean
+          is_non_veg: boolean
+          items_summary: string
+          note: string | null
+          status: string
+          total_amount_paise: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          advance_paid_paise?: number
+          branch: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          customer_name: string
+          customer_phone?: string | null
+          deleted_at?: string | null
+          event_date: string
+          event_time?: string | null
+          guest_count?: number | null
+          id?: string
+          is_deleted?: boolean
+          is_non_veg?: boolean
+          items_summary: string
+          note?: string | null
+          status?: string
+          total_amount_paise: number
+          updated_at?: string
+        }
+        Update: {
+          advance_paid_paise?: number
+          branch?: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string | null
+          deleted_at?: string | null
+          event_date?: string
+          event_time?: string | null
+          guest_count?: number | null
+          id?: string
+          is_deleted?: boolean
+          is_non_veg?: boolean
+          items_summary?: string
+          note?: string | null
+          status?: string
+          total_amount_paise?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      udhar_customers: {
+        Row: {
+          branch: Database["public"]["Enums"]["branch_code"]
+          created_at: string
+          deleted_at: string | null
+          id: string
+          is_deleted: boolean
+          name: string
+          note: string | null
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch?: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_deleted?: boolean
+          name: string
+          note?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          branch?: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_deleted?: boolean
+          name?: string
+          note?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       vendors: {
         Row: {
           branch_scope: Database["public"]["Enums"]["branch_code"]
@@ -508,8 +664,157 @@ export type Database = {
         }
         Relationships: []
       }
+      worker_advances: {
+        Row: {
+          advance_date: string
+          amount_paise: number
+          created_at: string
+          deleted_at: string | null
+          id: string
+          is_deleted: boolean
+          note: string | null
+          payment_mode: string
+          updated_at: string
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          advance_date: string
+          amount_paise: number
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_deleted?: boolean
+          note?: string | null
+          payment_mode?: string
+          updated_at?: string
+          worker_id: string
+        }
+        Update: {
+          advance_date?: string
+          amount_paise?: number
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_deleted?: boolean
+          note?: string | null
+          payment_mode?: string
+          updated_at?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worker_advances_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      worker_attendance: {
+        Row: {
+          attendance_date: string
+          created_at: string
+          id: string
+          note: string | null
+          status: string
+          updated_at: string
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attendance_date: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          status: string
+          updated_at?: string
+          worker_id: string
+        }
+        Update: {
+          attendance_date?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          status?: string
+          updated_at?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worker_attendance_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      workers: {
+        Row: {
+          branch: Database["public"]["Enums"]["branch_code"]
+          created_at: string
+          deleted_at: string | null
+          id: string
+          is_active: boolean
+          is_deleted: boolean
+          monthly_salary_paise: number
+          name: string
+          paid_leaves_per_month: number
+          phone: string | null
+          role: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch?: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean
+          is_deleted?: boolean
+          monthly_salary_paise: number
+          name: string
+          paid_leaves_per_month?: number
+          phone?: string | null
+          role?: string
+          updated_at?: string
+        }
+        Update: {
+          branch?: Database["public"]["Enums"]["branch_code"]
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean
+          is_deleted?: boolean
+          monthly_salary_paise?: number
+          name?: string
+          paid_leaves_per_month?: number
+          phone?: string | null
+          role?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
+      v_customer_udhar_balances: {
+        Row: {
+          balance_due_paise: number | null
+          branch: Database["public"]["Enums"]["branch_code"] | null
+          customer_id: string | null
+          entry_count: number | null
+          last_entry_date: string | null
+          name: string | null
+          note: string | null
+          phone: string | null
+          total_charged_paise: number | null
+          total_paid_paise: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       v_family_cash_custody: {
         Row: {
           cash_expenses_paise: number | null

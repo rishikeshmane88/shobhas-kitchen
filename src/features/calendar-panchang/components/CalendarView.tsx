@@ -236,6 +236,16 @@ export function CalendarView({
                         resolved.slots.afternoon.length +
                         resolved.slots.night.length;
 
+                      const weekday = new Date(
+                        Date.UTC(year, month - 1, day),
+                      ).getUTCDay();
+                      const weekdaySpecialHint =
+                        !panchang && weekday === 2
+                          ? "Puran Poli"
+                          : !panchang && weekday === 4
+                            ? "Maswadi"
+                            : null;
+
                       return (
                         <button
                           key={dateStr}
@@ -246,11 +256,11 @@ export function CalendarView({
                             setDrawerOpen(true);
                           }}
                           aria-label={`Open menu for ${dateStr}${panchang ? ` (${panchang.name_en})` : ""}`}
-                          className="group flex h-12 md:h-16 flex-col items-center justify-center gap-0.5 md:gap-1 rounded-xl md:border md:border-[#F2E7D6] transition-all duration-150 hover:bg-[#FBF6EE] active:scale-95 cursor-pointer"
+                          className="group flex h-12 md:h-20 flex-col items-center justify-center gap-0.5 md:gap-1 rounded-xl md:border md:border-[#F2E7D6] md:px-1 transition-all duration-150 hover:bg-[#FBF6EE] active:scale-95 cursor-pointer"
                         >
                           <span
                             className={cn(
-                              "flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full text-xs md:text-sm font-semibold tabular-nums transition-colors",
+                              "flex h-7 w-7 md:h-7 md:w-7 items-center justify-center rounded-full text-xs md:text-sm font-semibold tabular-nums transition-colors",
                               isSelected
                                 ? "bg-[#A61C1C] text-white shadow-xs"
                                 : "text-[#24150E] group-hover:bg-[#F4EAD9]",
@@ -274,6 +284,26 @@ export function CalendarView({
                               </span>
                             ) : null}
                           </div>
+                          {panchang ? (
+                            <span
+                              className={cn(
+                                "hidden md:block w-full truncate text-center text-[10px] font-medium leading-tight",
+                                panchang.lock_level === "hard_nv_lock"
+                                  ? "text-[#991B1B]"
+                                  : panchang.lock_level === "upvas_focus"
+                                    ? "text-[#9C4E08]"
+                                    : panchang.lock_level === "festive_surge"
+                                      ? "text-[#1F5E3B]"
+                                      : "text-[#6E5141]",
+                              )}
+                            >
+                              {panchang.name_en}
+                            </span>
+                          ) : weekdaySpecialHint ? (
+                            <span className="hidden md:block w-full truncate text-center text-[10px] font-medium leading-tight text-[#DF6A18]/85">
+                              {weekdaySpecialHint}
+                            </span>
+                          ) : null}
                         </button>
                       );
                     },

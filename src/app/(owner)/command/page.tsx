@@ -14,6 +14,9 @@ async function CommandLoader() {
   const ninetyDaysAgo = new Date(parseUtcDateMs(today) - 90 * 86_400_000)
     .toISOString()
     .slice(0, 10);
+  const threeDaysAhead = new Date(parseUtcDateMs(today) + 3 * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
 
   const [
     dishesRes,
@@ -23,6 +26,7 @@ async function CommandLoader() {
     vendorsRes,
     txnsRes,
     signalsRes,
+    partyOrdersRes,
   ] = await Promise.all([
     supabase
       .from("dishes")
@@ -52,6 +56,14 @@ async function CommandLoader() {
       .eq("is_deleted", false)
       .gte("txn_date", ninetyDaysAgo),
     supabase.from("day_signals").select("*").eq("signal_date", today),
+    supabase
+      .from("party_orders")
+      .select("*")
+      .eq("is_deleted", false)
+      .in("status", ["inquiry", "confirmed"])
+      .gte("event_date", today)
+      .lte("event_date", threeDaysAhead)
+      .order("event_date", { ascending: true }),
   ]);
 
   const dishesWithUrls = await attachSignedDishUrls(dishesRes.data ?? []);
@@ -73,6 +85,7 @@ async function CommandLoader() {
       initialVendors={vendors}
       leakAlerts={leakAlerts}
       todaySignals={signalsRes.data ?? []}
+      upcomingPartyOrders={partyOrdersRes.data ?? []}
     />
   );
 }
@@ -82,9 +95,9 @@ export default function CommandPage() {
     <Suspense
       fallback={
         <div className="space-y-3">
-          <div className="h-20 animate-pulse rounded-2xl bg-stone-200" />
-          <div className="h-56 animate-pulse rounded-2xl bg-stone-200" />
-          <div className="h-56 animate-pulse rounded-2xl bg-stone-200" />
+          <div className="h-20 animate-pulse rounded-2xl bg-[#F4EAD9]" />
+          <div className="h-56 animate-pulse rounded-2xl bg-[#F4EAD9]" />
+          <div className="h-56 animate-pulse rounded-2xl bg-[#F4EAD9]" />
         </div>
       }
     >

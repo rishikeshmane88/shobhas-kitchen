@@ -718,3 +718,59 @@ export function formatBulkBuyWhatsAppText(
   }
   return lines.join("\n");
 }
+
+export type WeeklySpecialBannerId =
+  | "tuesday_puran_poli"
+  | "thursday_maswadi"
+  | "weekend_special";
+
+export type SpecialPosterPresetId =
+  | "tuesday_puran_poli"
+  | "thursday_maswadi"
+  | "unlimited_chicken"
+  | "party_orders";
+
+export interface WeeklySpecialBanner {
+  id: WeeklySpecialBannerId;
+  badge: string;
+  title: string;
+  subtitle: string;
+  posterPresetId: SpecialPosterPresetId;
+}
+
+export function getWeeklySpecialBanner(
+  dateStr: string,
+): WeeklySpecialBanner | null {
+  const dayOfWeek = new Date(parseUtcDateMs(dateStr)).getUTCDay();
+  if (dayOfWeek === 2) {
+    return {
+      id: "tuesday_puran_poli",
+      badge: "मंगळवार स्पेशल",
+      title: "Puran Poli Thali · ₹150",
+      subtitle:
+        "2 Puran Poli, Amti/Saar, Indrayani Bhat, Kurdai, Bhaji & Kanda-Limbu",
+      posterPresetId: "tuesday_puran_poli",
+    };
+  }
+  if (dayOfWeek === 4) {
+    return {
+      id: "thursday_maswadi",
+      badge: "गुरुवार स्पेशल",
+      title: "Junnar Maswadi Thali · ₹200",
+      subtitle:
+        "Maswadi Rassa, Maswadi, Bhat, Bhakari, Papad & Kanda-Limbu (8 PM)",
+      posterPresetId: "thursday_maswadi",
+    };
+  }
+  if (dayOfWeek === 0 || dayOfWeek === 6) {
+    return {
+      id: "weekend_special",
+      badge: "Weekend Special",
+      title: "Palak Thalipeeth & Unlimited Chicken Thali · ₹350",
+      subtitle:
+        "Weekend Thalipeeth at Shop 69 · Unlimited Pieces, Rassa, Bhakari & Indrayani Rice at Shop 118",
+      posterPresetId: "unlimited_chicken",
+    };
+  }
+  return null;
+}

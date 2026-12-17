@@ -392,3 +392,130 @@ export function listRecentWeeks(asOf: string, count = 8): string[] {
   }
   return weeks;
 }
+
+export type TrackedStapleTag = "lpg_cylinder" | "oil_tin" | "atta_sack";
+
+export interface StapleStatusItem {
+  tag: TrackedStapleTag;
+  label: string;
+  baselineDays: number;
+  lastDate: string | null;
+  daysAgo: number | null;
+  lastIntervalDays: number | null;
+  branch: Database["public"]["Enums"]["branch_code"] | null;
+  count: number;
+}
+
+export function summarizeStapleStatus(
+  transactions: LeakTxn[],
+  asOf: string,
+): StapleStatusItem[] {
+  const tags: TrackedStapleTag[] = ["lpg_cylinder", "oil_tin", "atta_sack"];
+  const active = transactions.filter(
+    (t) => !t.is_deleted && t.payment_mode !== "UDHARI_SETTLEMENT",
+  );
+
+  return tags.map((tag) => {
+    const matching = active
+      .filter((t) => t.staple_tag === tag)
+      .sort((a, b) => a.txn_date.localeCompare(b.txn_date));
+
+    if (matching.length === 0) {
+      return {
+        tag,
+        label: STAPLE_DISPLAY_NAMES[tag],
+        baselineDays: DEFAULT_STAPLE_BASELINE_DAYS[tag],
+        lastDate: null,
+        daysAgo: null,
+        lastIntervalDays: null,
+        branch: null,
+        count: 0,
+      };
+    }
+
+    const latest = matching[matching.length - 1];
+    const prev = matching.length >= 2 ? matching[matching.length - 2] : null;
+    const daysAgo = Math.max(0, diffDays(asOf, latest.txn_date));
+    const lastIntervalDays = prev
+      ? Math.max(0, diffDays(latest.txn_date, prev.txn_date))
+      : null;
+
+    return {
+      tag,
+      label: STAPLE_DISPLAY_NAMES[tag],
+      baselineDays: DEFAULT_STAPLE_BASELINE_DAYS[tag],
+      lastDate: latest.txn_date,
+      daysAgo,
+      lastIntervalDays,
+      branch: latest.branch,
+      count: matching.length,
+    };
+  });
+}
+
+export interface MonthlyAuditInput {
+  week_start_date: string;
+  branch: Database["public"]["Enums"]["branch_code"];
+  cash_total_paise: number;
+  upi_total_paise: number;
+  vendor_spend_paise: number;
+  fixed_rent_share_paise: number;
+  net_profit_paise: number;
+  is_deleted: boolean;
+}
+
+export interface MonthlyRentCoverage {
+  yearMonth: string;
+  fixedMonthlyRentPaise: number;
+  loggedRevenuePaise: number;
+  loggedVendorSpendPaise: number;
+  loggedOperatingMarginPaise: number;
+  loggedNetProfitPaise: number;
+  weeksLoggedCount: number;
+  rentCoveragePct: number;
+}
+
+export function calculateMonthlyRentCoverage(
+  audits: MonthlyAuditInput[],
+  yearMonth: string,
+  fixedRentConfig: FixedRentConfig = DEFAULT_FIXED_RENT_CONFIG,
+): MonthlyRentCoverage {
+  const fixedMonthlyRentPaise =
+    fixedRentConfig.SHOP_69 +
+    fixedRentConfig.SHOP_118 +
+    fixedRentConfig.STAFF_ROOM;
+
+  const monthAudits = audits.filter(
+    (a) => !a.is_deleted && a.week_start_date.startsWith(yearMonth),
+  );
+
+  let loggedRevenuePaise = 0;
+  let loggedVendorSpendPaise = 0;
+  let loggedNetProfitPaise = 0;
+  const distinctWeeks = new Set<string>();
+
+  for (const a of monthAudits) {
+    loggedRevenuePaise += a.cash_total_paise + a.upi_total_paise;
+    loggedVendorSpendPaise += a.vendor_spend_paise;
+    loggedNetProfitPaise += a.net_profit_paise;
+    distinctWeeks.add(a.week_start_date);
+  }
+
+  const loggedOperatingMarginPaise = loggedRevenuePaise - loggedVendorSpendPaise;
+  const rawPct =
+    fixedMonthlyRentPaise > 0
+      ? Math.round((loggedOperatingMarginPaise * 100) / fixedMonthlyRentPaise)
+      : 0;
+  const rentCoveragePct = Math.max(0, Math.min(100, rawPct));
+
+  return {
+    yearMonth,
+    fixedMonthlyRentPaise,
+    loggedRevenuePaise,
+    loggedVendorSpendPaise,
+    loggedOperatingMarginPaise,
+    loggedNetProfitPaise,
+    weeksLoggedCount: distinctWeeks.size,
+    rentCoveragePct,
+  };
+}

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  calculateMonthlyRentCoverage,
   calculateWeeklyBranchAudit,
   DEFAULT_FIXED_RENT_CONFIG,
   detectPurchaseLeaks,
   getWeekStartMonday,
+  summarizeStapleStatus,
   type LeakTxn,
 } from "@/features/weekly-audit-sheets/engine";
 
@@ -245,5 +247,78 @@ describe("calculateWeeklyBranchAudit", () => {
     expect(getWeekStartMonday("2026-12-16")).toBe("2026-12-14");
     // 2026-12-20 is a Sunday -> Monday is 2026-12-14
     expect(getWeekStartMonday("2026-12-20")).toBe("2026-12-14");
+  });
+});
+
+describe("summarizeStapleStatus & calculateMonthlyRentCoverage", () => {
+  it("always returns all 3 staples with latest daysAgo and interval", () => {
+    const txns: LeakTxn[] = [
+      makeTxn({
+        id: "l1",
+        txn_date: "2026-12-06",
+        branch: "SHOP_69",
+        staple_tag: "lpg_cylinder",
+      }),
+      makeTxn({
+        id: "l2",
+        txn_date: "2026-12-16",
+        branch: "SHOP_118",
+        staple_tag: "lpg_cylinder",
+      }),
+    ];
+
+    const summary = summarizeStapleStatus(txns, "2026-12-18");
+    expect(summary).toHaveLength(3);
+    const lpg = summary.find((s) => s.tag === "lpg_cylinder");
+    const oil = summary.find((s) => s.tag === "oil_tin");
+    expect(lpg?.daysAgo).toBe(2);
+    expect(lpg?.lastIntervalDays).toBe(10);
+    expect(lpg?.count).toBe(2);
+    expect(oil?.count).toBe(0);
+    expect(oil?.lastDate).toBeNull();
+  });
+
+  it("computes ₹1,32,000/mo fixed rent coverage from current month audits", () => {
+    const cov = calculateMonthlyRentCoverage(
+      [
+        {
+          week_start_date: "2026-12-07",
+          branch: "SHOP_69",
+          cash_total_paise: 6_000_000,
+          upi_total_paise: 2_000_000,
+          vendor_spend_paise: 3_000_000,
+          fixed_rent_share_paise: 1_155_000,
+          net_profit_paise: 3_845_000,
+          is_deleted: false,
+        },
+        {
+          week_start_date: "2026-12-07",
+          branch: "SHOP_118",
+          cash_total_paise: 5_000_000,
+          upi_total_paise: 3_000_000,
+          vendor_spend_paise: 4_000_000,
+          fixed_rent_share_paise: 1_925_000,
+          net_profit_paise: 2_075_000,
+          is_deleted: false,
+        },
+        {
+          week_start_date: "2026-11-30", // different month
+          branch: "SHOP_69",
+          cash_total_paise: 9_999_999,
+          upi_total_paise: 0,
+          vendor_spend_paise: 0,
+          fixed_rent_share_paise: 0,
+          net_profit_paise: 9_999_999,
+          is_deleted: false,
+        },
+      ],
+      "2026-12",
+    );
+
+    expect(cov.fixedMonthlyRentPaise).toBe(13_200_000); // ₹1,32,000
+    expect(cov.weeksLoggedCount).toBe(1);
+    // Operating margin = (80k - 30k) + (80k - 40k) = 90k vs 132k -> 68%
+    expect(cov.loggedOperatingMarginPaise).toBe(9_000_000);
+    expect(cov.rentCoveragePct).toBe(68);
   });
 });

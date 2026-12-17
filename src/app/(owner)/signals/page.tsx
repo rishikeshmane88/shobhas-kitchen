@@ -98,6 +98,7 @@ async function SignalsLoader() {
       templateSlots={templateRes.data ?? []}
       dishes={dishes}
       initialBaselines={baselinesRes.data ?? []}
+      recentSignals={signals.slice(0, 14)}
     />
   );
 }
@@ -107,8 +108,8 @@ export default function SignalsPage() {
     <Suspense
       fallback={
         <div className="space-y-3">
-          <div className="h-14 animate-pulse rounded-2xl bg-stone-200" />
-          <div className="h-48 animate-pulse rounded-2xl bg-stone-200" />
+          <div className="h-14 animate-pulse rounded-2xl bg-[#F4EAD9]" />
+          <div className="h-48 animate-pulse rounded-2xl bg-[#F4EAD9]" />
         </div>
       }
     >

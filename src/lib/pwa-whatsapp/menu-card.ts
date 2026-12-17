@@ -1,4 +1,7 @@
-import { formatHumanDate } from "@/features/autopilot-playbook/engine";
+import {
+  formatHumanDate,
+  type SpecialPosterPresetId,
+} from "@/features/autopilot-playbook/engine";
 import type {
   OperationalBranch,
   ResolvedDayMenu,
@@ -462,5 +465,343 @@ export async function renderDailyMenuStatusPng(params: {
   });
 
   const fileName = `shobhas-kitchen-${branch.toLowerCase()}-${date}.png`;
+  return { dataUrl, blob, fileName };
+}
+
+export interface SpecialPosterPreset {
+  id: SpecialPosterPresetId;
+  shortLabel: string;
+  marathiBadge: string;
+  title: string;
+  priceTag: string;
+  timing: string;
+  branchLine: string;
+  items: string[];
+  accentColor: string;
+}
+
+export const SPECIAL_POSTER_PRESETS: Record<
+  SpecialPosterPresetId,
+  SpecialPosterPreset
+> = {
+  tuesday_puran_poli: {
+    id: "tuesday_puran_poli",
+    shortLabel: "Puran Poli",
+    marathiBadge: "मंगळवार स्पेशल · TUESDAY SPECIAL",
+    title: "Special Puran Poli Thali",
+    priceTag: "₹150/-",
+    timing: "Evening 7:30 PM Onwards · Home Delivery Available",
+    branchLine: "Shop 69 (Pure Veg) & Shop 118 · Ulwe",
+    items: [
+      "2 Soft Ghee Puran Poli",
+      "Katachi Amti / Saar",
+      "Indrayani Rice",
+      "Crispy Kurdai & Bhaji",
+      "Kanda · Limbu",
+    ],
+    accentColor: "#DF6A18",
+  },
+  thursday_maswadi: {
+    id: "thursday_maswadi",
+    shortLabel: "Maswadi",
+    marathiBadge: "गुरुवार स्पेशल · THURSDAY SPECIAL",
+    title: "Junnar Special Maswadi Thali",
+    priceTag: "₹200/-",
+    timing: "Evening 8:00 PM Onwards · Dine-In & Parcel",
+    branchLine: "Shop 69 (Pure Veg) & Shop 118 · Ulwe",
+    items: [
+      "Authentic Junnar Maswadi",
+      "Spicy Gavran Maswadi Rassa",
+      "Bajri / Jowar Bhakari",
+      "Indrayani Rice & Papad",
+      "Kanda · Limbu",
+    ],
+    accentColor: "#A61C1C",
+  },
+  unlimited_chicken: {
+    id: "unlimited_chicken",
+    shortLabel: "Chicken Thali",
+    marathiBadge: "शाखा क्र. २ · SHOP 118 SPECIAL",
+    title: "Unlimited Chicken Thali",
+    priceTag: "₹350/-",
+    timing: "Lunch & Dinner · Freshly Prepared",
+    branchLine: "Shop 118 · Veg & Non-Veg Dining, Ulwe",
+    items: [
+      "Unlimited Chicken Pieces",
+      "Authentic Tambda & Pandhra Rassa",
+      "Fresh Bhakari / Chapati",
+      "Indrayani Rice & Boiled Egg",
+      "Thecha · Kanda · Limbu",
+    ],
+    accentColor: "#A61C1C",
+  },
+  party_orders: {
+    id: "party_orders",
+    shortLabel: "Party Orders",
+    marathiBadge: "ऑल पार्टी ऑर्डर्स · PARTY & BULK ORDERS",
+    title: "Authentic Maharashtrian Catering",
+    priceTag: "Custom",
+    timing: "Veg & Non-Veg · Birthday, Pooja & Corporate",
+    branchLine: "Shop 69 (100% Pure Veg) & Shop 118 (Veg+NV)",
+    items: [
+      "Puran Poli & Festive Faral",
+      "Junnar Maswadi & Veg Thalis",
+      "Chicken / Mutton Handi & Biryani",
+      "Misal Pav & Nashta Boxes",
+      "Book Advance on WhatsApp",
+    ],
+    accentColor: "#1F5E3B",
+  },
+};
+
+export interface SpecialPosterInput {
+  presetId: SpecialPosterPresetId;
+  marathiBadge: string;
+  title: string;
+  priceTag: string;
+  timing: string;
+  branchLine: string;
+  items: string[];
+  accentColor: string;
+}
+
+export function formatSpecialPosterWhatsAppText(
+  poster: SpecialPosterInput,
+): string {
+  const lines = [
+    `✨ *Shobha's Kitchen — ${poster.marathiBadge}*`,
+    `🍛 *${poster.title}* (${poster.priceTag})`,
+    `⏰ ${poster.timing}`,
+    "",
+    ...poster.items.filter((i) => i.trim().length > 0).map((i) => `• ${i.trim()}`),
+    "",
+    `📍 ${poster.branchLine}`,
+    "📍 Ananta Tower, Sector 6, Opp. Bamandongri Stn, Ulwe",
+    "📞 87677 12477 · 93268 66076 | @_shobhas_kitchen_ulwe",
+  ];
+  return lines.join("\n");
+}
+
+export async function renderSpecialPosterPng(
+  poster: SpecialPosterInput,
+): Promise<{ dataUrl: string; blob: Blob; fileName: string }> {
+  const WIDTH = 1080;
+  const HEIGHT = 1920;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("Could not create 2D canvas context.");
+  }
+
+  const serifFont = '"Fraunces", "Georgia", "Noto Sans Devanagari", serif';
+  const sansFont =
+    '"Plus Jakarta Sans", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif';
+
+  // Warm Haldi-Ivory Canvas
+  ctx.fillStyle = "#FBF6EE";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // Outer Frame
+  const outerPad = 42;
+  drawRoundedRect(
+    ctx,
+    outerPad,
+    outerPad,
+    WIDTH - outerPad * 2,
+    HEIGHT - outerPad * 2,
+    40,
+  );
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = poster.accentColor;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+
+  // Inner Turmeric Gold Border
+  const innerPad = 62;
+  drawRoundedRect(
+    ctx,
+    innerPad,
+    innerPad,
+    WIDTH - innerPad * 2,
+    HEIGHT - innerPad * 2,
+    28,
+  );
+  ctx.strokeStyle = "#E5A01D";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Espresso Wood Masthead Banner
+  const bannerX = innerPad + 14;
+  const bannerY = innerPad + 14;
+  const bannerW = WIDTH - (innerPad + 14) * 2;
+  const bannerH = 290;
+  drawRoundedRect(ctx, bannerX, bannerY, bannerW, bannerH, 24);
+  ctx.fillStyle = "#2D1810";
+  ctx.fill();
+
+  const toranGrad = ctx.createLinearGradient(
+    bannerX + 24,
+    0,
+    bannerX + bannerW - 24,
+    0,
+  );
+  toranGrad.addColorStop(0, "#A61C1C");
+  toranGrad.addColorStop(0.35, "#DF6A18");
+  toranGrad.addColorStop(0.5, "#E5A01D");
+  toranGrad.addColorStop(0.65, "#DF6A18");
+  toranGrad.addColorStop(1, "#A61C1C");
+  drawRoundedRect(ctx, bannerX + 24, bannerY + 18, bannerW - 48, 8, 4);
+  ctx.fillStyle = toranGrad;
+  ctx.fill();
+
+  drawMiniChefCrest(ctx, bannerX + 122, bannerY + 152, 68);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#F6C343";
+  ctx.font = `700 24px ${sansFont}`;
+  ctx.fillText("॥ शोभा च किचन ॥", bannerX + 220, bannerY + 94);
+
+  ctx.fillStyle = "#FFF9F0";
+  ctx.font = `600 62px ${serifFont}`;
+  ctx.fillText("Shobha's Kitchen", bannerX + 220, bannerY + 170);
+
+  ctx.fillStyle = "#E8D9C3";
+  ctx.font = `italic 500 25px ${serifFont}`;
+  ctx.fillText(
+    "We serve authentic food with love..!",
+    bannerX + 220,
+    bannerY + 222,
+  );
+
+  // Festive Marathi Badge Pill
+  let y = bannerY + bannerH + 54;
+  ctx.textAlign = "center";
+  const badgeW = 680;
+  const badgeH = 62;
+  drawRoundedRect(ctx, (WIDTH - badgeW) / 2, y, badgeW, badgeH, 31);
+  ctx.fillStyle = "#FEF4DF";
+  ctx.fill();
+  ctx.strokeStyle = "#E5A01D";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#9C4E08";
+  ctx.font = `700 26px ${sansFont}`;
+  ctx.fillText(poster.marathiBadge.toUpperCase(), WIDTH / 2, y + 40);
+
+  // Hero Special Title
+  y += 140;
+  ctx.fillStyle = "#24150E";
+  ctx.font = `600 62px ${serifFont}`;
+  const titleLines = wrapTextLines(ctx, poster.title, WIDTH - innerPad * 2 - 110);
+  for (const line of titleLines.slice(0, 2)) {
+    ctx.fillText(line, WIDTH / 2, y);
+    y += 74;
+  }
+
+  // Price Badge Callout
+  y += 12;
+  const priceW = 360;
+  const priceH = 104;
+  drawRoundedRect(ctx, (WIDTH - priceW) / 2, y, priceW, priceH, 52);
+  ctx.fillStyle = poster.accentColor;
+  ctx.fill();
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `700 54px ${serifFont}`;
+  ctx.fillText(poster.priceTag, WIDTH / 2, y + 70);
+
+  // Timing Line
+  y += priceH + 58;
+  ctx.fillStyle = "#6E5141";
+  ctx.font = `600 28px ${sansFont}`;
+  const timingLines = wrapTextLines(ctx, poster.timing, WIDTH - innerPad * 2 - 120);
+  for (const tLine of timingLines.slice(0, 2)) {
+    ctx.fillText(tLine, WIDTH / 2, y);
+    y += 40;
+  }
+
+  // Divider
+  const contentX = innerPad + 68;
+  const contentW = WIDTH - contentX * 2;
+  y += 18;
+  ctx.strokeStyle = "#E8D9C3";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(contentX, y);
+  ctx.lineTo(contentX + contentW, y);
+  ctx.stroke();
+
+  // Included Items Box
+  y += 58;
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#DF6A18";
+  ctx.font = `700 25px ${sansFont}`;
+  ctx.fillText("WHAT'S INCLUDED", contentX, y);
+
+  y += 56;
+  const cleanItems = poster.items.filter((i) => i.trim().length > 0).slice(0, 6);
+  const footerReservedY = HEIGHT - innerPad - 178;
+
+  for (const item of cleanItems) {
+    if (y > footerReservedY - 64) break;
+    ctx.fillStyle = poster.accentColor;
+    ctx.beginPath();
+    ctx.arc(contentX + 14, y - 12, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#24150E";
+    ctx.font = `600 36px ${sansFont}`;
+    const itemLines = wrapTextLines(ctx, item.trim(), contentW - 56);
+    for (const iLine of itemLines.slice(0, 2)) {
+      ctx.fillText(iLine, contentX + 42, y);
+      y += 46;
+    }
+    y += 22;
+  }
+
+  // Footer
+  ctx.strokeStyle = "#E8D9C3";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(contentX, footerReservedY);
+  ctx.lineTo(contentX + contentW, footerReservedY);
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = poster.accentColor;
+  ctx.font = `700 26px ${sansFont}`;
+  ctx.fillText(poster.branchLine, WIDTH / 2, footerReservedY + 48);
+
+  ctx.fillStyle = "#24150E";
+  ctx.font = `600 26px ${serifFont}`;
+  ctx.fillText(
+    "Ananta Tower, Sector 6, Opp. Bamandongri Stn, Ulwe",
+    WIDTH / 2,
+    footerReservedY + 94,
+  );
+
+  ctx.fillStyle = "#6E5141";
+  ctx.font = `700 23px ${sansFont}`;
+  ctx.fillText(
+    "CALL / WHATSAPP: 87677 12477 · 93268 66076  |  @_shobhas_kitchen_ulwe",
+    WIDTH / 2,
+    footerReservedY + 136,
+  );
+
+  const dataUrl = canvas.toDataURL("image/png");
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((b) => {
+      if (b) resolve(b);
+      else reject(new Error("Special poster PNG blob export failed."));
+    }, "image/png");
+  });
+
+  const fileName = `shobhas-kitchen-${poster.presetId}.png`;
   return { dataUrl, blob, fileName };
 }

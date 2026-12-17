@@ -24,6 +24,13 @@ const NAV_ITEMS = [
   { href: "/signals", label: "Signals", icon: BarChart2 },
 ] as const;
 
+const MONEY_SUB_LINKS = [
+  { href: "/money/audit", label: "Weekly Audit" },
+  { href: "/money/orders", label: "Party Orders" },
+  { href: "/money/staff", label: "Staff Payroll" },
+  { href: "/money/udhar", label: "Customer Udhar" },
+] as const;
+
 interface DesktopSidebarProps {
   todayLabel: string;
   panchangName: string | null;
@@ -84,24 +91,48 @@ export function DesktopSidebar({
               pathname === item.href || pathname.startsWith(`${item.href}/`);
             const Icon = item.icon;
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
-                  active
-                    ? "border-[#F3C8C8] bg-[#FCECEC] font-semibold text-[#A61C1C]"
-                    : "border-transparent text-[#6E5141] hover:bg-[#FBF6EE] hover:text-[#24150E]",
-                )}
-              >
-                <Icon
-                  className="h-[18px] w-[18px] shrink-0"
-                  strokeWidth={active ? 1.9 : 1.6}
-                  aria-hidden="true"
-                />
-                <span>{item.label}</span>
-              </Link>
+              <div key={item.href} className="space-y-1">
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
+                    active
+                      ? "border-[#F3C8C8] bg-[#FCECEC] font-semibold text-[#A61C1C]"
+                      : "border-transparent text-[#6E5141] hover:bg-[#FBF6EE] hover:text-[#24150E]",
+                  )}
+                >
+                  <Icon
+                    className="h-[18px] w-[18px] shrink-0"
+                    strokeWidth={active ? 1.9 : 1.6}
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </Link>
+
+                {item.href === "/money" ? (
+                  <div className="ml-6 space-y-0.5 border-l border-[#E8D9C3] pl-3">
+                    {MONEY_SUB_LINKS.map((sub) => {
+                      const subActive = pathname === sub.href;
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          aria-current={subActive ? "page" : undefined}
+                          className={cn(
+                            "block rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                            subActive
+                              ? "bg-[#FEF4DF] font-semibold text-[#9C4E08]"
+                              : "text-[#6E5141] hover:bg-[#FBF6EE] hover:text-[#24150E]",
+                          )}
+                        >
+                          {sub.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
             );
           })}
         </nav>

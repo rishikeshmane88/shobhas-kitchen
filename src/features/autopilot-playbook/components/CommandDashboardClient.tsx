@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
   ArrowRightLeft,
   ChevronDown,
@@ -12,7 +13,9 @@ import {
   Leaf,
   Lock,
   PackageCheck,
+  PartyPopper,
   Share2,
+  Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,7 +29,9 @@ import {
   buildBuyTomorrowList,
   buildCookPrepBrief,
   formatHumanDate,
+  getWeeklySpecialBanner,
   resolveDualBranchMenus,
+  type SpecialPosterPresetId,
 } from "@/features/autopilot-playbook/engine";
 import type { VendorRow } from "@/features/autopilot-playbook/schema";
 import type {
@@ -43,6 +48,8 @@ import {
   type DishWithDisplay,
   type MealSlot,
 } from "@/features/dishes/schema";
+import { formatPaiseToRupees } from "@/features/money-vendors/schema";
+import type { PartyOrderRow } from "@/features/party-orders/schema";
 import { DaySignalBar } from "@/features/signals-analytics/components/DaySignalBar";
 import type { DaySignalRow } from "@/features/signals-analytics/schema";
 import type { LeakAlert } from "@/features/weekly-audit-sheets/engine";
@@ -60,6 +67,7 @@ interface CommandDashboardClientProps {
   initialVendors: VendorRow[];
   leakAlerts?: LeakAlert[];
   todaySignals?: DaySignalRow[];
+  upcomingPartyOrders?: PartyOrderRow[];
 }
 
 export function CommandDashboardClient({
@@ -72,6 +80,7 @@ export function CommandDashboardClient({
   initialVendors,
   leakAlerts = [],
   todaySignals = [],
+  upcomingPartyOrders = [],
 }: CommandDashboardClientProps) {
   const [branchFilter, setBranchFilter] = React.useState<BranchFilter>("ALL");
   const [redFlagsExpanded, setRedFlagsExpanded] = React.useState(true);
@@ -86,7 +95,15 @@ export function CommandDashboardClient({
     entry: ResolvedDishEntry;
   } | null>(null);
 
-  const [shareDrawerOpen, setShareDrawerOpen] = React.useState(false);
+  const [shareDrawerState, setShareDrawerState] = React.useState<{
+    open: boolean;
+    mode: "daily" | "poster";
+    preset: SpecialPosterPresetId;
+  }>({
+    open: false,
+    mode: "daily",
+    preset: "tuesday_puran_poli",
+  });
 
   const dishesById = React.useMemo(
     () => new Map(dishes.map((d) => [d.id, d])),
@@ -234,6 +251,15 @@ export function CommandDashboardClient({
                             <span className="truncate text-[13px] font-semibold text-[#24150E]">
                               {entry.dish.name_en}
                             </span>
+                            {branch === "SHOP_118" &&
+                            (entry.dish.diet_type === "non_veg" ||
+                              entry.branchScope === "SHOP_118") ? (
+                              <Badge variant="nonveg">
+                                {entry.dish.diet_type === "non_veg"
+                                  ? "Non-Veg"
+                                  : "118 Special"}
+                              </Badge>
+                            ) : null}
                             {entry.source === "date_override" ? (
                               <Badge variant="upvas">Plan B</Badge>
                             ) : null}
@@ -299,6 +325,10 @@ export function CommandDashboardClient({
   );
   const tomorrowPrepCount =
     cookPrepBrief.sharedAndShop69.length + cookPrepBrief.shop118Specials.length;
+  const weeklySpecial = React.useMemo(
+    () => getWeeklySpecialBanner(todayDate),
+    [todayDate],
+  );
 
   return (
     <div className="space-y-5">
@@ -318,9 +348,13 @@ export function CommandDashboardClient({
             <span className="inline-flex items-center gap-1 rounded-full border border-[#F3C8C8] bg-[#FCECEC] px-2.5 py-0.5 text-[11px] font-semibold text-[#9B1C1C] tabular-nums">
               Shop 118 · {shop118DishCount} dishes
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#F5D594] bg-[#FEF4DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#9C4E08] tabular-nums">
-              Tomorrow · {tomorrowPrepCount} prep cues
-            </span>
+            <a
+              href="#five-pm-playbook"
+              className="inline-flex items-center gap-1 rounded-full border border-[#F5D594] bg-[#FEF4DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#9C4E08] transition-colors hover:bg-[#FDE9BE] tabular-nums"
+            >
+              <span>5 PM Playbook · {tomorrowPrepCount} cues</span>
+              <ArrowDown className="h-3 w-3" strokeWidth={1.8} />
+            </a>
           </div>
         </div>
 
@@ -340,14 +374,93 @@ export function CommandDashboardClient({
             type="button"
             size="sm"
             variant="amber"
-            onClick={() => setShareDrawerOpen(true)}
+            onClick={() =>
+              setShareDrawerState({
+                open: true,
+                mode: "daily",
+                preset: weeklySpecial?.posterPresetId ?? "tuesday_puran_poli",
+              })
+            }
             className="shrink-0 min-h-10"
           >
             <Share2 className="h-3.5 w-3.5" strokeWidth={1.6} />
-            <span>Share Today&apos;s Menu</span>
+            <span>Share Menu &amp; Posters</span>
           </Button>
         </div>
       </div>
+
+      {/* Weekly Signature Special Strip + Upcoming Party Orders */}
+      {weeklySpecial || upcomingPartyOrders.length > 0 ? (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {weeklySpecial ? (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#F5D594] bg-[#FEF4DF]/80 px-4 py-3">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#DF6A18]" strokeWidth={1.7} />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9C4E08]">
+                    {weeklySpecial.badge}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-sm font-semibold text-[#24150E] truncate">
+                  {weeklySpecial.title}
+                </p>
+                <p className="text-[11px] text-[#6E5141] truncate">
+                  {weeklySpecial.subtitle}
+                </p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="default"
+                onClick={() =>
+                  setShareDrawerState({
+                    open: true,
+                    mode: "poster",
+                    preset: weeklySpecial.posterPresetId,
+                  })
+                }
+                className="shrink-0"
+              >
+                Promo Poster
+              </Button>
+            </div>
+          ) : null}
+
+          {upcomingPartyOrders.length > 0 ? (
+            <Link
+              href="/money/orders"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-[#C9E4D2] bg-[#EBF5EE]/75 px-4 py-3 transition-all duration-150 hover:bg-[#EBF5EE] active:scale-[0.99]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1F5E3B] text-white">
+                  <PartyPopper className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[#1F5E3B] uppercase tracking-[0.07em] tabular-nums">
+                    {upcomingPartyOrders.length} Upcoming Party Order
+                    {upcomingPartyOrders.length === 1 ? "" : "s"} (Next 3d)
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#24150E] truncate">
+                    {upcomingPartyOrders[0].customer_name} ·{" "}
+                    {formatHumanDate(upcomingPartyOrders[0].event_date)}
+                  </p>
+                  <p className="text-[11px] text-[#6E5141] truncate tabular-nums">
+                    {upcomingPartyOrders[0].items_summary} · Bal{" "}
+                    {formatPaiseToRupees(
+                      Math.max(
+                        0,
+                        upcomingPartyOrders[0].total_amount_paise -
+                          upcomingPartyOrders[0].advance_paid_paise,
+                      ),
+                    )}
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#1F5E3B]" strokeWidth={1.6} />
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Serene Collapsible Red Flags Strip — shown only when active */}
       {activeAlertCount > 0 ? (
@@ -424,7 +537,7 @@ export function CommandDashboardClient({
       </section>
 
       {/* 5 PM Tomorrow Playbook */}
-      <section className="space-y-3 pt-1">
+      <section id="five-pm-playbook" className="space-y-3 pt-1 scroll-mt-20">
         <div className="flex items-end justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
@@ -482,10 +595,14 @@ export function CommandDashboardClient({
       />
 
       <ShareMenuCardDrawer
-        open={shareDrawerOpen}
-        onClose={() => setShareDrawerOpen(false)}
+        open={shareDrawerState.open}
+        onClose={() =>
+          setShareDrawerState((prev) => ({ ...prev, open: false }))
+        }
         dualMenu={todayDual}
         initialBranch={branchFilter === "SHOP_118" ? "SHOP_118" : "SHOP_69"}
+        initialMode={shareDrawerState.mode}
+        initialPosterPreset={shareDrawerState.preset}
       />
     </div>
   );
