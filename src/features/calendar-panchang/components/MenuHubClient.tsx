@@ -121,10 +121,10 @@ export function MenuHubClient({
     <div className="space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-            Menu Planning &amp; Registry
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
+            ॥ शोभा च किचन ॥ · Menu Planning &amp; Registry
           </p>
-          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] lg:text-[28px]">
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#24150E] lg:text-[28px]">
             Menu &amp; Calendar
           </h1>
         </div>

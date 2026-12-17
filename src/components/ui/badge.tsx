@@ -7,13 +7,13 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-[#E6E0D4] bg-[#EFECE4] text-[#6B655D]",
-        veg: "border-[#D3E4DC] bg-[#EBF3EF] text-[#1F4D3A]",
-        upvas: "border-[#F2DFB8] bg-[#FDF5E6] text-[#9A5B13]",
-        nonveg: "border-[#EED3CD] bg-[#F9ECE9] text-[#8C3B2B]",
-        info: "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
-        warning: "border-[#F2DFB8] bg-[#FDF5E6] text-[#9A5B13]",
-        danger: "border-[#F4D0D0] bg-[#FDECEC] text-[#A62C2B]",
+        default: "border-[#E8D9C3] bg-[#F4EAD9] text-[#6E5141]",
+        veg: "border-[#C9E4D2] bg-[#EBF5EE] text-[#1F5E3B]",
+        upvas: "border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]",
+        nonveg: "border-[#F3C8C8] bg-[#FCECEC] text-[#9B1C1C]",
+        info: "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
+        warning: "border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]",
+        danger: "border-[#F3BDBD] bg-[#FEEBEB] text-[#991B1B]",
       },
     },
     defaultVariants: {

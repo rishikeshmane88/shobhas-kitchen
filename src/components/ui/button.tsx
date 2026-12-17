@@ -3,21 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4D3A]/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6A18]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EE] cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-[#1F4D3A] text-white hover:bg-[#173B2C] shadow-[0_1px_2px_rgba(31,77,58,0.18)]",
+          "bg-[#A61C1C] text-white hover:bg-[#881515] shadow-[0_1px_3px_rgba(166,28,28,0.22)]",
         secondary:
-          "bg-[#EFECE4] text-[#1C1917] hover:bg-[#E6E0D4] border border-transparent",
+          "bg-[#F4EAD9] text-[#24150E] hover:bg-[#EADBC3] border border-[#E8D9C3]/60",
         outline:
-          "border border-[#E6E0D4] bg-white text-[#1C1917] hover:bg-[#F7F5F0]",
+          "border border-[#E8D9C3] bg-white text-[#24150E] hover:border-[#DF6A18]/45 hover:bg-[#FBF6EE]",
         destructive:
-          "bg-[#A62C2B] text-white hover:bg-[#8A2322] shadow-[0_1px_2px_rgba(166,44,43,0.18)]",
-        ghost: "text-[#6B655D] hover:bg-[#EFECE4] hover:text-[#1C1917]",
+          "bg-[#991B1B] text-white hover:bg-[#7F1D1D] shadow-[0_1px_2px_rgba(153,27,27,0.2)]",
+        ghost: "text-[#6E5141] hover:bg-[#F4EAD9] hover:text-[#24150E]",
         amber:
-          "bg-[#C86D3B] text-white hover:bg-[#B25C2E] shadow-[0_1px_2px_rgba(200,109,59,0.18)]",
+          "bg-[#DF6A18] text-white hover:bg-[#C2570E] shadow-[0_1px_3px_rgba(223,106,24,0.22)]",
       },
       size: {
         default: "min-h-11 px-4 py-2.5",

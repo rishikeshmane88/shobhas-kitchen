@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { LogOut } from "lucide-react";
+import { ShobhasEmblem, ToranAccentRule } from "@/components/brand/ShobhasLogo";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { DesktopSidebar } from "@/components/shell/DesktopSidebar";
 import { ToastProvider } from "@/components/ui/toast";
@@ -29,22 +30,26 @@ async function AuthenticatedShellChrome() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#E6E0D4]/70 bg-[#F7F5F0]/85 px-4 py-3 backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <p className="font-serif truncate text-[19px] font-semibold tracking-tight text-[#1C1917]">
-                Shobha&apos;s Kitchen
+      <header className="sticky top-0 z-30 border-b border-[#E8D9C3]/80 bg-[#FBF6EE]/90 backdrop-blur-md lg:hidden">
+        <ToranAccentRule />
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <ShobhasEmblem size="sm" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="font-serif truncate text-[18px] font-semibold tracking-tight text-[#24150E]">
+                  Shobha&apos;s Kitchen
+                </p>
+                {panchangName ? (
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-[#F5D594] bg-[#FEF4DF] px-2 py-0.5 text-[10px] font-semibold text-[#9C4E08]">
+                    {panchangName}
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-0.5 text-[11px] font-medium text-[#6E5141] tabular-nums">
+                {todayLabel}
               </p>
-              {panchangName ? (
-                <span className="inline-flex shrink-0 items-center rounded-full border border-[#F2DFB8] bg-[#FDF5E6] px-2 py-0.5 text-[10px] font-medium text-[#9A5B13]">
-                  {panchangName}
-                </span>
-              ) : null}
             </div>
-            <p className="mt-0.5 text-[11px] font-medium text-[#6B655D] tabular-nums">
-              {todayLabel}
-            </p>
           </div>
 
           <form action={signOutAction}>
@@ -52,7 +57,7 @@ async function AuthenticatedShellChrome() {
               type="submit"
               title="Sign out"
               aria-label="Sign out"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E0D4] bg-white/90 text-[#6B655D] transition-all duration-150 hover:text-[#1C1917] active:scale-95 cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D9C3] bg-white/95 text-[#6E5141] transition-all duration-150 hover:border-[#DF6A18]/50 hover:text-[#24150E] active:scale-95 cursor-pointer"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
             </button>
@@ -96,10 +101,10 @@ export default function AppShellLayout({
   return (
     <ToastProvider>
       <MoneyLoggerProvider>
-        <div className="min-h-dvh bg-[#F7F5F0]">
+        <div className="min-h-dvh bg-[#FBF6EE]">
           <Suspense
             fallback={
-              <div className="h-[62px] border-b border-[#E6E0D4]/60 bg-[#F7F5F0]/85 px-4 py-3 animate-pulse lg:hidden" />
+              <div className="h-[64px] border-b border-[#E8D9C3]/60 bg-[#FBF6EE]/85 px-4 py-3 animate-pulse lg:hidden" />
             }
           >
             <AuthenticatedShellChrome />

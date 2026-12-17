@@ -222,7 +222,7 @@ function DishDrawerContent({
               disabled={isSaving}
               title="Archive dish"
               aria-label="Archive dish"
-              className="text-[#A62C2B] border-[#F4D0D0] hover:bg-[#FDECEC]"
+              className="text-[#991B1B] border-[#F3BDBD] hover:bg-[#FEEBEB]"
             >
               <Trash2 className="h-4 w-4" strokeWidth={1.6} />
             </Button>
@@ -256,18 +256,18 @@ function DishDrawerContent({
         {error ? (
           <div
             role="alert"
-            className="rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3 py-2 text-xs font-medium text-[#A62C2B]"
+            className="rounded-xl border border-[#F3BDBD] bg-[#FEEBEB] px-3 py-2 text-xs font-medium text-[#991B1B]"
           >
             {error}
           </div>
         ) : null}
 
-        <div className="rounded-2xl border border-[#E6E0D4] bg-white p-4 space-y-4">
+        <div className="rounded-2xl border border-[#E8D9C3] bg-white p-4 space-y-4">
           {/* 1. Dish Name */}
           <div className="space-y-1.5">
             <label
               htmlFor="dish-name-en"
-              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
             >
               Dish Name (English) *
             </label>
@@ -282,7 +282,7 @@ function DishDrawerContent({
 
           {/* 2. Meal Slot */}
           <div className="space-y-1.5">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
               Meal Slot *
             </span>
             <div className="grid grid-cols-3 gap-2">
@@ -297,8 +297,8 @@ function DishDrawerContent({
                     className={cn(
                       "min-h-11 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                       selected
-                        ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                        : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                        ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                        : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                     )}
                   >
                     {MEAL_SLOT_LABELS[slot]}
@@ -310,7 +310,7 @@ function DishDrawerContent({
 
           {/* 3. Diet Type */}
           <div className="space-y-1.5">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
               Diet Type *
             </span>
             <div className="grid grid-cols-3 gap-2">
@@ -318,10 +318,10 @@ function DishDrawerContent({
                 const selected = dietType === diet;
                 const activeClass =
                   diet === "pure_veg"
-                    ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
+                    ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
                     : diet === "upvas"
-                      ? "border-[#C86D3B] bg-[#C86D3B] text-white"
-                      : "border-[#8C3B2B] bg-[#8C3B2B] text-white";
+                      ? "border-[#DF6A18] bg-[#DF6A18] text-white"
+                      : "border-[#9B1C1C] bg-[#9B1C1C] text-white";
                 return (
                   <button
                     key={diet}
@@ -332,7 +332,7 @@ function DishDrawerContent({
                       "flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                       selected
                         ? activeClass
-                        : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                        : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                     )}
                   >
                     {diet === "pure_veg" ? (
@@ -363,34 +363,34 @@ function DishDrawerContent({
         </div>
 
         {/* Collapsible More Details */}
-        <div className="rounded-2xl border border-[#E6E0D4] bg-white">
+        <div className="rounded-2xl border border-[#E8D9C3] bg-white">
           <button
             type="button"
             onClick={() => setMoreOpen((v) => !v)}
             aria-expanded={moreOpen}
-            className="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#1C1917] cursor-pointer"
+            className="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#24150E] cursor-pointer"
           >
             <span>More Details (Marathi, Photo, Prep Cue)</span>
             {moreOpen ? (
               <ChevronUp
-                className="h-4 w-4 text-[#6B655D]"
+                className="h-4 w-4 text-[#6E5141]"
                 strokeWidth={1.6}
               />
             ) : (
               <ChevronDown
-                className="h-4 w-4 text-[#6B655D]"
+                className="h-4 w-4 text-[#6E5141]"
                 strokeWidth={1.6}
               />
             )}
           </button>
 
           {moreOpen ? (
-            <div className="space-y-4 border-t border-[#F0ECE3] px-4 py-4">
+            <div className="space-y-4 border-t border-[#F2E7D6] px-4 py-4">
               {/* Local Name */}
               <div className="space-y-1.5">
                 <label
                   htmlFor="dish-name-local"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                 >
                   Marathi / Hindi Name
                 </label>
@@ -404,11 +404,11 @@ function DishDrawerContent({
 
               {/* Photo Upload */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   Dish Photo (WebP ≤ 800px)
                 </span>
                 <div className="flex items-center gap-3">
-                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#F7F5F0] px-3.5 py-2 text-xs font-semibold text-[#1C1917] transition-all duration-150 active:scale-[0.98]">
+                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#E8D9C3] bg-[#FBF6EE] px-3.5 py-2 text-xs font-semibold text-[#24150E] transition-all duration-150 active:scale-[0.98]">
                     {isUploading ? (
                       <Loader2
                         className="h-4 w-4 animate-spin"
@@ -416,7 +416,7 @@ function DishDrawerContent({
                       />
                     ) : (
                       <Camera
-                        className="h-4 w-4 text-[#1F4D3A]"
+                        className="h-4 w-4 text-[#1F5E3B]"
                         strokeWidth={1.6}
                       />
                     )}
@@ -430,7 +430,7 @@ function DishDrawerContent({
                     />
                   </label>
                   {photoPreview ? (
-                    <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-[#E6E0D4]">
+                    <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-[#E8D9C3]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photoPreview}
@@ -444,7 +444,7 @@ function DishDrawerContent({
                           setPhotoPreview(null);
                         }}
                         aria-label="Remove photo"
-                        className="absolute right-0.5 top-0.5 rounded-full bg-[#1C1917]/75 p-0.5 text-white cursor-pointer"
+                        className="absolute right-0.5 top-0.5 rounded-full bg-[#24150E]/75 p-0.5 text-white cursor-pointer"
                       >
                         <X className="h-3 w-3" strokeWidth={1.6} />
                       </button>
@@ -455,7 +455,7 @@ function DishDrawerContent({
 
               {/* Dish Type */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   Dish Type
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -467,8 +467,8 @@ function DishDrawerContent({
                       className={cn(
                         "min-h-9 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                         dishType === dt
-                          ? "border-[#1C1917] bg-[#1C1917] text-white"
-                          : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                          ? "border-[#24150E] bg-[#24150E] text-white"
+                          : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                       )}
                     >
                       {DISH_TYPE_LABELS[dt]}
@@ -479,7 +479,7 @@ function DishDrawerContent({
 
               {/* Status */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   Palette Status
                 </span>
                 <div className="grid grid-cols-4 gap-1.5">
@@ -491,8 +491,8 @@ function DishDrawerContent({
                       className={cn(
                         "min-h-9 rounded-lg border px-2 py-1 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                         status === st
-                          ? "border-[#1F4D3A] bg-[#EBF3EF] text-[#1F4D3A]"
-                          : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                          ? "border-[#1F5E3B] bg-[#EBF5EE] text-[#1F5E3B]"
+                          : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                       )}
                     >
                       {DISH_STATUS_LABELS[st]}
@@ -503,7 +503,7 @@ function DishDrawerContent({
 
               {/* Effort Level */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   Effort Level (1 = Easy, 3 = Heavy)
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -515,8 +515,8 @@ function DishDrawerContent({
                       className={cn(
                         "min-h-10 rounded-xl border text-xs font-semibold tabular-nums transition-all duration-150 active:scale-[0.98] cursor-pointer",
                         effortLevel === lvl
-                          ? "border-[#1C1917] bg-[#1C1917] text-white"
-                          : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                          ? "border-[#24150E] bg-[#24150E] text-white"
+                          : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                       )}
                     >
                       Level {lvl}
@@ -529,7 +529,7 @@ function DishDrawerContent({
               <div className="space-y-1.5">
                 <label
                   htmlFor="dish-prep-cue"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                 >
                   T-12 Night Prep Cue
                 </label>
@@ -545,7 +545,7 @@ function DishDrawerContent({
               <div className="space-y-1.5">
                 <label
                   htmlFor="dish-ingredient-input"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                 >
                   Core Ingredients
                 </label>
@@ -576,7 +576,7 @@ function DishDrawerContent({
                     {ingredients.map((item) => (
                       <span
                         key={item}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-[#F7F5F0] px-2.5 py-1 text-xs font-medium text-[#1C1917]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#E8D9C3] bg-[#FBF6EE] px-2.5 py-1 text-xs font-medium text-[#24150E]"
                       >
                         <span>{item}</span>
                         <button
@@ -587,7 +587,7 @@ function DishDrawerContent({
                             )
                           }
                           aria-label={`Remove ${item}`}
-                          className="text-[#9C958B] hover:text-[#1C1917] cursor-pointer"
+                          className="text-[#9E8271] hover:text-[#24150E] cursor-pointer"
                         >
                           <X className="h-3 w-3" strokeWidth={1.6} />
                         </button>

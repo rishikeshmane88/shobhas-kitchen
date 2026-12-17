@@ -170,15 +170,22 @@ export function CommandDashboardClient({
     })).filter((s) => s.entries.length > 0);
 
     return (
-      <Card key={branch}>
-        <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-[#F0ECE3] pb-3">
+      <Card key={branch} className="overflow-hidden">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "h-[3px] w-full",
+            isVegBranch ? "bg-[#1F5E3B]" : "bg-[#A61C1C]",
+          )}
+        />
+        <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-[#F2E7D6] pb-3">
           <div className="flex items-center gap-2">
             <span
               className={cn(
                 "flex h-7 w-7 items-center justify-center rounded-lg border",
                 isVegBranch
-                  ? "border-[#D3E4DC] bg-[#EBF3EF] text-[#1F4D3A]"
-                  : "border-[#EED3CD] bg-[#F9ECE9] text-[#8C3B2B]",
+                  ? "border-[#C9E4D2] bg-[#EBF5EE] text-[#1F5E3B]"
+                  : "border-[#F3C8C8] bg-[#FCECEC] text-[#9B1C1C]",
               )}
             >
               {isVegBranch ? (
@@ -188,10 +195,10 @@ export function CommandDashboardClient({
               )}
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-[#1C1917]">
+              <h3 className="text-sm font-semibold text-[#24150E]">
                 {isVegBranch ? "Shop 69 · Pure Veg" : "Shop 118 · Veg & NV"}
               </h3>
-              <p className="text-[11px] text-[#9C958B] tabular-nums">
+              <p className="text-[11px] text-[#9E8271] tabular-nums">
                 Template Day {menu.dayNumber}
               </p>
             </div>
@@ -203,17 +210,17 @@ export function CommandDashboardClient({
 
         <CardContent className="pt-3 space-y-3">
           {slotEntries.length === 0 ? (
-            <p className="py-3 text-center text-xs text-[#9C958B]">
+            <p className="py-3 text-center text-xs text-[#9E8271]">
               No dishes scheduled for this branch today.
             </p>
           ) : (
-            <div className="divide-y divide-[#F0ECE3]">
+            <div className="divide-y divide-[#F2E7D6]">
               {slotEntries.map(({ slot, entries }) => (
                 <div key={slot} className="py-2.5 first:pt-0 last:pb-0 space-y-1.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#9C958B]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#9E8271]">
                     {MEAL_SLOT_LABELS[slot]}
                   </p>
-                  <div className="divide-y divide-[#F0ECE3]/70">
+                  <div className="divide-y divide-[#F2E7D6]/70">
                     {entries.map((entry) => (
                       <div
                         key={`${branch}-${slot}-${entry.dish.id}`}
@@ -224,7 +231,7 @@ export function CommandDashboardClient({
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="truncate text-[13px] font-semibold text-[#1C1917]">
+                            <span className="truncate text-[13px] font-semibold text-[#24150E]">
                               {entry.dish.name_en}
                             </span>
                             {entry.source === "date_override" ? (
@@ -238,7 +245,7 @@ export function CommandDashboardClient({
                             ) : null}
                           </div>
                           {entry.dish.name_local ? (
-                            <p className="mt-0.5 truncate text-xs text-[#6B655D]">
+                            <p className="mt-0.5 truncate text-xs text-[#6E5141]">
                               {entry.dish.name_local}
                             </p>
                           ) : null}
@@ -255,7 +262,7 @@ export function CommandDashboardClient({
                             })
                           }
                           aria-label={`Swap ${entry.dish.name_en} on ${branch}`}
-                          className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg border border-[#E6E0D4] bg-[#F7F5F0] px-2.5 text-[11px] font-semibold text-[#6B655D] transition-all duration-150 hover:border-[#1F4D3A]/40 hover:text-[#1F4D3A] active:scale-[0.98] cursor-pointer"
+                          className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg border border-[#E8D9C3] bg-[#FBF6EE] px-2.5 text-[11px] font-semibold text-[#6E5141] transition-all duration-150 hover:border-[#DF6A18]/50 hover:text-[#A61C1C] active:scale-[0.98] cursor-pointer"
                         >
                           <ArrowRightLeft className="h-3 w-3" strokeWidth={1.6} />
                           <span>Swap</span>
@@ -278,17 +285,43 @@ export function CommandDashboardClient({
     );
   }
 
+  const shop69DishCount = MEAL_SLOTS.reduce(
+    (sum, s) =>
+      sum +
+      todayDual.shop69.slots[s].filter((e) => !e.lockedByPanchang).length,
+    0,
+  );
+  const shop118DishCount = MEAL_SLOTS.reduce(
+    (sum, s) =>
+      sum +
+      todayDual.shop118.slots[s].filter((e) => !e.lockedByPanchang).length,
+    0,
+  );
+  const tomorrowPrepCount =
+    cookPrepBrief.sharedAndShop69.length + cookPrepBrief.shop118Specials.length;
+
   return (
     <div className="space-y-5">
-      {/* Editorial Today Header + Branch Filter */}
+      {/* Editorial Today Header + Service Pulse Strip + Branch Filter */}
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-            Today&apos;s Service
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
+            ॥ शोभा च किचन ॥ · Today&apos;s Service
           </p>
-          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] tabular-nums lg:text-[28px]">
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#24150E] tabular-nums lg:text-[28px]">
             {formatHumanDate(todayDate)}
           </h1>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#C9E4D2] bg-[#EBF5EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#1F5E3B] tabular-nums">
+              Shop 69 · {shop69DishCount} dishes
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#F3C8C8] bg-[#FCECEC] px-2.5 py-0.5 text-[11px] font-semibold text-[#9B1C1C] tabular-nums">
+              Shop 118 · {shop118DishCount} dishes
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#F5D594] bg-[#FEF4DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#9C4E08] tabular-nums">
+              Tomorrow · {tomorrowPrepCount} prep cues
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
@@ -306,7 +339,7 @@ export function CommandDashboardClient({
           <Button
             type="button"
             size="sm"
-            variant="outline"
+            variant="amber"
             onClick={() => setShareDrawerOpen(true)}
             className="shrink-0 min-h-10"
           >
@@ -322,8 +355,8 @@ export function CommandDashboardClient({
           className={cn(
             "rounded-2xl border px-3.5 py-2.5 transition-colors",
             hasCriticalAlert
-              ? "border-[#F4D0D0] bg-[#FDECEC] text-[#A62C2B]"
-              : "border-[#F2DFB8] bg-[#FDF5E6] text-[#9A5B13]",
+              ? "border-[#F3BDBD] bg-[#FEEBEB] text-[#991B1B]"
+              : "border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]",
           )}
         >
           <button
@@ -394,10 +427,10 @@ export function CommandDashboardClient({
       <section className="space-y-3 pt-1">
         <div className="flex items-end justify-between gap-2">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#C86D3B]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
               5 PM Tomorrow Playbook
             </p>
-            <h2 className="font-serif mt-0.5 text-[20px] font-semibold leading-snug text-[#1C1917] tabular-nums">
+            <h2 className="font-serif mt-0.5 text-[20px] font-semibold leading-snug text-[#24150E] tabular-nums">
               For {formatHumanDate(tomorrowDate)}
             </h2>
           </div>
@@ -420,22 +453,22 @@ export function CommandDashboardClient({
       {/* Subtle Link to Bulk Buy Calculator */}
       <Link
         href="/signals"
-        className="flex items-center justify-between gap-3 rounded-2xl border border-[#E6E0D4] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all duration-150 hover:border-[#1F4D3A]/40 active:scale-[0.98]"
+        className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D9C3] bg-white p-4 shadow-[0_1px_3px_rgba(36,21,14,0.05)] transition-all duration-150 hover:border-[#DF6A18]/50 active:scale-[0.98]"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E0D4] bg-[#F7F5F0] text-[#1F4D3A]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]">
             <PackageCheck className="h-5 w-5" strokeWidth={1.6} />
           </span>
           <div>
-            <p className="text-sm font-semibold text-[#1C1917]">
+            <p className="text-sm font-semibold text-[#24150E]">
               30-Day Wholesale Bulk Buy
             </p>
-            <p className="text-xs text-[#6B655D]">
+            <p className="text-xs text-[#6E5141]">
               Compute monthly Borlas, Oil Tins &amp; Crates
             </p>
           </div>
         </div>
-        <ArrowRight className="h-4 w-4 shrink-0 text-[#6B655D]" strokeWidth={1.6} />
+        <ArrowRight className="h-4 w-4 shrink-0 text-[#6E5141]" strokeWidth={1.6} />
       </Link>
 
       <PlanBSwapDrawer

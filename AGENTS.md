@@ -19,25 +19,28 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Visual Design System
 
-All UI work across SKIS must preserve the warm-editorial hospitality aesthetic and never revert to generic gray/neon styling.
+All UI work across SKIS must preserve the warm Festive Maharashtrian Hospitality aesthetic (`@_shobhas_kitchen_ulwe`) and never revert to generic gray/neon styling.
+
+### Brand Mark (`src/components/brand/ShobhasLogo.tsx`)
+- `ShobhasEmblem`, `ShobhasWordmark`, and `ToranAccentRule` render the custom Shobha's Kitchen chef crest, espresso wood plaque styling, and crimson-saffron-turmeric toran accent rule.
 
 ### Typography (`src/app/layout.tsx` & `src/app/globals.css`)
 - `--font-serif`: `Fraunces` (500, 600) chained with `Noto Sans Devanagari` for brand wordmark, page titles, calendar month headers, and hero rupee/summary figures (`font-serif`).
 - `--font-sans`: `Plus Jakarta Sans` (400, 500, 600, 700) chained with `Noto Sans Devanagari` (`--font-devanagari`) for all UI copy, inputs, labels, and Marathi/Hindi dish names.
 - Apply `tabular-nums` (`font-variant-numeric: tabular-nums`) to all rupee figures, dates, counts, and ledger balances.
 
-### Color & Semantic Badge Tokens
-- Canvas / Surfaces: `--bg-canvas: #F7F5F0` (Warm Alabaster), `--bg-surface: #FFFFFF`, `--bg-subtle: #EFECE4`, `--border-hairline: #E6E0D4`, `--border-divider: #F0ECE3`.
-- Ink: `--ink-primary: #1C1917` (Espresso Charcoal — never pure `#000000`), `--ink-secondary: #6B655D`, `--ink-muted: #9C958B`.
-- Brand: `--brand-primary: #1F4D3A` (Deep Botanical / Curry-Leaf Green), `--brand-primary-hover: #173B2C`, `--brand-accent: #C86D3B` (Muted Saffron Terracotta).
+### Color & Semantic Badge Tokens (Festive Maharashtrian Palette)
+- Canvas / Surfaces: `--bg-canvas: #FBF6EE` (Warm Haldi-Ivory Cream), `--bg-surface: #FFFFFF` (Crisp Thali White), `--bg-subtle: #F4EAD9` (Warm Sandalwood), `--bg-wood: #2D1810` (Deep Espresso Teak Wood), `--border-hairline: #E8D9C3` (Warm Terracotta-Sand), `--border-divider: #F2E7D6` (Soft Parchment Divider).
+- Ink: `--ink-primary: #24150E` (Deep Espresso Wood — never pure `#000000`), `--ink-secondary: #6E5141` (Roasted Cinnamon), `--ink-muted: #9E8271` (Warm Nutmeg).
+- Brand: `--brand-primary: #A61C1C` (Storefront Sindoor Crimson), `--brand-primary-hover: #881515` (Deep Kumkum Crimson), `--brand-saffron: #DF6A18` (Logo Flame Saffron-Orange, hover `#C2570E`), `--brand-turmeric: #E5A01D` (Branch 1 Signboard Turmeric Gold).
 - Soft Pastel Semantic Badges (no bright/neon hues):
-  - Shop 69 / Pure Veg: text `#1F4D3A`, bg `#EBF3EF`, border `#D3E4DC`.
-  - Shop 118 / Veg+NV: text `#8C3B2B`, bg `#F9ECE9`, border `#EED3CD`.
-  - Panchang / Upvas / Warning: text `#9A5B13`, bg `#FDF5E6`, border `#F2DFB8`.
-  - Leak / Hard Lock / Danger: text `#A62C2B`, bg `#FDECEC`, border `#F4D0D0`.
+  - Shop 69 / Pure Veg / Positive / Success: text `#1F5E3B`, bg `#EBF5EE`, border `#C9E4D2`.
+  - Shop 118 / Veg+NV: text `#9B1C1C`, bg `#FCECEC`, border `#F3C8C8`.
+  - Panchang / Upvas / Warning: text `#9C4E08`, bg `#FEF4DF`, border `#F5D594`.
+  - Leak / Hard Lock / Danger: text `#991B1B`, bg `#FEEBEB`, border `#F3BDBD`.
 
 ### Structural & Anti-Clutter Rules
-- Flat hierarchy: avoid card-inside-card nesting; use `rounded-2xl bg-white border border-[#E6E0D4] shadow-[0_1px_2px_rgba(28,25,23,0.04)]` cards with `divide-y divide-[#F0ECE3]` rows.
-- Airy mobile spacing (`px-4 pt-5 pb-28`, `space-y-5`) and uppercase micro-labels (`text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]`).
+- Flat hierarchy: avoid card-inside-card nesting; use `rounded-2xl bg-white border border-[#E8D9C3] shadow-[0_1px_3px_rgba(36,21,14,0.05)]` cards with `divide-y divide-[#F2E7D6]` rows.
+- Airy mobile spacing (`px-4 pt-5 pb-28`, `space-y-5`) and uppercase micro-labels (`text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]`).
 - Zero emojis in UI chrome, navigation, signals, or Canvas menu headers — use `lucide-react` icons at `strokeWidth={1.6}`.
-- Tactile sheets (`rounded-t-3xl bg-[#F7F5F0]`, drag handle `w-10 h-1 rounded-full bg-[#D6CFC2]`) and subtle press physics (`transition-all duration-150 active:scale-[0.98]`).
+- Tactile sheets (`rounded-t-3xl bg-[#FBF6EE]`, drag handle `w-10 h-1 rounded-full bg-[#DEC9AB]`) and subtle press physics (`transition-all duration-150 active:scale-[0.98]`).

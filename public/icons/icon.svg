@@ -1,12 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#15803d" />
-  <text
-    x="256"
-    y="310"
-    text-anchor="middle"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-size="220"
-    font-weight="800"
-    fill="#ffffff"
-  >SK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg-wood" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B2016" />
+      <stop offset="100%" stop-color="#24150E" />
+    </linearGradient>
+    <linearGradient id="flame" x1="256" y1="54" x2="256" y2="458" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6C343" />
+      <stop offset="52%" stop-color="#EC7B1A" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <clipPath id="crest-clip">
+      <circle cx="256" cy="256" r="204" />
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="url(#bg-wood)" />
+  <circle cx="256" cy="256" r="220" stroke="#E5A01D" stroke-width="10" />
+  <circle cx="256" cy="256" r="204" fill="url(#flame)" />
+
+  <g clip-path="url(#crest-clip)">
+    <circle cx="256" cy="232" r="142" fill="#FDE68A" opacity="0.24" />
+
+    <!-- Left Spatula -->
+    <g transform="translate(122 184) rotate(-32)">
+      <rect x="-26" y="-70" width="52" height="84" rx="14" fill="#FFF7EA" stroke="#2D1810" stroke-width="8" />
+      <line x1="-10" y1="-50" x2="-10" y2="-8" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+      <line x1="10" y1="-50" x2="10" y2="-8" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+      <rect x="-9" y="14" width="18" height="102" rx="8" fill="#E5A01D" stroke="#2D1810" stroke-width="7" />
+    </g>
+
+    <!-- Right Spatula -->
+    <g transform="translate(390 184) rotate(32)">
+      <rect x="-26" y="-70" width="52" height="84" rx="14" fill="#FFF7EA" stroke="#2D1810" stroke-width="8" />
+      <line x1="-10" y1="-50" x2="-10" y2="-8" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+      <line x1="10" y1="-50" x2="10" y2="-8" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+      <rect x="-9" y="14" width="18" height="102" rx="8" fill="#E5A01D" stroke="#2D1810" stroke-width="7" />
+    </g>
+
+    <!-- Chef Coat -->
+    <path d="M126 410C134 344 182 308 256 308C330 308 378 344 386 410H126Z" fill="#FFFFFF" stroke="#2D1810" stroke-width="9" />
+    <path d="M214 310L256 364L298 310" fill="#FFF7EA" stroke="#2D1810" stroke-width="8" stroke-linejoin="round" />
+    <path d="M256 364V406" stroke="#2D1810" stroke-width="7" stroke-linecap="round" />
+
+    <!-- Hair Back -->
+    <path d="M186 210C186 164 326 164 326 210V272C326 288 310 304 256 304C202 304 186 288 186 272V210Z" fill="#2D1810" />
+
+    <!-- Neck -->
+    <rect x="232" y="272" width="48" height="46" rx="16" fill="#EBB28A" stroke="#2D1810" stroke-width="7" />
+
+    <!-- Face -->
+    <path d="M192 206C192 168 320 168 320 206V234C320 272 290 296 256 296C222 296 192 272 192 234V206Z" fill="#F5C8A8" stroke="#2D1810" stroke-width="8" />
+    <path d="M192 210C204 182 232 176 256 188C280 176 308 182 320 210C308 192 280 190 256 198C232 190 204 192 192 210Z" fill="#2D1810" />
+
+    <!-- Bindi & Face Features -->
+    <circle cx="256" cy="206" r="8" fill="#B91C1C" />
+    <path d="M214 218C221 212 231 212 238 217" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+    <path d="M274 217C281 212 291 212 298 218" stroke="#2D1810" stroke-width="6" stroke-linecap="round" />
+    <circle cx="227" cy="230" r="6.5" fill="#2D1810" />
+    <circle cx="285" cy="230" r="6.5" fill="#2D1810" />
+    <path d="M250 244C241 247 240 256 248 258" stroke="#E5A01D" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="244" cy="254" r="3.5" fill="#B91C1C" />
+    <path d="M236 264C244 274 268 274 276 264" stroke="#881515" stroke-width="7.5" stroke-linecap="round" />
+
+    <!-- Chef Toque -->
+    <path d="M186 164C166 152 162 116 190 104C198 80 229 72 256 80C283 72 314 80 322 104C350 116 346 152 326 164V184H186V164Z" fill="#FFFFFF" stroke="#2D1810" stroke-width="8" stroke-linejoin="round" />
+    <rect x="186" y="164" width="140" height="22" rx="6" fill="#FFF7EA" stroke="#2D1810" stroke-width="7" />
+  </g>
+
+  <!-- Ribbon -->
+  <path d="M76 348C156 374 356 374 436 348L420 422C344 444 168 444 92 422L76 348Z" fill="#2D1810" stroke="#E5A01D" stroke-width="8" stroke-linejoin="round" />
+  <text x="256" y="407" text-anchor="middle" fill="#FFF9F0" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="50" letter-spacing="1">Shobha's</text>
 </svg>

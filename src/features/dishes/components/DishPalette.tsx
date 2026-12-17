@@ -74,7 +74,7 @@ export function DishPalette({
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9C958B]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E8271]"
             strokeWidth={1.6}
             aria-hidden="true"
           />
@@ -106,8 +106,8 @@ export function DishPalette({
             className={cn(
               "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
               slotFilter === "ALL"
-                ? "border-[#1C1917] bg-[#1C1917] text-white"
-                : "border-[#E6E0D4] bg-white text-[#6B655D]",
+                ? "border-[#24150E] bg-[#24150E] text-white"
+                : "border-[#E8D9C3] bg-white text-[#6E5141]",
             )}
           >
             All Slots
@@ -120,8 +120,8 @@ export function DishPalette({
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                 slotFilter === slot
-                  ? "border-[#1C1917] bg-[#1C1917] text-white"
-                  : "border-[#E6E0D4] bg-white text-[#6B655D]",
+                  ? "border-[#24150E] bg-[#24150E] text-white"
+                  : "border-[#E8D9C3] bg-white text-[#6E5141]",
               )}
             >
               {MEAL_SLOT_LABELS[slot]}
@@ -136,8 +136,8 @@ export function DishPalette({
             className={cn(
               "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
               dietFilter === "ALL"
-                ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                : "border-[#E6E0D4] bg-white text-[#6B655D]",
+                ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                : "border-[#E8D9C3] bg-white text-[#6E5141]",
             )}
           >
             All Diets
@@ -150,8 +150,8 @@ export function DishPalette({
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                 dietFilter === diet
-                  ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                  : "border-[#E6E0D4] bg-white text-[#6B655D]",
+                  ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                  : "border-[#E8D9C3] bg-white text-[#6E5141]",
               )}
             >
               {DIET_TYPE_LABELS[diet]}
@@ -167,8 +167,8 @@ export function DishPalette({
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                 statusFilter === st
-                  ? "border-[#C86D3B] bg-[#C86D3B] text-white"
-                  : "border-[#E6E0D4] bg-white text-[#6B655D]",
+                  ? "border-[#DF6A18] bg-[#DF6A18] text-white"
+                  : "border-[#E8D9C3] bg-white text-[#6E5141]",
               )}
             >
               {DISH_STATUS_LABELS[st]}
@@ -179,16 +179,16 @@ export function DishPalette({
 
       {/* Dish Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#E6E0D4] bg-white p-8 text-center">
+        <div className="rounded-2xl border border-dashed border-[#E8D9C3] bg-white p-8 text-center">
           <UtensilsCrossed
-            className="mx-auto h-7 w-7 text-[#9C958B]"
+            className="mx-auto h-7 w-7 text-[#9E8271]"
             strokeWidth={1.6}
             aria-hidden="true"
           />
-          <p className="mt-2.5 text-sm font-semibold text-[#1C1917]">
+          <p className="mt-2.5 text-sm font-semibold text-[#24150E]">
             No matching dishes yet
           </p>
-          <p className="mt-1 text-xs text-[#6B655D]">
+          <p className="mt-1 text-xs text-[#6E5141]">
             Tap &ldquo;+ Add Dish&rdquo; to register your first dish in 20
             seconds.
           </p>
@@ -211,10 +211,10 @@ export function DishPalette({
                   setEditingDish(dish);
                   setDrawerOpen(true);
                 }}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E0D4] bg-white p-2.5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all duration-150 hover:border-[#1F4D3A]/40 active:scale-[0.98] cursor-pointer"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E8D9C3] bg-white p-2.5 text-left shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all duration-150 hover:border-[#1F5E3B]/40 active:scale-[0.98] cursor-pointer"
               >
                 {dish.signed_photo_url ? (
-                  <div className="h-24 w-full overflow-hidden rounded-xl bg-[#EFECE4]">
+                  <div className="h-24 w-full overflow-hidden rounded-xl bg-[#F4EAD9]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={dish.signed_photo_url}
@@ -228,29 +228,29 @@ export function DishPalette({
                     className={cn(
                       "flex h-12 w-full items-center justify-between rounded-xl px-3",
                       dish.diet_type === "pure_veg"
-                        ? "bg-[#EBF3EF]"
+                        ? "bg-[#EBF5EE]"
                         : dish.diet_type === "upvas"
-                          ? "bg-[#FDF5E6]"
-                          : "bg-[#F9ECE9]",
+                          ? "bg-[#FEF4DF]"
+                          : "bg-[#FCECEC]",
                     )}
                   >
                     {dish.diet_type === "pure_veg" ? (
                       <Leaf
-                        className="h-4 w-4 text-[#1F4D3A]"
+                        className="h-4 w-4 text-[#1F5E3B]"
                         strokeWidth={1.6}
                       />
                     ) : dish.diet_type === "upvas" ? (
                       <Sparkles
-                        className="h-4 w-4 text-[#9A5B13]"
+                        className="h-4 w-4 text-[#9C4E08]"
                         strokeWidth={1.6}
                       />
                     ) : (
                       <Flame
-                        className="h-4 w-4 text-[#8C3B2B]"
+                        className="h-4 w-4 text-[#9B1C1C]"
                         strokeWidth={1.6}
                       />
                     )}
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6B655D]">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E5141]">
                       {MEAL_SLOT_LABELS[dish.meal_slot]}
                     </span>
                   </div>
@@ -258,11 +258,11 @@ export function DishPalette({
 
                 <div className="flex flex-1 flex-col justify-between pt-2.5">
                   <div>
-                    <h3 className="text-[13px] font-semibold leading-snug text-[#1C1917] line-clamp-2">
+                    <h3 className="text-[13px] font-semibold leading-snug text-[#24150E] line-clamp-2">
                       {dish.name_en}
                     </h3>
                     {dish.name_local ? (
-                      <p className="mt-0.5 text-xs text-[#6B655D] truncate">
+                      <p className="mt-0.5 text-xs text-[#6E5141] truncate">
                         {dish.name_local}
                       </p>
                     ) : null}

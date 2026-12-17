@@ -12,6 +12,7 @@ import {
   Plus,
   Wallet,
 } from "lucide-react";
+import { ShobhasEmblem, ToranAccentRule } from "@/components/brand/ShobhasLogo";
 import { signOutAction } from "@/features/auth/actions";
 import { useMoneyLogger } from "@/features/money-vendors/components/MoneyLoggerProvider";
 import { cn } from "@/lib/utils";
@@ -38,24 +39,32 @@ export function DesktopSidebar({
   return (
     <aside
       aria-label="Desktop sidebar navigation"
-      className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col border-r border-[#E6E0D4] bg-white"
+      className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col border-r border-[#E8D9C3] bg-white"
     >
-      {/* Top Brand Block */}
-      <div className="border-b border-[#F0ECE3] px-5 py-6">
-        <p className="font-serif text-[22px] font-semibold leading-tight tracking-tight text-[#1C1917]">
-          Shobha&apos;s Kitchen
-        </p>
-        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-          Owner OS · Shop 69 &amp; 118
-        </p>
-        <p className="mt-2.5 text-xs font-medium text-[#6B655D] tabular-nums">
-          {todayLabel}
-        </p>
-        {panchangName ? (
-          <span className="mt-2 inline-flex items-center rounded-full border border-[#F2DFB8] bg-[#FDF5E6] px-2.5 py-0.5 text-[11px] font-medium text-[#9A5B13]">
-            {panchangName}
-          </span>
-        ) : null}
+      {/* Espresso Wood Brand Block */}
+      <div className="bg-[#2D1810] text-[#FBF6EE]">
+        <ToranAccentRule />
+        <div className="px-5 py-5">
+          <div className="flex items-center gap-3">
+            <ShobhasEmblem size="md" />
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold tracking-[0.1em] text-[#F6C343]">
+                ॥ शोभा च किचन ॥
+              </p>
+              <p className="font-serif truncate text-[19px] font-semibold leading-tight tracking-tight text-[#FFF9F0]">
+                Shobha&apos;s Kitchen
+              </p>
+            </div>
+          </div>
+          <p className="mt-3 text-xs font-medium text-[#D9C5B2] tabular-nums">
+            {todayLabel}
+          </p>
+          {panchangName ? (
+            <span className="mt-2 inline-flex items-center rounded-full border border-[#E5A01D]/50 bg-[#E5A01D]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F6C343]">
+              {panchangName}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {/* Primary Action + Navigation */}
@@ -63,7 +72,7 @@ export function DesktopSidebar({
         <button
           type="button"
           onClick={() => openLogger()}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1F4D3A] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-[#173B2C] active:scale-[0.98] cursor-pointer"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#A61C1C] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(166,28,28,0.22)] transition-all duration-150 hover:bg-[#881515] active:scale-[0.98] cursor-pointer"
         >
           <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           <span>Quick Log Money</span>
@@ -82,8 +91,8 @@ export function DesktopSidebar({
                 className={cn(
                   "flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
                   active
-                    ? "border-[#D3E4DC] bg-[#EBF3EF] font-semibold text-[#1F4D3A]"
-                    : "border-transparent text-[#6B655D] hover:bg-[#F7F5F0] hover:text-[#1C1917]",
+                    ? "border-[#F3C8C8] bg-[#FCECEC] font-semibold text-[#A61C1C]"
+                    : "border-transparent text-[#6E5141] hover:bg-[#FBF6EE] hover:text-[#24150E]",
                 )}
               >
                 <Icon
@@ -99,22 +108,26 @@ export function DesktopSidebar({
       </div>
 
       {/* Footer Branch Badges & Sign Out */}
-      <div className="border-t border-[#F0ECE3] px-4 py-4 space-y-3">
+      <div className="border-t border-[#F2E7D6] px-4 py-4 space-y-3">
         <div className="flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#D3E4DC] bg-[#EBF3EF] px-2.5 py-0.5 text-[10px] font-semibold text-[#1F4D3A]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#C9E4D2] bg-[#EBF5EE] px-2.5 py-0.5 text-[10px] font-semibold text-[#1F5E3B]">
             <Leaf className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
             <span>Shop 69 · Pure Veg</span>
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#EED3CD] bg-[#F9ECE9] px-2.5 py-0.5 text-[10px] font-semibold text-[#8C3B2B]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#F3C8C8] bg-[#FCECEC] px-2.5 py-0.5 text-[10px] font-semibold text-[#9B1C1C]">
             <Flame className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
             <span>Shop 118 · Veg+NV</span>
           </span>
         </div>
 
+        <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-[#9E8271]">
+          Ananta Tower · Ulwe
+        </p>
+
         <form action={signOutAction}>
           <button
             type="submit"
-            className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#F7F5F0] px-3 text-xs font-semibold text-[#6B655D] transition-all duration-150 hover:bg-[#EFECE4] hover:text-[#1C1917] active:scale-[0.98] cursor-pointer"
+            className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#E8D9C3] bg-[#FBF6EE] px-3 text-xs font-semibold text-[#6E5141] transition-all duration-150 hover:bg-[#F4EAD9] hover:text-[#24150E] active:scale-[0.98] cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
             <span>Sign Out</span>

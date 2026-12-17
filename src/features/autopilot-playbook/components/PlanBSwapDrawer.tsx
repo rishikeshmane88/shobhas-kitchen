@@ -110,30 +110,30 @@ function PlanBSwapDrawerContent({
       {error ? (
         <div
           role="alert"
-          className="mb-3 rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3 py-2 text-xs font-medium text-[#A62C2B]"
+          className="mb-3 rounded-xl border border-[#F3BDBD] bg-[#FEEBEB] px-3 py-2 text-xs font-medium text-[#991B1B]"
         >
           {error}
         </div>
       ) : null}
 
       {backups.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#E6E0D4] bg-white p-6 text-center space-y-2">
-          <p className="text-sm font-semibold text-[#1C1917]">
+        <div className="rounded-2xl border border-dashed border-[#E8D9C3] bg-white p-6 text-center space-y-2">
+          <p className="text-sm font-semibold text-[#24150E]">
             No compatible backup dishes found
           </p>
-          <p className="text-xs text-[#6B655D]">
+          <p className="text-xs text-[#6E5141]">
             Tag quick-prep dishes as &ldquo;Backup&rdquo; in Dish Palette to
             unlock 1-tap Plan B swaps.
           </p>
           <Link
             href="/menu"
-            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#1F4D3A] px-4 text-xs font-semibold text-white"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#1F5E3B] px-4 text-xs font-semibold text-white"
           >
             Open Dish Palette
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-[#F0ECE3] overflow-hidden rounded-2xl border border-[#E6E0D4] bg-white">
+        <div className="divide-y divide-[#F2E7D6] overflow-hidden rounded-2xl border border-[#E8D9C3] bg-white">
           {backups.map((dish) => {
             const busy = isSwappingId === dish.id;
             const sameSlot = dish.meal_slot === target.mealSlot;
@@ -144,32 +144,32 @@ function PlanBSwapDrawerContent({
                 disabled={Boolean(isSwappingId)}
                 onClick={() => handleSelectBackup(dish)}
                 className={cn(
-                  "flex w-full items-center justify-between gap-3 p-3.5 text-left transition-all duration-150 hover:bg-[#F7F5F0]/70 active:scale-[0.99] cursor-pointer",
+                  "flex w-full items-center justify-between gap-3 p-3.5 text-left transition-all duration-150 hover:bg-[#FBF6EE]/70 active:scale-[0.99] cursor-pointer",
                 )}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     {dish.diet_type === "pure_veg" ? (
                       <Leaf
-                        className="h-3.5 w-3.5 shrink-0 text-[#1F4D3A]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#1F5E3B]"
                         strokeWidth={1.6}
                       />
                     ) : dish.diet_type === "upvas" ? (
                       <Sparkles
-                        className="h-3.5 w-3.5 shrink-0 text-[#9A5B13]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#9C4E08]"
                         strokeWidth={1.6}
                       />
                     ) : (
                       <Flame
-                        className="h-3.5 w-3.5 shrink-0 text-[#8C3B2B]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#9B1C1C]"
                         strokeWidth={1.6}
                       />
                     )}
-                    <span className="truncate text-sm font-semibold text-[#1C1917]">
+                    <span className="truncate text-sm font-semibold text-[#24150E]">
                       {dish.name_en}
                     </span>
                     {dish.name_local ? (
-                      <span className="truncate text-xs text-[#6B655D]">
+                      <span className="truncate text-xs text-[#6E5141]">
                         ({dish.name_local})
                       </span>
                     ) : null}
@@ -192,13 +192,13 @@ function PlanBSwapDrawerContent({
                     ) : null}
                   </div>
                   {dish.t12_prep_cue ? (
-                    <p className="mt-1.5 text-xs text-[#6B655D] line-clamp-1">
+                    <p className="mt-1.5 text-xs text-[#6E5141] line-clamp-1">
                       {dish.t12_prep_cue}
                     </p>
                   ) : null}
                 </div>
 
-                <span className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 text-xs font-semibold text-[#1F4D3A]">
+                <span className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3 text-xs font-semibold text-[#1F5E3B]">
                   {busy ? (
                     <Loader2
                       className="h-3.5 w-3.5 animate-spin"

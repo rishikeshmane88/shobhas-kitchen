@@ -30,7 +30,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   title: "Shobha's Kitchen OS",
   description:
-    "Owner-only mobile kitchen autopilot for Shop 69 (Pure Veg) & Shop 118 (Veg + Non-Veg).",
+    "Owner-only mobile kitchen autopilot for Shobha's Kitchen, Ulwe — Shop 69 (Pure Veg) & Shop 118 (Veg + Non-Veg).",
   appleWebApp: {
     capable: true,
     title: "Kitchen OS",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1F4D3A",
+  themeColor: "#A61C1C",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F7F5F0] text-[#1C1917] antialiased">
+      <body className="min-h-full bg-[#FBF6EE] text-[#24150E] antialiased">
         {children}
       </body>
     </html>

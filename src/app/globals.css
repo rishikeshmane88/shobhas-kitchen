@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F7F5F0;
+  --bg-canvas: #FBF6EE;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE4;
-  --border-hairline: #E6E0D4;
-  --border-divider: #F0ECE3;
-  --ink-primary: #1C1917;
-  --ink-secondary: #6B655D;
-  --ink-muted: #9C958B;
-  --brand-primary: #1F4D3A;
-  --brand-primary-hover: #173B2C;
-  --brand-accent: #C86D3B;
+  --bg-subtle: #F4EAD9;
+  --bg-wood: #2D1810;
+  --border-hairline: #E8D9C3;
+  --border-divider: #F2E7D6;
+  --ink-primary: #24150E;
+  --ink-secondary: #6E5141;
+  --ink-muted: #9E8271;
+  --brand-primary: #A61C1C;
+  --brand-primary-hover: #881515;
+  --brand-saffron: #DF6A18;
+  --brand-saffron-hover: #C2570E;
+  --brand-turmeric: #E5A01D;
+  --brand-accent: #DF6A18;
 }
 
 @theme inline {
@@ -42,4 +46,26 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.toran-rule {
+  background: linear-gradient(
+    90deg,
+    #A61C1C 0%,
+    #DF6A18 35%,
+    #E5A01D 50%,
+    #DF6A18 65%,
+    #A61C1C 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

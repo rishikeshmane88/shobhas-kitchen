@@ -104,10 +104,10 @@ export function SignalsHubClient({
     <div className="space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
-            2-Second Signals &amp; Bulk Savings
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
+            ॥ शोभा च किचन ॥ · 2-Second Signals &amp; Bulk Savings
           </p>
-          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917] lg:text-[28px]">
+          <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#24150E] lg:text-[28px]">
             Patterns, Trials &amp; Bulk Buy
           </h1>
         </div>
@@ -134,31 +134,31 @@ export function SignalsHubClient({
         <div className="space-y-4">
           {/* Totals Strip — Flat 3-column KPI card */}
           <Card>
-            <div className="grid grid-cols-3 divide-x divide-[#F0ECE3]">
+            <div className="grid grid-cols-3 divide-x divide-[#F2E7D6]">
               <div className="p-3.5 text-center">
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1F4D3A]">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1F5E3B]">
                   <Flame className="h-3 w-3" strokeWidth={1.6} />
                   <span>Sold Out</span>
                 </div>
-                <p className="font-serif mt-1 text-[22px] font-semibold text-[#1F4D3A] tabular-nums">
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#1F5E3B] tabular-nums">
                   {patterns.totals.soldOut}
                 </p>
               </div>
               <div className="p-3.5 text-center">
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6B655D]">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E5141]">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={1.6} />
                   <span>Normal</span>
                 </div>
-                <p className="font-serif mt-1 text-[22px] font-semibold text-[#1C1917] tabular-nums">
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#24150E] tabular-nums">
                   {patterns.totals.normal}
                 </p>
               </div>
               <div className="p-3.5 text-center">
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9A5B13]">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9C4E08]">
                   <AlertCircle className="h-3 w-3" strokeWidth={1.6} />
                   <span>Leftover</span>
                 </div>
-                <p className="font-serif mt-1 text-[22px] font-semibold text-[#9A5B13] tabular-nums">
+                <p className="font-serif mt-1 text-[22px] font-semibold text-[#9C4E08] tabular-nums">
                   {patterns.totals.leftover}
                 </p>
               </div>
@@ -170,24 +170,24 @@ export function SignalsHubClient({
             <section className="space-y-2.5 lg:col-span-7">
               <div className="flex items-center gap-1.5">
                 <TrendingUp
-                  className="h-4 w-4 text-[#1F4D3A]"
+                  className="h-4 w-4 text-[#1F5E3B]"
                   strokeWidth={1.6}
                 />
-                <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   Top Performing Dishes (60-Day View)
                 </h2>
               </div>
 
               {patterns.topWinners.length === 0 ? (
                 <Card>
-                  <CardContent className="p-4 text-xs text-[#6B655D]">
+                  <CardContent className="p-4 text-xs text-[#6E5141]">
                     Tap Sold Out / Normal on Today&apos;s Card to build 60-day
                     dish rankings (needs ≥ 2 rated runs per dish).
                   </CardContent>
                 </Card>
               ) : (
                 <Card>
-                  <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                  <CardContent className="p-4 divide-y divide-[#F2E7D6]">
                     {patterns.topWinners.map((w) => (
                       <div
                         key={w.dishId}
@@ -195,10 +195,10 @@ export function SignalsHubClient({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#1C1917] truncate">
+                            <p className="text-sm font-semibold text-[#24150E] truncate">
                               {w.name}
                             </p>
-                            <p className="text-[11px] text-[#6B655D] tabular-nums">
+                            <p className="text-[11px] text-[#6E5141] tabular-nums">
                               {w.soldOutCount}/{w.ratedRuns} runs sold out
                               {w.avgWeeklyRevenuePaise !== null
                                 ? ` · Avg week ${formatPaiseToRupees(w.avgWeeklyRevenuePaise)}`
@@ -209,9 +209,9 @@ export function SignalsHubClient({
                             {w.soldOutRatePct}%
                           </Badge>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F4EAD9]">
                           <div
-                            className="h-full rounded-full bg-[#1F4D3A]"
+                            className="h-full rounded-full bg-[#1F5E3B]"
                             style={{
                               width: `${Math.min(100, Math.max(4, w.soldOutRatePct))}%`,
                             }}
@@ -229,33 +229,33 @@ export function SignalsHubClient({
               <section className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
                   <AlertTriangle
-                    className="h-4 w-4 text-[#9A5B13]"
+                    className="h-4 w-4 text-[#9C4E08]"
                     strokeWidth={1.6}
                   />
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     Repeat Leftover Alerts (Non-Rain)
                   </h2>
                 </div>
 
                 {patterns.repeatLeftovers.length === 0 ? (
                   <Card>
-                    <CardContent className="p-4 text-xs text-[#6B655D]">
+                    <CardContent className="p-4 text-xs text-[#6E5141]">
                       No repeat non-rain leftover culprits in the last 60 days.
                     </CardContent>
                   </Card>
                 ) : (
-                  <Card className="border-[#F2DFB8] bg-[#FDF5E6]/60">
-                    <CardContent className="p-4 divide-y divide-[#F2DFB8]/70">
+                  <Card className="border-[#F5D594] bg-[#FEF4DF]/60">
+                    <CardContent className="p-4 divide-y divide-[#F5D594]/70">
                       {patterns.repeatLeftovers.map((item) => (
                         <div
                           key={item.dishId}
                           className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#1C1917] truncate">
+                            <p className="text-sm font-semibold text-[#24150E] truncate">
                               {item.name}
                             </p>
-                            <p className="text-[11px] text-[#9A5B13] truncate tabular-nums">
+                            <p className="text-[11px] text-[#9C4E08] truncate tabular-nums">
                               Dates: {item.dates.join(", ")}
                             </p>
                           </div>
@@ -272,16 +272,16 @@ export function SignalsHubClient({
               <section className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
                   <CloudRain
-                    className="h-4 w-4 text-[#C86D3B]"
+                    className="h-4 w-4 text-[#DF6A18]"
                     strokeWidth={1.6}
                   />
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     Rain &amp; Context Impact
                   </h2>
                 </div>
 
                 <Card>
-                  <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+                  <CardContent className="p-4 divide-y divide-[#F2E7D6]">
                     {patterns.contextImpact.map((ctx) => {
                       const total = ctx.days || 1;
                       const soldPct = Math.round((ctx.soldOut / total) * 100);
@@ -292,23 +292,23 @@ export function SignalsHubClient({
                           className="py-2.5 first:pt-0 last:pb-0 space-y-1.5"
                         >
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-[#1C1917]">
+                            <span className="font-semibold text-[#24150E]">
                               {ctx.chip}
                             </span>
-                            <span className="text-[11px] text-[#6B655D] tabular-nums">
+                            <span className="text-[11px] text-[#6E5141] tabular-nums">
                               {ctx.days}d · {ctx.soldOut} Sold Out ·{" "}
                               {ctx.normal} Normal · {ctx.leftover} Leftover
                             </span>
                           </div>
-                          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#F4EAD9]">
                             {ctx.days > 0 ? (
                               <>
                                 <div
-                                  className="h-full bg-[#1F4D3A]"
+                                  className="h-full bg-[#1F5E3B]"
                                   style={{ width: `${soldPct}%` }}
                                 />
                                 <div
-                                  className="h-full bg-[#C86D3B]"
+                                  className="h-full bg-[#DF6A18]"
                                   style={{ width: `${leftPct}%` }}
                                 />
                               </>
@@ -325,9 +325,9 @@ export function SignalsHubClient({
         </div>
       ) : activeTab === "trials" ? (
         <div className="space-y-3">
-          <div className="flex items-center gap-1.5 text-xs text-[#6B655D]">
+          <div className="flex items-center gap-1.5 text-xs text-[#6E5141]">
             <Sparkles
-              className="h-4 w-4 text-[#C86D3B]"
+              className="h-4 w-4 text-[#DF6A18]"
               strokeWidth={1.6}
             />
             <span>
@@ -338,7 +338,7 @@ export function SignalsHubClient({
 
           {trials.length === 0 ? (
             <Card>
-              <CardContent className="p-6 text-center text-xs text-[#6B655D]">
+              <CardContent className="p-6 text-center text-xs text-[#6E5141]">
                 No active trial dishes in the queue. Tag any new recipe as
                 &ldquo;Trial&rdquo; in Menu to track it here.
               </CardContent>
@@ -351,7 +351,7 @@ export function SignalsHubClient({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h3 className="font-serif text-[17px] font-semibold text-[#1C1917]">
+                          <h3 className="font-serif text-[17px] font-semibold text-[#24150E]">
                             {item.dish.name_en}
                           </h3>
                           {item.readyForDecision ? (
@@ -361,7 +361,7 @@ export function SignalsHubClient({
                           )}
                         </div>
                         {item.dish.name_local ? (
-                          <p className="mt-0.5 text-xs text-[#6B655D]">
+                          <p className="mt-0.5 text-xs text-[#6E5141]">
                             {item.dish.name_local}
                           </p>
                         ) : null}
@@ -374,22 +374,22 @@ export function SignalsHubClient({
                             className={cn(
                               "h-2 w-2 rounded-full",
                               item.runCount >= step
-                                ? "bg-[#1F4D3A]"
-                                : "bg-[#E6E0D4]",
+                                ? "bg-[#1F5E3B]"
+                                : "bg-[#E8D9C3]",
                             )}
                           />
                         ))}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-xl border border-[#F0ECE3] bg-[#F7F5F0] px-3 py-2 text-xs text-[#1C1917] tabular-nums">
+                    <div className="flex items-center justify-between rounded-xl border border-[#F2E7D6] bg-[#FBF6EE] px-3 py-2 text-xs text-[#24150E] tabular-nums">
                       <span className="font-semibold">
                         {item.runCount >= 3
                           ? `${item.runCount}`
                           : `${item.runCount}/3`}{" "}
                         runs
                       </span>
-                      <span className="text-[11px] text-[#6B655D]">
+                      <span className="text-[11px] text-[#6E5141]">
                         {item.soldOutCount} Sold Out · {item.normalCount} Normal
                         · {item.leftoverCount} Leftover
                         {item.unratedCount > 0

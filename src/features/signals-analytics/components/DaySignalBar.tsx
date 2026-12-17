@@ -29,19 +29,19 @@ const RATING_OPTIONS: Array<{
     value: "sold_out",
     label: "Sold Out",
     icon: Flame,
-    activeClass: "border-[#1F4D3A] bg-[#EBF3EF] text-[#1F4D3A]",
+    activeClass: "border-[#1F5E3B] bg-[#EBF5EE] text-[#1F5E3B]",
   },
   {
     value: "normal",
     label: "Normal",
     icon: CheckCircle2,
-    activeClass: "border-[#1C1917] bg-[#EFECE4] text-[#1C1917]",
+    activeClass: "border-[#24150E] bg-[#F4EAD9] text-[#24150E]",
   },
   {
     value: "heavy_leftover",
     label: "Leftover",
     icon: AlertCircle,
-    activeClass: "border-[#C86D3B] bg-[#FDF5E6] text-[#9A5B13]",
+    activeClass: "border-[#DF6A18] bg-[#FEF4DF] text-[#9C4E08]",
   },
 ];
 
@@ -107,13 +107,13 @@ function DaySignalBarContent({ branch, date, initial }: DaySignalBarProps) {
   }
 
   return (
-    <div className="border-t border-[#F0ECE3] pt-3 space-y-2">
+    <div className="border-t border-[#F2E7D6] pt-3 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#9C958B]">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#9E8271]">
           2-Sec Closing Signal
         </span>
         {savedFlag ? (
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1F4D3A]">
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1F5E3B]">
             <Check className="h-3 w-3" strokeWidth={1.8} />
             <span>Saved</span>
           </span>
@@ -134,7 +134,7 @@ function DaySignalBarContent({ branch, date, initial }: DaySignalBarProps) {
                 "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl border px-2 py-1 text-[11px] font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                 active
                   ? opt.activeClass
-                  : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D] hover:text-[#1C1917]",
+                  : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141] hover:text-[#24150E]",
               )}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
@@ -156,8 +156,8 @@ function DaySignalBarContent({ branch, date, initial }: DaySignalBarProps) {
               className={cn(
                 "min-h-7 rounded-full border px-2.5 text-[11px] font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                 active
-                  ? "border-[#1F4D3A] bg-[#EBF3EF] text-[#1F4D3A]"
-                  : "border-[#E6E0D4] bg-white text-[#6B655D] hover:text-[#1C1917]",
+                  ? "border-[#1F5E3B] bg-[#EBF5EE] text-[#1F5E3B]"
+                  : "border-[#E8D9C3] bg-white text-[#6E5141] hover:text-[#24150E]",
               )}
             >
               {chip}

@@ -28,8 +28,8 @@ export function Switch({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4D3A]/35 disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-[#C86D3B]" : "bg-[#D6CFC2]",
+        "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6A18]/40 disabled:cursor-not-allowed disabled:opacity-50",
+        checked ? "bg-[#DF6A18]" : "bg-[#DEC9AB]",
       )}
     >
       <span

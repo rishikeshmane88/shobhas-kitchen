@@ -102,18 +102,18 @@ export function BulkBuyCalculator({
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#C86D3B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DF6A18]">
             30-Day Template Aggregator
           </p>
-          <h2 className="font-serif mt-0.5 text-[20px] font-semibold text-[#1C1917]">
+          <h2 className="font-serif mt-0.5 text-[20px] font-semibold text-[#24150E]">
             Wholesale Bulk Buy Calculator
           </h2>
-          <p className="mt-0.5 text-xs text-[#6B655D]">
+          <p className="mt-0.5 text-xs text-[#6E5141]">
             Enter per-batch quantity to compute monthly Borlas, Tins &amp;
             Crates.
           </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] text-[#1F4D3A]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] text-[#1F5E3B]">
           <Package className="h-4 w-4" strokeWidth={1.6} />
         </span>
       </div>
@@ -134,7 +134,7 @@ export function BulkBuyCalculator({
           <Button type="button" variant="outline" onClick={handleCopyExport}>
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-[#1F4D3A]" strokeWidth={1.6} />
+                <Check className="h-4 w-4 text-[#1F5E3B]" strokeWidth={1.6} />
                 <span>Copied</span>
               </>
             ) : (
@@ -148,7 +148,7 @@ export function BulkBuyCalculator({
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3.5 text-sm font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3.5 text-sm font-semibold text-[#1F5E3B] transition-all duration-150 hover:bg-[#DCF0E2] active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
             <span>WhatsApp Order</span>
@@ -158,7 +158,7 @@ export function BulkBuyCalculator({
 
       {filtered.length === 0 ? (
         <Card>
-          <CardContent className="p-6 text-center text-xs text-[#6B655D]">
+          <CardContent className="p-6 text-center text-xs text-[#6E5141]">
             No ingredients found in the 30-Day Master Template yet.
           </CardContent>
         </Card>
@@ -181,10 +181,10 @@ export function BulkBuyCalculator({
                 <CardContent className="p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-sm font-semibold text-[#1C1917] truncate">
+                      <h3 className="text-sm font-semibold text-[#24150E] truncate">
                         {item.displayName}
                       </h3>
-                      <p className="text-[11px] text-[#9C958B] truncate">
+                      <p className="text-[11px] text-[#9E8271] truncate">
                         Used in: {item.dishesUsing.join(", ")}
                       </p>
                     </div>
@@ -194,9 +194,9 @@ export function BulkBuyCalculator({
                   </div>
 
                   {/* Subtle frequency bar */}
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#EFECE4]">
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#F4EAD9]">
                     <div
-                      className="h-full rounded-full bg-[#1F4D3A]"
+                      className="h-full rounded-full bg-[#1F5E3B]"
                       style={{ width: `${freqPct}%` }}
                     />
                   </div>
@@ -233,9 +233,9 @@ export function BulkBuyCalculator({
                         }
                         placeholder={`Qty/batch (${item.baselineUnit})`}
                         aria-label={`Per-batch quantity for ${item.displayName}`}
-                        className="min-h-9 h-9 bg-[#F7F5F0] text-xs tabular-nums"
+                        className="min-h-9 h-9 bg-[#FBF6EE] text-xs tabular-nums"
                       />
-                      <span className="text-xs font-semibold text-[#6B655D] shrink-0">
+                      <span className="text-xs font-semibold text-[#6E5141] shrink-0">
                         {item.baselineUnit}
                       </span>
                     </div>
@@ -265,13 +265,13 @@ export function BulkBuyCalculator({
                   </div>
 
                   {item.monthlyTotalQty !== null ? (
-                    <div className="flex items-center justify-between rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 py-2 text-xs font-semibold text-[#1F4D3A] tabular-nums">
+                    <div className="flex items-center justify-between rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3 py-2 text-xs font-semibold text-[#1F5E3B] tabular-nums">
                       <span>
                         Monthly: {item.monthlyTotalQty} {item.baselineUnit}
                       </span>
                       {item.wholesalePacksNeeded !== null &&
                       item.wholesalePreset ? (
-                        <span className="rounded-lg bg-[#1F4D3A] px-2 py-0.5 text-[11px] text-white">
+                        <span className="rounded-lg bg-[#1F5E3B] px-2 py-0.5 text-[11px] text-white">
                           Order {item.wholesalePacksNeeded}{" "}
                           {item.wholesalePreset.unitName}
                           {item.wholesalePacksNeeded === 1 ? "" : "s"}

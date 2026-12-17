@@ -346,7 +346,7 @@ function DayBuilderDrawerContent({
       {error ? (
         <div
           role="alert"
-          className="mb-3 rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3 py-2 text-xs font-medium text-[#A62C2B]"
+          className="mb-3 rounded-xl border border-[#F3BDBD] bg-[#FEEBEB] px-3 py-2 text-xs font-medium text-[#991B1B]"
         >
           {error}
         </div>
@@ -358,21 +358,21 @@ function DayBuilderDrawerContent({
             <button
               type="button"
               onClick={() => setPickerSlot(null)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#E6E0D4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-all duration-150 active:scale-[0.98] cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#E8D9C3] bg-white px-3 text-xs font-semibold text-[#24150E] transition-all duration-150 active:scale-[0.98] cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span>Back to Day</span>
             </button>
 
-            <div className="flex rounded-xl bg-[#EFECE4] p-1 text-[11px] font-semibold">
+            <div className="flex rounded-xl bg-[#F4EAD9] p-1 text-[11px] font-semibold">
               <button
                 type="button"
                 onClick={() => setAssignScope("shared_veg")}
                 className={cn(
                   "rounded-lg px-2.5 py-1 transition-all cursor-pointer",
                   assignScope === "shared_veg"
-                    ? "bg-white text-[#1F4D3A] shadow-xs"
-                    : "text-[#6B655D]",
+                    ? "bg-white text-[#1F5E3B] shadow-xs"
+                    : "text-[#6E5141]",
                 )}
               >
                 Shared Veg Core
@@ -383,8 +383,8 @@ function DayBuilderDrawerContent({
                 className={cn(
                   "rounded-lg px-2.5 py-1 transition-all cursor-pointer",
                   assignScope === branch
-                    ? "bg-white text-[#1C1917] shadow-xs"
-                    : "text-[#6B655D]",
+                    ? "bg-white text-[#24150E] shadow-xs"
+                    : "text-[#6E5141]",
                 )}
               >
                 {branch === "SHOP_69" ? "Shop 69 Only" : "Shop 118 Only"}
@@ -393,7 +393,7 @@ function DayBuilderDrawerContent({
           </div>
 
           {panchang ? (
-            <div className="rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] px-3 py-2 text-xs text-[#9A5B13]">
+            <div className="rounded-xl border border-[#F5D594] bg-[#FEF4DF] px-3 py-2 text-xs text-[#9C4E08]">
               <span className="font-semibold">{panchang.name_en}</span> (
               {panchang.name_mr}) —{" "}
               {panchang.lock_level === "hard_nv_lock"
@@ -403,13 +403,13 @@ function DayBuilderDrawerContent({
           ) : null}
 
           {pickerOptions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E6E0D4] bg-white p-6 text-center text-xs text-[#6B655D]">
+            <div className="rounded-2xl border border-dashed border-[#E8D9C3] bg-white p-6 text-center text-xs text-[#6E5141]">
               No {MEAL_SLOT_LABELS[pickerSlot].toLowerCase()} dishes available
               for {branch === "SHOP_69" ? "Shop 69 (Pure Veg)" : "Shop 118"}.
               Add one in the Palette tab first.
             </div>
           ) : (
-            <div className="divide-y divide-[#F0ECE3] overflow-hidden rounded-2xl border border-[#E6E0D4] bg-white">
+            <div className="divide-y divide-[#F2E7D6] overflow-hidden rounded-2xl border border-[#E8D9C3] bg-white">
               {pickerOptions.map((option) => {
                 const {
                   dish,
@@ -426,31 +426,31 @@ function DayBuilderDrawerContent({
                     className={cn(
                       "flex w-full items-center justify-between gap-3 p-3.5 text-left transition-all duration-150",
                       isLockedByPanchang
-                        ? "bg-[#EFECE4]/50 opacity-55 cursor-not-allowed"
+                        ? "bg-[#F4EAD9]/50 opacity-55 cursor-not-allowed"
                         : isPinnedUpvas
-                          ? "bg-[#FDF5E6]/50 hover:bg-[#FDF5E6] active:scale-[0.99] cursor-pointer"
-                          : "hover:bg-[#F7F5F0]/70 active:scale-[0.99] cursor-pointer",
+                          ? "bg-[#FEF4DF]/50 hover:bg-[#FEF4DF] active:scale-[0.99] cursor-pointer"
+                          : "hover:bg-[#FBF6EE]/70 active:scale-[0.99] cursor-pointer",
                     )}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         {dish.diet_type === "pure_veg" ? (
                           <Leaf
-                            className="h-3.5 w-3.5 shrink-0 text-[#1F4D3A]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#1F5E3B]"
                             strokeWidth={1.6}
                           />
                         ) : dish.diet_type === "upvas" ? (
                           <Sparkles
-                            className="h-3.5 w-3.5 shrink-0 text-[#9A5B13]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#9C4E08]"
                             strokeWidth={1.6}
                           />
                         ) : (
                           <Flame
-                            className="h-3.5 w-3.5 shrink-0 text-[#8C3B2B]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#9B1C1C]"
                             strokeWidth={1.6}
                           />
                         )}
-                        <span className="truncate text-sm font-semibold text-[#1C1917]">
+                        <span className="truncate text-sm font-semibold text-[#24150E]">
                           {dish.name_en}
                         </span>
                       </div>
@@ -487,12 +487,12 @@ function DayBuilderDrawerContent({
 
                     {isLockedByPanchang ? (
                       <Lock
-                        className="h-4 w-4 shrink-0 text-[#9C958B]"
+                        className="h-4 w-4 shrink-0 text-[#9E8271]"
                         strokeWidth={1.6}
                       />
                     ) : (
                       <Plus
-                        className="h-5 w-5 shrink-0 text-[#1F4D3A]"
+                        className="h-5 w-5 shrink-0 text-[#1F5E3B]"
                         strokeWidth={1.6}
                       />
                     )}
@@ -510,37 +510,37 @@ function DayBuilderDrawerContent({
               className={cn(
                 "rounded-2xl border p-3.5 space-y-2.5",
                 panchang.lock_level === "hard_nv_lock"
-                  ? "border-[#F2DFB8] bg-[#FDF5E6]"
-                  : "border-[#D3E4DC] bg-[#EBF3EF]",
+                  ? "border-[#F5D594] bg-[#FEF4DF]"
+                  : "border-[#C9E4D2] bg-[#EBF5EE]",
               )}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#9A5B13]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#9C4E08]">
                     Marathi Panchang
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#1C1917]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#24150E]">
                     {panchang.name_en} · {panchang.name_mr}
                   </p>
                   {panchang.description ? (
-                    <p className="mt-0.5 text-xs text-[#6B655D]">
+                    <p className="mt-0.5 text-xs text-[#6E5141]">
                       {panchang.description}
                     </p>
                   ) : null}
                 </div>
                 <CalendarCheck
-                  className="h-5 w-5 shrink-0 text-[#9A5B13]"
+                  className="h-5 w-5 shrink-0 text-[#9C4E08]"
                   strokeWidth={1.6}
                 />
               </div>
 
               {isHardNvLockDate ? (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F2DFB8] bg-white px-3 py-2">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F5D594] bg-white px-3 py-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#1C1917]">
+                    <p className="text-xs font-semibold text-[#24150E]">
                       Non-Veg Locked on Shop 118
                     </p>
-                    <p className="text-[11px] text-[#6B655D]">
+                    <p className="text-[11px] text-[#6E5141]">
                       1-tap owner override for this date only
                     </p>
                   </div>
@@ -561,7 +561,7 @@ function DayBuilderDrawerContent({
               {warnings.map((w, idx) => (
                 <div
                   key={`${w.kind}-${idx}`}
-                  className="flex items-center gap-2 rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] px-3 py-2 text-xs font-medium text-[#9A5B13]"
+                  className="flex items-center gap-2 rounded-xl border border-[#F5D594] bg-[#FEF4DF] px-3 py-2 text-xs font-medium text-[#9C4E08]"
                 >
                   <AlertTriangle
                     className="h-4 w-4 shrink-0"
@@ -579,10 +579,10 @@ function DayBuilderDrawerContent({
             return (
               <div
                 key={slot}
-                className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-2.5"
+                className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-[#1C1917]">
+                  <h3 className="text-sm font-semibold text-[#24150E]">
                     {MEAL_SLOT_LABELS[slot]}
                   </h3>
                   <Button
@@ -597,11 +597,11 @@ function DayBuilderDrawerContent({
                 </div>
 
                 {entries.length === 0 ? (
-                  <p className="text-xs text-[#9C958B]">
+                  <p className="text-xs text-[#9E8271]">
                     No dishes scheduled yet.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#F0ECE3]">
+                  <div className="divide-y divide-[#F2E7D6]">
                     {entries.map((entry) => (
                       <div
                         key={`${slot}-${entry.dish.id}-${entry.branchScope}`}
@@ -612,12 +612,12 @@ function DayBuilderDrawerContent({
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="truncate text-sm font-semibold text-[#1C1917]">
+                            <span className="truncate text-sm font-semibold text-[#24150E]">
                               {entry.dish.name_en}
                             </span>
                             {entry.lockedByPanchang ? (
                               <Lock
-                                className="h-3.5 w-3.5 text-[#A62C2B]"
+                                className="h-3.5 w-3.5 text-[#991B1B]"
                                 strokeWidth={1.6}
                               />
                             ) : null}
@@ -654,7 +654,7 @@ function DayBuilderDrawerContent({
                           disabled={isBusy}
                           onClick={() => handleRemoveEntry(slot, entry)}
                           aria-label={`Remove ${entry.dish.name_en}`}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#9C958B] transition-colors hover:bg-[#FDECEC] hover:text-[#A62C2B] cursor-pointer"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#9E8271] transition-colors hover:bg-[#FEEBEB] hover:text-[#991B1B] cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" strokeWidth={1.6} />
                         </button>

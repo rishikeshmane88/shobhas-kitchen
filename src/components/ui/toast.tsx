@@ -109,29 +109,29 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              "pointer-events-auto flex items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs font-medium shadow-[0_8px_24px_rgba(28,25,23,0.14)] backdrop-blur-md",
+              "pointer-events-auto flex items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs font-medium shadow-[0_8px_24px_rgba(36,21,14,0.16)] backdrop-blur-md",
               t.variant === "success" &&
-                "border-[#2B664E] bg-[#1F4D3A] text-white",
+                "border-[#2B734A] bg-[#1F5E3B] text-white",
               t.variant === "error" &&
-                "border-[#C24B4A] bg-[#A62C2B] text-white",
+                "border-[#C43434] bg-[#A61C1C] text-white",
               t.variant === "info" &&
-                "border-[#38332E] bg-[#1C1917] text-[#F7F5F0]",
+                "border-[#4A291C] bg-[#2D1810] text-[#FBF6EE]",
             )}
           >
             <div className="flex min-w-0 items-center gap-2">
               {t.variant === "success" ? (
                 <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-[#D3E4DC]"
+                  className="h-4 w-4 shrink-0 text-[#C9E4D2]"
                   strokeWidth={1.6}
                 />
               ) : t.variant === "error" ? (
                 <AlertCircle
-                  className="h-4 w-4 shrink-0 text-[#F4D0D0]"
+                  className="h-4 w-4 shrink-0 text-[#F3BDBD]"
                   strokeWidth={1.6}
                 />
               ) : (
                 <Info
-                  className="h-4 w-4 shrink-0 text-[#D6CFC2]"
+                  className="h-4 w-4 shrink-0 text-[#F5D594]"
                   strokeWidth={1.6}
                 />
               )}

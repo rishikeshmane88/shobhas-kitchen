@@ -59,7 +59,12 @@ export function formatDailyMenuWhatsAppText(params: {
     );
   }
 
-  lines.push("", "✨ Fresh homestyle meals · Parcel & Dine-in ready!");
+  lines.push(
+    "",
+    "✨ Authentic Maharashtrian Homestyle Meals · Dine-In, Parcel & Party Orders",
+    "📍 Ananta Tower, Sector 6, Opp. Bamandongri Stn, Ulwe",
+    "📞 87677 12477 · 93268 66076 | @_shobhas_kitchen_ulwe",
+  );
   return lines.join("\n");
 }
 
@@ -106,6 +111,83 @@ function wrapTextLines(
   return lines.length > 0 ? lines : [text];
 }
 
+function drawMiniChefCrest(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  r: number,
+) {
+  ctx.save();
+
+  // Outer Espresso + Turmeric Gold Halo
+  ctx.beginPath();
+  ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#E5A01D";
+  ctx.fill();
+
+  const flameGrad = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+  flameGrad.addColorStop(0, "#F6C343");
+  flameGrad.addColorStop(0.55, "#EC7B1A");
+  flameGrad.addColorStop(1, "#B91C1C");
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = flameGrad;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#2D1810";
+  ctx.stroke();
+
+  // Clip inside emblem
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 1.5, 0, Math.PI * 2);
+  ctx.clip();
+
+  // Chef shoulders
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.6, cy + r * 0.9);
+  ctx.quadraticCurveTo(cx, cy + r * 0.15, cx + r * 0.6, cy + r * 0.9);
+  ctx.closePath();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#2D1810";
+  ctx.stroke();
+
+  // Face
+  ctx.beginPath();
+  ctx.arc(cx, cy + r * 0.02, r * 0.3, 0, Math.PI * 2);
+  ctx.fillStyle = "#F5C8A8";
+  ctx.fill();
+  ctx.stroke();
+
+  // Bindi & smile
+  ctx.beginPath();
+  ctx.arc(cx, cy - r * 0.07, r * 0.045, 0, Math.PI * 2);
+  ctx.fillStyle = "#B91C1C";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy + r * 0.08, r * 0.11, 0.2, Math.PI - 0.2);
+  ctx.strokeStyle = "#881515";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Chef Hat
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - r * 0.42, r * 0.34, r * 0.2, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "#2D1810";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillRect(cx - r * 0.28, cy - r * 0.32, r * 0.56, r * 0.14);
+  ctx.strokeRect(cx - r * 0.28, cy - r * 0.32, r * 0.56, r * 0.14);
+
+  ctx.restore();
+}
+
 export async function renderDailyMenuStatusPng(params: {
   date: string;
   branch: OperationalBranch;
@@ -125,36 +207,31 @@ export async function renderDailyMenuStatusPng(params: {
   }
 
   const isPureVeg = branch === "SHOP_69";
-  const accentColor = isPureVeg ? "#1F4D3A" : "#8C3B2B";
-  const secondaryAccent = "#C86D3B";
+  const accentColor = isPureVeg ? "#1F5E3B" : "#A61C1C";
+  const secondaryAccent = "#DF6A18";
 
   const serifFont =
     '"Fraunces", "Georgia", "Noto Sans Devanagari", serif';
   const sansFont =
     '"Plus Jakarta Sans", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif';
 
-  // Warm Alabaster Outer Canvas
-  ctx.fillStyle = "#F7F5F0";
+  // Warm Haldi-Ivory Outer Canvas
+  ctx.fillStyle = "#FBF6EE";
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Outer editorial hairline border frame
-  const outerPad = 44;
-  drawRoundedRect(
-    ctx,
-    outerPad,
-    outerPad,
-    WIDTH - outerPad * 2,
-    HEIGHT - outerPad * 2,
-    40,
-  );
+  // Outer Editorial Frame
+  const outerPad = 42;
+  const cardW = WIDTH - outerPad * 2;
+  const cardH = HEIGHT - outerPad * 2;
+  drawRoundedRect(ctx, outerPad, outerPad, cardW, cardH, 40);
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
-  ctx.strokeStyle = "#E6E0D4";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 4;
   ctx.stroke();
 
-  // Inner fine border
-  const innerPad = 68;
+  // Inner Turmeric Gold Border
+  const innerPad = 62;
   drawRoundedRect(
     ctx,
     innerPad,
@@ -163,54 +240,75 @@ export async function renderDailyMenuStatusPng(params: {
     HEIGHT - innerPad * 2,
     28,
   );
-  ctx.strokeStyle = "#F0ECE3";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#E5A01D";
+  ctx.lineWidth = 2.2;
   ctx.stroke();
 
-  // Top Accent Line
-  drawRoundedRect(ctx, innerPad + 140, innerPad + 44, WIDTH - (innerPad + 140) * 2, 6, 3);
-  ctx.fillStyle = accentColor;
+  // Deep Espresso Wood Masthead Banner
+  const bannerX = innerPad + 14;
+  const bannerY = innerPad + 14;
+  const bannerW = WIDTH - (innerPad + 14) * 2;
+  const bannerH = 290;
+  drawRoundedRect(ctx, bannerX, bannerY, bannerW, bannerH, 24);
+  ctx.fillStyle = "#2D1810";
   ctx.fill();
 
-  // Masthead
-  let y = innerPad + 110;
-  ctx.textAlign = "center";
-  ctx.fillStyle = secondaryAccent;
-  ctx.font = `600 24px ${sansFont}`;
-  ctx.fillText("TODAY'S KITCHEN MENU", WIDTH / 2, y);
+  // Top Toran Gradient Accent inside Masthead
+  const toranGrad = ctx.createLinearGradient(bannerX + 24, 0, bannerX + bannerW - 24, 0);
+  toranGrad.addColorStop(0, "#A61C1C");
+  toranGrad.addColorStop(0.35, "#DF6A18");
+  toranGrad.addColorStop(0.5, "#E5A01D");
+  toranGrad.addColorStop(0.65, "#DF6A18");
+  toranGrad.addColorStop(1, "#A61C1C");
+  drawRoundedRect(ctx, bannerX + 24, bannerY + 18, bannerW - 48, 8, 4);
+  ctx.fillStyle = toranGrad;
+  ctx.fill();
 
-  y += 82;
-  ctx.fillStyle = "#1C1917";
-  ctx.font = `600 72px ${serifFont}`;
-  ctx.fillText("Shobha's Kitchen", WIDTH / 2, y);
+  // Vector Chef Crest inside Masthead
+  drawMiniChefCrest(ctx, bannerX + 122, bannerY + 152, 68);
+
+  // Masthead Text
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#F6C343";
+  ctx.font = `700 25px ${sansFont}`;
+  ctx.fillText("॥ शोभा च किचन ॥  ·  TODAY'S MENU", bannerX + 220, bannerY + 96);
+
+  ctx.fillStyle = "#FFF9F0";
+  ctx.font = `600 64px ${serifFont}`;
+  ctx.fillText("Shobha's Kitchen", bannerX + 220, bannerY + 174);
+
+  ctx.fillStyle = "#E8D9C3";
+  ctx.font = `italic 500 26px ${serifFont}`;
+  ctx.fillText("We serve authentic food with love..!", bannerX + 220, bannerY + 224);
 
   // Soft Pastel Branch Pill
-  y += 46;
+  let y = bannerY + bannerH + 34;
+  ctx.textAlign = "center";
   const pillText = isPureVeg
     ? "SHOP 69  ·  100% PURE VEG"
     : "SHOP 118  ·  VEG & NON-VEG";
   const pillW = 540;
   const pillH = 56;
   drawRoundedRect(ctx, (WIDTH - pillW) / 2, y, pillW, pillH, 28);
-  ctx.fillStyle = isPureVeg ? "#EBF3EF" : "#F9ECE9";
+  ctx.fillStyle = isPureVeg ? "#EBF5EE" : "#FCECEC";
   ctx.fill();
-  ctx.strokeStyle = isPureVeg ? "#D3E4DC" : "#EED3CD";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = isPureVeg ? "#C9E4D2" : "#F3C8C8";
+  ctx.lineWidth = 2.5;
   ctx.stroke();
 
   ctx.fillStyle = accentColor;
-  ctx.font = `600 25px ${sansFont}`;
+  ctx.font = `700 25px ${sansFont}`;
   ctx.fillText(pillText, WIDTH / 2, y + 37);
 
   // Date & Panchang
-  y += 108;
-  ctx.fillStyle = "#6B655D";
-  ctx.font = `600 32px ${sansFont}`;
+  y += 104;
+  ctx.fillStyle = "#24150E";
+  ctx.font = `600 34px ${sansFont}`;
   ctx.fillText(formatHumanDate(date), WIDTH / 2, y);
 
   if (resolvedMenu.panchang) {
-    y += 50;
-    ctx.fillStyle = "#9A5B13";
+    y += 48;
+    ctx.fillStyle = "#9C4E08";
     ctx.font = `600 27px ${sansFont}`;
     const pText = `${resolvedMenu.panchang.name_en} · ${resolvedMenu.panchang.name_mr}`;
     const pLines = wrapTextLines(ctx, pText, WIDTH - innerPad * 2 - 120);
@@ -223,17 +321,17 @@ export async function renderDailyMenuStatusPng(params: {
   }
 
   // Hairline Divider
-  const contentX = innerPad + 64;
+  const contentX = innerPad + 60;
   const contentW = WIDTH - contentX * 2;
-  ctx.strokeStyle = "#E6E0D4";
+  ctx.strokeStyle = "#E8D9C3";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(contentX, y);
   ctx.lineTo(contentX + contentW, y);
   ctx.stroke();
 
-  y += 56;
-  const footerReservedY = HEIGHT - innerPad - 132;
+  y += 54;
+  const footerReservedY = HEIGHT - innerPad - 166;
   const availableH = footerReservedY - y;
 
   const activeBySlot = MEAL_SLOTS.map((slot) => ({
@@ -249,7 +347,7 @@ export async function renderDailyMenuStatusPng(params: {
     (sum, g) => sum + g.entries.length,
     0,
   );
-  const compact = totalDishes > 8 || availableH < 950;
+  const compact = totalDishes > 8 || availableH < 900;
   const slotHeaderSize = compact ? 24 : 26;
   const dishTitleSize = compact ? 32 : 38;
   const dishLocalSize = compact ? 24 : 27;
@@ -259,7 +357,7 @@ export async function renderDailyMenuStatusPng(params: {
 
   if (activeBySlot.length === 0) {
     ctx.textAlign = "center";
-    ctx.fillStyle = "#6B655D";
+    ctx.fillStyle = "#6E5141";
     ctx.font = `500 34px ${serifFont}`;
     ctx.fillText("Fresh dishes being updated shortly", WIDTH / 2, y + 120);
   } else {
@@ -270,11 +368,10 @@ export async function renderDailyMenuStatusPng(params: {
       ctx.font = `700 ${slotHeaderSize}px ${sansFont}`;
       ctx.fillText(SLOT_TITLES[group.slot].label.toUpperCase(), contentX, y);
 
-      // Subtle rule beside slot label
       const labelW = ctx.measureText(
         SLOT_TITLES[group.slot].label.toUpperCase(),
       ).width;
-      ctx.strokeStyle = "#F0ECE3";
+      ctx.strokeStyle = "#F2E7D6";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(contentX + labelW + 20, y - 8);
@@ -286,20 +383,19 @@ export async function renderDailyMenuStatusPng(params: {
       for (const entry of group.entries) {
         if (y > footerReservedY - 60) break;
 
-        // Muted pastel diet indicator dot
         const dotColor =
           entry.dish.diet_type === "pure_veg"
-            ? "#1F4D3A"
+            ? "#1F5E3B"
             : entry.dish.diet_type === "upvas"
-              ? "#C86D3B"
-              : "#8C3B2B";
+              ? "#DF6A18"
+              : "#A61C1C";
         ctx.fillStyle = dotColor;
         ctx.beginPath();
         ctx.arc(contentX + 10, y - 11, 8, 0, Math.PI * 2);
         ctx.fill();
 
         const titleText = entry.dish.name_en;
-        ctx.fillStyle = "#1C1917";
+        ctx.fillStyle = "#24150E";
         ctx.font = `600 ${dishTitleSize}px ${sansFont}`;
         const wrapped = wrapTextLines(ctx, titleText, contentW - 48);
         for (const wLine of wrapped.slice(0, 2)) {
@@ -308,7 +404,7 @@ export async function renderDailyMenuStatusPng(params: {
         }
 
         if (entry.dish.name_local) {
-          ctx.fillStyle = "#6B655D";
+          ctx.fillStyle = "#6E5141";
           ctx.font = `400 ${dishLocalSize}px ${sansFont}`;
           const localLines = wrapTextLines(
             ctx,
@@ -326,8 +422,8 @@ export async function renderDailyMenuStatusPng(params: {
     }
   }
 
-  // Editorial Footer
-  ctx.strokeStyle = "#E6E0D4";
+  // Festive Footer
+  ctx.strokeStyle = "#E8D9C3";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(contentX, footerReservedY);
@@ -335,16 +431,27 @@ export async function renderDailyMenuStatusPng(params: {
   ctx.stroke();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#1C1917";
-  ctx.font = `500 29px ${serifFont}`;
+  ctx.fillStyle = "#24150E";
+  ctx.font = `600 28px ${serifFont}`;
   ctx.fillText(
-    "Homestyle Meals · Dine-In & Parcel Ready",
+    "Ananta Tower, Sector 6, Opp. Bamandongri Stn, Ulwe",
     WIDTH / 2,
-    footerReservedY + 56,
+    footerReservedY + 52,
+  );
+  ctx.fillStyle = "#6E5141";
+  ctx.font = `500 23px ${sansFont}`;
+  ctx.fillText(
+    "Dine-In · Parcel · Party Orders  |  @_shobhas_kitchen_ulwe",
+    WIDTH / 2,
+    footerReservedY + 94,
   );
   ctx.fillStyle = accentColor;
-  ctx.font = `600 22px ${sansFont}`;
-  ctx.fillText("SHOBHA'S KITCHEN · MUMBAI", WIDTH / 2, footerReservedY + 96);
+  ctx.font = `700 23px ${sansFont}`;
+  ctx.fillText(
+    "CALL / WHATSAPP: 87677 12477 · 93268 66076",
+    WIDTH / 2,
+    footerReservedY + 134,
+  );
 
   const dataUrl = canvas.toDataURL("image/png");
   const blob = await new Promise<Blob>((resolve, reject) => {

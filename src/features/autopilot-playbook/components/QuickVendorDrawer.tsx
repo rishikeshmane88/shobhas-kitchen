@@ -108,17 +108,17 @@ function QuickVendorDrawerContent({
         {error ? (
           <div
             role="alert"
-            className="rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3 py-2 text-xs font-medium text-[#A62C2B]"
+            className="rounded-xl border border-[#F3BDBD] bg-[#FEEBEB] px-3 py-2 text-xs font-medium text-[#991B1B]"
           >
             {error}
           </div>
         ) : null}
 
-        <div className="rounded-2xl border border-[#E6E0D4] bg-white p-4 space-y-3.5">
+        <div className="rounded-2xl border border-[#E8D9C3] bg-white p-4 space-y-3.5">
           <div className="space-y-1.5">
             <label
               htmlFor="quick-vendor-name"
-              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
             >
               Vendor Name *
             </label>
@@ -134,7 +134,7 @@ function QuickVendorDrawerContent({
           <div className="space-y-1.5">
             <label
               htmlFor="quick-vendor-phone"
-              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+              className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
             >
               WhatsApp Number
             </label>
@@ -150,8 +150,8 @@ function QuickVendorDrawerContent({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6E0D4] bg-white p-4 space-y-3">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+        <div className="rounded-2xl border border-[#E8D9C3] bg-white p-4 space-y-3">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
             Category *
           </span>
           <div className="grid grid-cols-2 gap-2">
@@ -164,8 +164,8 @@ function QuickVendorDrawerContent({
                 className={cn(
                   "min-h-10 rounded-xl border px-2.5 py-2 text-xs font-semibold text-left transition-all duration-150 active:scale-[0.98] cursor-pointer",
                   category === cat
-                    ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                    : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                    ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                    : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                 )}
               >
                 {VENDOR_CATEGORY_LABELS[cat]}
@@ -174,8 +174,8 @@ function QuickVendorDrawerContent({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6E0D4] bg-white p-4 space-y-2.5">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+        <div className="rounded-2xl border border-[#E8D9C3] bg-white p-4 space-y-2.5">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
             Branch Scope
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -190,8 +190,8 @@ function QuickVendorDrawerContent({
                   className={cn(
                     "min-h-10 rounded-xl border px-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98]",
                     branchScope === sc
-                      ? "border-[#1C1917] bg-[#1C1917] text-white"
-                      : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                      ? "border-[#24150E] bg-[#24150E] text-white"
+                      : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                     disabled
                       ? "opacity-40 cursor-not-allowed"
                       : "cursor-pointer",
@@ -207,7 +207,7 @@ function QuickVendorDrawerContent({
             })}
           </div>
           {category === "meat_118" ? (
-            <p className="text-[11px] font-medium text-[#8C3B2B]">
+            <p className="text-[11px] font-medium text-[#9B1C1C]">
               Meat &amp; Egg vendors are strictly locked to Shop 118.
             </p>
           ) : null}

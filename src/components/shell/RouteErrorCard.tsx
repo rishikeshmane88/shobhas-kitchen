@@ -19,16 +19,16 @@ export function RouteErrorCard({
   }, [error, sectionLabel]);
 
   return (
-    <Card className="border-[#F2DFB8] bg-[#FDF5E6]/70">
+    <Card className="border-[#F5D594] bg-[#FEF4DF]/75">
       <CardContent className="p-5 text-center space-y-3">
-        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F2DFB8] bg-white text-[#9A5B13]">
+        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F5D594] bg-white text-[#9C4E08]">
           <WifiOff className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
         </span>
         <div className="space-y-1">
-          <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+          <h2 className="font-serif text-lg font-semibold text-[#24150E]">
             Network hiccup — check signal
           </h2>
-          <p className="text-xs text-[#6B655D]">
+          <p className="text-xs text-[#6E5141]">
             Could not load {sectionLabel}. Your saved records are safe in
             Supabase.
           </p>

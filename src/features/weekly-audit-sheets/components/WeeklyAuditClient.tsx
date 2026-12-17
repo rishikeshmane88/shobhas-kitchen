@@ -249,7 +249,7 @@ export function WeeklyAuditClient({
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/money"
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#E6E0D4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-all duration-150 hover:bg-[#F7F5F0] active:scale-[0.98]"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#E8D9C3] bg-white px-3 text-xs font-semibold text-[#24150E] transition-all duration-150 hover:bg-[#FBF6EE] active:scale-[0.98]"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
           <span>Money</span>
@@ -278,13 +278,13 @@ export function WeeklyAuditClient({
       </div>
 
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
           Sunday 10-Min Audit
         </p>
-        <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#1C1917]">
+        <h1 className="font-serif mt-0.5 text-[24px] font-semibold leading-tight tracking-tight text-[#24150E]">
           Weekly Branch Profit
         </h1>
-        <p className="mt-1 text-xs leading-relaxed text-[#6B655D]">
+        <p className="mt-1 text-xs leading-relaxed text-[#6E5141]">
           Enter Cash &amp; UPI collected per shop. Fixed rent (₹1,32,000/mo) and
           50/50 common expenses prorate automatically.
         </p>
@@ -300,7 +300,7 @@ export function WeeklyAuditClient({
             <div className="space-y-1.5">
               <label
                 htmlFor="audit-week-select"
-                className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
               >
                 <Calendar className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>Audit Week (Mon–Sun)</span>
@@ -309,7 +309,7 @@ export function WeeklyAuditClient({
                 id="audit-week-select"
                 value={selectedWeek}
                 onChange={(e) => handleWeekChange(e.target.value)}
-                className="w-full min-h-11 rounded-xl border border-[#E6E0D4] bg-[#F7F5F0] px-3 text-xs font-semibold text-[#1C1917] tabular-nums"
+                className="w-full min-h-11 rounded-xl border border-[#E8D9C3] bg-[#FBF6EE] px-3 text-xs font-semibold text-[#24150E] tabular-nums"
               >
                 {weekOptions.map((wk) => (
                   <option key={wk} value={wk}>
@@ -320,15 +320,15 @@ export function WeeklyAuditClient({
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 border-t border-[#F0ECE3] pt-3.5">
+            <div className="grid grid-cols-2 gap-3 border-t border-[#F2E7D6] pt-3.5">
               <div className="space-y-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1F4D3A]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1F5E3B]">
                   Shop 69 · Pure Veg
                 </p>
                 <div className="space-y-1">
                   <label
                     htmlFor="audit-s69-cash"
-                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6B655D]"
+                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6E5141]"
                   >
                     Weekly Cash (₹)
                   </label>
@@ -339,13 +339,13 @@ export function WeeklyAuditClient({
                     placeholder="85000"
                     value={shop69Cash}
                     onChange={(e) => setShop69Cash(e.target.value)}
-                    className="min-h-10 bg-[#F7F5F0] text-sm font-semibold tabular-nums"
+                    className="min-h-10 bg-[#FBF6EE] text-sm font-semibold tabular-nums"
                   />
                 </div>
                 <div className="space-y-1">
                   <label
                     htmlFor="audit-s69-upi"
-                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6B655D]"
+                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6E5141]"
                   >
                     Weekly UPI (₹)
                   </label>
@@ -356,19 +356,19 @@ export function WeeklyAuditClient({
                     placeholder="65000"
                     value={shop69Upi}
                     onChange={(e) => setShop69Upi(e.target.value)}
-                    className="min-h-10 bg-[#F7F5F0] text-sm font-semibold tabular-nums"
+                    className="min-h-10 bg-[#FBF6EE] text-sm font-semibold tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C3B2B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9B1C1C]">
                   Shop 118 · Veg + NV
                 </p>
                 <div className="space-y-1">
                   <label
                     htmlFor="audit-s118-cash"
-                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6B655D]"
+                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6E5141]"
                   >
                     Weekly Cash (₹)
                   </label>
@@ -379,13 +379,13 @@ export function WeeklyAuditClient({
                     placeholder="120000"
                     value={shop118Cash}
                     onChange={(e) => setShop118Cash(e.target.value)}
-                    className="min-h-10 bg-[#F7F5F0] text-sm font-semibold tabular-nums"
+                    className="min-h-10 bg-[#FBF6EE] text-sm font-semibold tabular-nums"
                   />
                 </div>
                 <div className="space-y-1">
                   <label
                     htmlFor="audit-s118-upi"
-                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6B655D]"
+                    className="block text-[10px] font-semibold uppercase tracking-wide text-[#6E5141]"
                   >
                     Weekly UPI (₹)
                   </label>
@@ -396,7 +396,7 @@ export function WeeklyAuditClient({
                     placeholder="95000"
                     value={shop118Upi}
                     onChange={(e) => setShop118Upi(e.target.value)}
-                    className="min-h-10 bg-[#F7F5F0] text-sm font-semibold tabular-nums"
+                    className="min-h-10 bg-[#FBF6EE] text-sm font-semibold tabular-nums"
                   />
                 </div>
               </div>
@@ -419,7 +419,7 @@ export function WeeklyAuditClient({
           </Button>
 
           {lastSync && !lastSync.configured ? (
-            <div className="rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#9A5B13]">
+            <div className="rounded-xl border border-[#F5D594] bg-[#FEF4DF] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#9C4E08]">
               Audit saved to Supabase! To enable Google Sheets backup, configure{" "}
               <code>GOOGLE_SHEETS_CLIENT_EMAIL</code>,{" "}
               <code>GOOGLE_SHEETS_PRIVATE_KEY</code>, and{" "}
@@ -427,7 +427,7 @@ export function WeeklyAuditClient({
               <code>.env.local</code>.
             </div>
           ) : lastSync?.error ? (
-            <div className="rounded-xl border border-[#F4D0D0] bg-[#FDECEC] px-3.5 py-2.5 text-[11px] text-[#A62C2B]">
+            <div className="rounded-xl border border-[#F3BDBD] bg-[#FEEBEB] px-3.5 py-2.5 text-[11px] text-[#991B1B]">
               Audit saved to Supabase, but Google Sheets sync returned:{" "}
               {lastSync.error}
             </div>
@@ -437,7 +437,7 @@ export function WeeklyAuditClient({
         {/* Two-Column Comparison Card + Combined Net Profit */}
         <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-8">
           <Card>
-          <div className="grid grid-cols-2 divide-x divide-[#F0ECE3]">
+          <div className="grid grid-cols-2 divide-x divide-[#F2E7D6]">
             {(
               [
                 { key: "SHOP_69", label: "Shop 69", data: preview.SHOP_69 },
@@ -446,25 +446,25 @@ export function WeeklyAuditClient({
             ).map(({ key, label, data }) => (
               <div key={key} className="p-4 space-y-2.5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B655D]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E5141]">
                     {label}
                   </p>
                   <p
                     className={cn(
                       "font-serif mt-0.5 text-[21px] font-semibold leading-tight tabular-nums",
                       data.netProfitPaise >= 0
-                        ? "text-[#1F4D3A]"
-                        : "text-[#A62C2B]",
+                        ? "text-[#1F5E3B]"
+                        : "text-[#991B1B]",
                     )}
                   >
                     {formatPaiseToRupees(data.netProfitPaise)}
                   </p>
                 </div>
 
-                <div className="space-y-1 border-t border-[#F0ECE3] pt-2 text-[11px] text-[#6B655D] tabular-nums">
+                <div className="space-y-1 border-t border-[#F2E7D6] pt-2 text-[11px] text-[#6E5141] tabular-nums">
                   <div className="flex justify-between gap-1">
                     <span>Revenue</span>
-                    <span className="font-semibold text-[#1C1917]">
+                    <span className="font-semibold text-[#24150E]">
                       {formatPaiseToRupees(data.revenuePaise)}
                     </span>
                   </div>
@@ -486,13 +486,13 @@ export function WeeklyAuditClient({
           </div>
         </Card>
 
-        <Card className="border-[#1C1917] bg-[#1C1917] text-[#F7F5F0]">
+        <Card className="border-[#24150E] bg-[#24150E] text-[#FBF6EE]">
           <CardContent className="flex items-center justify-between p-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#D6CFC2]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#DEC9AB]">
                 Combined Weekly Net Profit
               </p>
-              <p className="mt-0.5 text-xs text-[#9C958B] tabular-nums">
+              <p className="mt-0.5 text-xs text-[#9E8271] tabular-nums">
                 Rent share:{" "}
                 {formatPaiseToRupees(preview.combined.fixedRentSharePaise)} / wk
               </p>
@@ -501,8 +501,8 @@ export function WeeklyAuditClient({
               className={cn(
                 "font-serif text-[24px] font-semibold tabular-nums",
                 preview.combined.netProfitPaise >= 0
-                  ? "text-[#D3E4DC]"
-                  : "text-[#F4D0D0]",
+                  ? "text-[#C9E4D2]"
+                  : "text-[#F3BDBD]",
               )}
             >
               {formatPaiseToRupees(preview.combined.netProfitPaise)}
@@ -515,11 +515,11 @@ export function WeeklyAuditClient({
       {/* Past Saved Audits */}
       {savedByWeek.size > 0 ? (
         <section className="space-y-2.5 pt-1">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
             Saved Weekly Audits
           </h2>
           <Card>
-            <CardContent className="p-4 divide-y divide-[#F0ECE3]">
+            <CardContent className="p-4 divide-y divide-[#F2E7D6]">
               {Array.from(savedByWeek.entries()).map(([wk, pair]) => {
                 const netCombined =
                   (pair.SHOP_69?.net_profit_paise ?? 0) +
@@ -533,10 +533,10 @@ export function WeeklyAuditClient({
                     className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#1C1917] truncate tabular-nums">
+                      <p className="text-xs font-semibold text-[#24150E] truncate tabular-nums">
                         {formatWeekLabel(wk)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#6B655D] tabular-nums">
+                      <p className="mt-0.5 text-[11px] text-[#6E5141] tabular-nums">
                         69:{" "}
                         {formatPaiseToRupees(
                           pair.SHOP_69?.net_profit_paise ?? 0,
@@ -546,7 +546,7 @@ export function WeeklyAuditClient({
                           pair.SHOP_118?.net_profit_paise ?? 0,
                         )}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-[#9C958B] tabular-nums">
+                      <p className="mt-0.5 text-[10px] text-[#9E8271] tabular-nums">
                         {syncedAt
                           ? `Synced ${syncedAt.slice(0, 10)}`
                           : "Local Supabase only"}
@@ -557,8 +557,8 @@ export function WeeklyAuditClient({
                         className={cn(
                           "font-serif text-sm font-semibold tabular-nums",
                           netCombined >= 0
-                            ? "text-[#1F4D3A]"
-                            : "text-[#A62C2B]",
+                            ? "text-[#1F5E3B]"
+                            : "text-[#991B1B]",
                         )}
                       >
                         {formatPaiseToRupees(netCombined)}
@@ -568,7 +568,7 @@ export function WeeklyAuditClient({
                         aria-label="Re-sync week to Sheets"
                         disabled={resyncingWeek === wk}
                         onClick={() => handleResync(wk)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D] transition-colors hover:text-[#1C1917] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141] transition-colors hover:text-[#24150E] cursor-pointer"
                       >
                         <RefreshCw
                           className={cn(
@@ -582,7 +582,7 @@ export function WeeklyAuditClient({
                         type="button"
                         aria-label="Archive week audit"
                         onClick={() => handleSoftDeleteAudit(wk)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9C958B] transition-colors hover:bg-[#FDECEC] hover:text-[#A62C2B] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9E8271] transition-colors hover:bg-[#FEEBEB] hover:text-[#991B1B] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                       </button>

@@ -51,7 +51,7 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
     return (
       <div className="space-y-1.5">
         <Badge variant={variant}>{title}</Badge>
-        <div className="divide-y divide-[#F0ECE3]">
+        <div className="divide-y divide-[#F2E7D6]">
           {items.map((item) => {
             const done = Boolean(checkedKeys[item.key]);
             return (
@@ -68,8 +68,8 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
                   className={cn(
                     "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150",
                     done
-                      ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                      : "border-[#D6CFC2] bg-white",
+                      ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                      : "border-[#DEC9AB] bg-white",
                   )}
                 >
                   {done ? <Check className="h-3.5 w-3.5" strokeWidth={2} /> : null}
@@ -78,20 +78,20 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className={cn(
-                        "text-[13px] font-semibold text-[#1C1917] transition-all",
+                        "text-[13px] font-semibold text-[#24150E] transition-all",
                         done && "line-through",
                       )}
                     >
                       {item.nameEn}
                     </span>
                     {item.nameLocal ? (
-                      <span className="text-xs text-[#6B655D]">
+                      <span className="text-xs text-[#6E5141]">
                         · {item.nameLocal}
                       </span>
                     ) : null}
                     <Badge>{MEAL_SLOT_LABELS[item.mealSlot]}</Badge>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#6B655D]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#6E5141]">
                     {item.cueText}
                   </p>
                 </div>
@@ -105,15 +105,15 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center gap-2.5 border-b border-[#F0ECE3] pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F2DFB8] bg-[#FDF5E6] text-[#9A5B13]">
+      <CardHeader className="flex flex-row items-center gap-2.5 border-b border-[#F2E7D6] pb-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F5D594] bg-[#FEF4DF] text-[#9C4E08]">
           <ChefHat className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
         </span>
         <div>
-          <h3 className="text-sm font-semibold text-[#1C1917]">
+          <h3 className="text-sm font-semibold text-[#24150E]">
             1. Tell the Cook (T-12 Prep)
           </h3>
-          <p className="text-[11px] text-[#6B655D] tabular-nums">
+          <p className="text-[11px] text-[#6E5141] tabular-nums">
             {totalCount} dish prep cues for tomorrow
           </p>
         </div>
@@ -121,7 +121,7 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
 
       <CardContent className="pt-3 space-y-3.5">
         {totalCount === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#E6E0D4] bg-[#F7F5F0] p-3 text-xs text-[#6B655D]">
+          <p className="rounded-xl border border-dashed border-[#E8D9C3] bg-[#FBF6EE] p-3 text-xs text-[#6E5141]">
             No dishes scheduled for tomorrow yet. Assign dishes in the Menu tab.
           </p>
         ) : (
@@ -148,7 +148,7 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-[#1F4D3A]" strokeWidth={1.6} />
+                <Check className="h-4 w-4 text-[#1F5E3B]" strokeWidth={1.6} />
                 <span>Copied</span>
               </>
             ) : (
@@ -162,7 +162,7 @@ export function TellTheCookCard({ brief }: { brief: CookPrepBrief }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 text-sm font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3 text-sm font-semibold text-[#1F5E3B] transition-all duration-150 hover:bg-[#DCF0E2] active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
             <span>WhatsApp</span>

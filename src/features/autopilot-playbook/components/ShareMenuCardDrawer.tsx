@@ -125,7 +125,7 @@ function ShareMenuCardContent({
       subtitle="1080×1920 editorial WhatsApp Status PNG + broadcast text"
     >
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFECE4] p-1">
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F4EAD9] p-1">
           <button
             type="button"
             aria-pressed={branch === "SHOP_69"}
@@ -133,8 +133,8 @@ function ShareMenuCardContent({
             className={cn(
               "min-h-10 rounded-lg px-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
               branch === "SHOP_69"
-                ? "bg-[#1F4D3A] text-white shadow-xs"
-                : "text-[#6B655D]",
+                ? "bg-[#1F5E3B] text-white shadow-xs"
+                : "text-[#6E5141]",
             )}
           >
             Shop 69 (Pure Veg)
@@ -146,24 +146,24 @@ function ShareMenuCardContent({
             className={cn(
               "min-h-10 rounded-lg px-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
               branch === "SHOP_118"
-                ? "bg-[#8C3B2B] text-white shadow-xs"
-                : "text-[#6B655D]",
+                ? "bg-[#9B1C1C] text-white shadow-xs"
+                : "text-[#6E5141]",
             )}
           >
             Shop 118 (Veg &amp; NV)
           </button>
         </div>
 
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E6E0D4] bg-white p-3.5">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E8D9C3] bg-white p-3.5">
           {pngDataUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={pngDataUrl}
               alt={`WhatsApp Status menu card for ${branch}`}
-              className="aspect-[9/16] w-52 rounded-2xl border border-[#E6E0D4] object-contain shadow-sm"
+              className="aspect-[9/16] w-52 rounded-2xl border border-[#E8D9C3] object-contain shadow-sm"
             />
           ) : (
-            <div className="aspect-[9/16] w-52 animate-pulse rounded-2xl bg-[#EFECE4]" />
+            <div className="aspect-[9/16] w-52 animate-pulse rounded-2xl bg-[#F4EAD9]" />
           )}
 
           <div className="flex w-full gap-2">
@@ -171,7 +171,7 @@ function ShareMenuCardContent({
               <a
                 href={pngDataUrl}
                 download={pngFileName}
-                className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1F4D3A] px-3 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#173B2C] active:scale-[0.98]"
+                className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1F5E3B] px-3 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#17482D] active:scale-[0.98]"
               >
                 <Download className="h-4 w-4" strokeWidth={1.6} />
                 <span>Download PNG</span>
@@ -191,10 +191,10 @@ function ShareMenuCardContent({
         </div>
 
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
             WhatsApp Broadcast Text
           </p>
-          <pre className="whitespace-pre-wrap rounded-2xl border border-[#E6E0D4] bg-white p-3.5 text-xs leading-relaxed text-[#1C1917] font-sans">
+          <pre className="whitespace-pre-wrap rounded-2xl border border-[#E8D9C3] bg-white p-3.5 text-xs leading-relaxed text-[#24150E] font-sans">
             {broadcastText}
           </pre>
 
@@ -202,7 +202,7 @@ function ShareMenuCardContent({
             <Button type="button" variant="outline" onClick={handleCopyText}>
               {copied ? (
                 <>
-                  <Check className="h-4 w-4 text-[#1F4D3A]" strokeWidth={1.6} />
+                  <Check className="h-4 w-4 text-[#1F5E3B]" strokeWidth={1.6} />
                   <span>Copied</span>
                 </>
               ) : (
@@ -216,7 +216,7 @@ function ShareMenuCardContent({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 text-sm font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3 text-sm font-semibold text-[#1F5E3B] transition-all duration-150 hover:bg-[#DCF0E2] active:scale-[0.98]"
             >
               <Share2 className="h-4 w-4" strokeWidth={1.6} />
               <span>WhatsApp</span>

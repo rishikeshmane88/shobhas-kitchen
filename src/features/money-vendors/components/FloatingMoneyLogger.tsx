@@ -353,8 +353,8 @@ function FloatingMoneyLoggerContent({
           />
 
           {receiptWaUrl ? (
-            <div className="rounded-2xl border border-[#D3E4DC] bg-[#EBF3EF] p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#1F4D3A]">
+            <div className="rounded-2xl border border-[#C9E4D2] bg-[#EBF5EE] p-3.5 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#1F5E3B]">
                 <Check className="h-4 w-4" strokeWidth={1.8} />
                 <span>Saved! Send confirmation receipt to vendor?</span>
               </div>
@@ -363,7 +363,7 @@ function FloatingMoneyLoggerContent({
                   href={receiptWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1F4D3A] px-3 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#173B2C] active:scale-[0.98]"
+                  className="inline-flex flex-1 min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1F5E3B] px-3 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#17482D] active:scale-[0.98]"
                 >
                   <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
                   <span>WhatsApp Receipt</span>
@@ -386,8 +386,8 @@ function FloatingMoneyLoggerContent({
           {tab === "bill" ? (
             <form onSubmit={handleSubmitBill} className="space-y-3.5">
               {/* Step 1: Branch */}
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-2">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-2">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                   1. Branch
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -400,8 +400,8 @@ function FloatingMoneyLoggerContent({
                       className={cn(
                         "min-h-10 rounded-xl border px-2 py-1.5 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                         branchUi === b
-                          ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                          : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                          ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                          : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                       )}
                     >
                       {b === "BOTH_COMMON"
@@ -413,22 +413,22 @@ function FloatingMoneyLoggerContent({
                   ))}
                 </div>
                 {branchUi !== "SHOP_118" ? (
-                  <p className="text-[11px] font-medium text-[#1F4D3A]">
+                  <p className="text-[11px] font-medium text-[#1F5E3B]">
                     Pure Veg lock active: Meat / Non-Veg vendors hidden.
                   </p>
                 ) : null}
               </div>
 
               {/* Step 2: Preset Vendor Buttons */}
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-2.5">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     2. Vendor ({BRANCH_UI_LABELS[branchUi]})
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuickVendorOpen(true)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F4D3A] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F5E3B] hover:underline cursor-pointer"
                   >
                     <UserPlus className="h-3.5 w-3.5" strokeWidth={1.6} />
                     <span>+ Vendor</span>
@@ -449,8 +449,8 @@ function FloatingMoneyLoggerContent({
                         className={cn(
                           "flex min-h-12 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-all duration-150 active:scale-[0.98] cursor-pointer",
                           selected
-                            ? "border-[#1C1917] bg-[#1C1917] text-white"
-                            : "border-[#E6E0D4] bg-[#F7F5F0]/70 text-[#1C1917] hover:bg-[#EFECE4]",
+                            ? "border-[#24150E] bg-[#24150E] text-white"
+                            : "border-[#E8D9C3] bg-[#FBF6EE]/70 text-[#24150E] hover:bg-[#F4EAD9]",
                         )}
                       >
                         <span className="w-full truncate text-xs font-semibold">
@@ -459,7 +459,7 @@ function FloatingMoneyLoggerContent({
                         <span
                           className={cn(
                             "text-[10px] font-medium",
-                            selected ? "text-[#D6CFC2]" : "text-[#6B655D]",
+                            selected ? "text-[#DEC9AB]" : "text-[#6E5141]",
                           )}
                         >
                           {v.category === "meat_118"
@@ -473,17 +473,17 @@ function FloatingMoneyLoggerContent({
               </div>
 
               {/* Step 3 & 4: Amount + Payment Mode */}
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-3.5">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-3.5">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="logger-bill-amount"
-                      className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       3. Amount (₹) *
                     </label>
                     {parsedBillPaise ? (
-                      <span className="font-serif text-base font-semibold text-[#1F4D3A] tabular-nums">
+                      <span className="font-serif text-base font-semibold text-[#1F5E3B] tabular-nums">
                         {formatPaiseToRupees(parsedBillPaise)}
                       </span>
                     ) : null}
@@ -501,7 +501,7 @@ function FloatingMoneyLoggerContent({
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     4. Payment Mode
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -514,8 +514,8 @@ function FloatingMoneyLoggerContent({
                         className={cn(
                           "min-h-10 rounded-xl border px-2.5 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                           paymentMode === mode
-                            ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                            : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                            ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                            : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                         )}
                       >
                         {PAYMENT_MODE_LABELS[mode]}
@@ -525,7 +525,7 @@ function FloatingMoneyLoggerContent({
 
                   {paymentMode === "UDHARI_SETTLEMENT" ? (
                     <div className="flex items-center gap-2 pt-1">
-                      <span className="text-[11px] font-medium text-[#6B655D]">
+                      <span className="text-[11px] font-medium text-[#6E5141]">
                         Paid via:
                       </span>
                       {(["CASH", "UPI"] as const).map((via) => (
@@ -537,8 +537,8 @@ function FloatingMoneyLoggerContent({
                           className={cn(
                             "min-h-8 rounded-lg border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer",
                             settlementVia === via
-                              ? "border-[#1C1917] bg-[#1C1917] text-white"
-                              : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                              ? "border-[#24150E] bg-[#24150E] text-white"
+                              : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                           )}
                         >
                           {via}
@@ -550,9 +550,9 @@ function FloatingMoneyLoggerContent({
               </div>
 
               {/* Step 5: Staple Tag + Date + Chit */}
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-3.5">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-3.5">
                 <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     5. Leak Radar Tag (Optional)
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -563,8 +563,8 @@ function FloatingMoneyLoggerContent({
                       className={cn(
                         "min-h-8 rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                         stapleTag === "none"
-                          ? "border-[#1C1917] bg-[#1C1917] text-white"
-                          : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                          ? "border-[#24150E] bg-[#24150E] text-white"
+                          : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                       )}
                     >
                       None
@@ -578,8 +578,8 @@ function FloatingMoneyLoggerContent({
                         className={cn(
                           "min-h-8 rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer",
                           stapleTag === tag
-                            ? "border-[#C86D3B] bg-[#C86D3B] text-white"
-                            : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                            ? "border-[#DF6A18] bg-[#DF6A18] text-white"
+                            : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                         )}
                       >
                         {STAPLE_TAG_LABELS[tag]}
@@ -592,7 +592,7 @@ function FloatingMoneyLoggerContent({
                   <div className="space-y-1">
                     <label
                       htmlFor="logger-bill-date"
-                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       Date
                     </label>
@@ -608,7 +608,7 @@ function FloatingMoneyLoggerContent({
                   <div className="space-y-1">
                     <label
                       htmlFor="logger-bill-note"
-                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       Note (Optional)
                     </label>
@@ -668,7 +668,7 @@ function FloatingMoneyLoggerContent({
                             fileInputRef.current.value = "";
                           }
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#A62C2B] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#991B1B] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                         <span>Remove</span>
@@ -681,7 +681,7 @@ function FloatingMoneyLoggerContent({
                     <img
                       src={chitPreviewUrl}
                       alt="Uploaded vendor chit preview"
-                      className="h-24 w-24 rounded-xl border border-[#E6E0D4] object-cover"
+                      className="h-24 w-24 rounded-xl border border-[#E8D9C3] object-cover"
                     />
                   ) : null}
                 </div>
@@ -714,9 +714,9 @@ function FloatingMoneyLoggerContent({
             </form>
           ) : (
             <form onSubmit={handleSubmitHandoff} className="space-y-3.5">
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-3.5">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-3.5">
                 <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     From (Counter or Owner)
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -737,8 +737,8 @@ function FloatingMoneyLoggerContent({
                         className={cn(
                           "min-h-10 rounded-xl border px-3 py-2 text-xs font-semibold text-left transition-all duration-150 active:scale-[0.98] cursor-pointer",
                           fromHolder === opt.key
-                            ? "border-[#1C1917] bg-[#1C1917] text-white"
-                            : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                            ? "border-[#24150E] bg-[#24150E] text-white"
+                            : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                         )}
                       >
                         {opt.label}
@@ -748,7 +748,7 @@ function FloatingMoneyLoggerContent({
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]">
                     To (Owner, Bank, or Counter)
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -763,8 +763,8 @@ function FloatingMoneyLoggerContent({
                           className={cn(
                             "min-h-10 rounded-xl border px-3 py-2 text-xs font-semibold text-left transition-all duration-150 active:scale-[0.98] cursor-pointer",
                             toHolder === opt.key
-                              ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                              : "border-[#E6E0D4] bg-[#F7F5F0] text-[#6B655D]",
+                              ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                              : "border-[#E8D9C3] bg-[#FBF6EE] text-[#6E5141]",
                           )}
                         >
                           {opt.label}
@@ -774,17 +774,17 @@ function FloatingMoneyLoggerContent({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E6E0D4] bg-white p-3.5 space-y-3.5">
+              <div className="rounded-2xl border border-[#E8D9C3] bg-white p-3.5 space-y-3.5">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="logger-handoff-amount"
-                      className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       Amount (₹) *
                     </label>
                     {parsedHandoffPaise ? (
-                      <span className="font-serif text-base font-semibold text-[#1F4D3A] tabular-nums">
+                      <span className="font-serif text-base font-semibold text-[#1F5E3B] tabular-nums">
                         {formatPaiseToRupees(parsedHandoffPaise)}
                       </span>
                     ) : null}
@@ -805,7 +805,7 @@ function FloatingMoneyLoggerContent({
                   <div className="space-y-1">
                     <label
                       htmlFor="logger-handoff-date"
-                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       Date
                     </label>
@@ -821,7 +821,7 @@ function FloatingMoneyLoggerContent({
                   <div className="space-y-1">
                     <label
                       htmlFor="logger-handoff-note"
-                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6B655D]"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6E5141]"
                     >
                       Note (Optional)
                     </label>

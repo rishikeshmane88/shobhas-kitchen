@@ -49,9 +49,9 @@ export function BuyTomorrowCard({
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-[#F0ECE3] pb-3">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-[#F2E7D6] pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] text-[#1F4D3A]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F3C8C8] bg-[#FCECEC] text-[#A61C1C]">
             <ShoppingBasket
               className="h-4 w-4"
               strokeWidth={1.6}
@@ -59,10 +59,10 @@ export function BuyTomorrowCard({
             />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-[#1C1917]">
+            <h3 className="text-sm font-semibold text-[#24150E]">
               2. Buy Tomorrow
             </h3>
-            <p className="text-[11px] text-[#6B655D]">
+            <p className="text-[11px] text-[#6E5141]">
               Untick stock on hand before WhatsApp dispatch
             </p>
           </div>
@@ -79,9 +79,9 @@ export function BuyTomorrowCard({
         </Button>
       </CardHeader>
 
-      <CardContent className="pt-3 divide-y divide-[#F0ECE3]">
+      <CardContent className="pt-3 divide-y divide-[#F2E7D6]">
         {groups.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#E6E0D4] bg-[#F7F5F0] p-3 text-xs text-[#6B655D]">
+          <p className="rounded-xl border border-dashed border-[#E8D9C3] bg-[#FBF6EE] p-3 text-xs text-[#6E5141]">
             No core ingredients found in tomorrow&apos;s dishes yet.
           </p>
         ) : (
@@ -107,12 +107,12 @@ export function BuyTomorrowCard({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#1C1917] truncate">
+                    <p className="text-[13px] font-semibold text-[#24150E] truncate">
                       {group.vendor
                         ? `${group.vendor.name}`
                         : group.categoryLabel}
                     </p>
-                    <p className="text-[11px] text-[#6B655D]">
+                    <p className="text-[11px] text-[#6E5141]">
                       {group.vendor
                         ? `${group.categoryLabel}${group.vendor.phone ? ` · ${group.vendor.phone}` : " · No phone"}`
                         : "No vendor assigned yet"}
@@ -132,7 +132,7 @@ export function BuyTomorrowCard({
                   ) : null}
                 </div>
 
-                <div className="divide-y divide-[#F0ECE3]/75">
+                <div className="divide-y divide-[#F2E7D6]/75">
                   {effectiveItems.map((item) => (
                     <div
                       key={item.ingredientKey}
@@ -153,8 +153,8 @@ export function BuyTomorrowCard({
                           className={cn(
                             "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150",
                             item.checked
-                              ? "border-[#1F4D3A] bg-[#1F4D3A] text-white"
-                              : "border-[#D6CFC2] bg-white",
+                              ? "border-[#1F5E3B] bg-[#1F5E3B] text-white"
+                              : "border-[#DEC9AB] bg-white",
                           )}
                         >
                           {item.checked ? (
@@ -164,13 +164,13 @@ export function BuyTomorrowCard({
                         <div className="min-w-0 flex-1">
                           <span
                             className={cn(
-                              "block truncate text-xs font-semibold text-[#1C1917]",
+                              "block truncate text-xs font-semibold text-[#24150E]",
                               !item.checked && "line-through",
                             )}
                           >
                             {item.displayName}
                           </span>
-                          <span className="block truncate text-[10px] text-[#9C958B]">
+                          <span className="block truncate text-[10px] text-[#9E8271]">
                             {item.dishNames.join(", ")}
                           </span>
                         </div>
@@ -191,7 +191,7 @@ export function BuyTomorrowCard({
                         }
                         placeholder="Qty"
                         aria-label={`Quantity for ${item.displayName}`}
-                        className="min-h-8 h-8 w-20 bg-[#F7F5F0] px-2 py-1 text-xs tabular-nums"
+                        className="min-h-8 h-8 w-20 bg-[#FBF6EE] px-2 py-1 text-xs tabular-nums"
                       />
                     </div>
                   ))}
@@ -203,7 +203,7 @@ export function BuyTomorrowCard({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid={`wa-order-${group.category}`}
-                    className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#D3E4DC] bg-[#EBF3EF] px-3 text-xs font-semibold text-[#1F4D3A] transition-all duration-150 hover:bg-[#DFECE5] active:scale-[0.98]"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#C9E4D2] bg-[#EBF5EE] px-3 text-xs font-semibold text-[#1F5E3B] transition-all duration-150 hover:bg-[#DCF0E2] active:scale-[0.98]"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
                     <span className="tabular-nums">
@@ -212,7 +212,7 @@ export function BuyTomorrowCard({
                     </span>
                   </a>
                 ) : (
-                  <div className="rounded-xl border border-dashed border-[#E6E0D4] py-2 text-center text-[11px] font-medium text-[#9C958B]">
+                  <div className="rounded-xl border border-dashed border-[#E8D9C3] py-2 text-center text-[11px] font-medium text-[#9E8271]">
                     All items unticked (in stock)
                   </div>
                 )}
